@@ -508,7 +508,7 @@ theorem H15_build {a nodd r : ℕ} [Fact r.Prime] (hn : n = 2 ^ a * nodd) (ha : 
     (t : ZMod n → L) (ht : t ∈ topData n r σr (kappa n L) ω) (s0 : L) (hS : s0 ^ 2 = kappa n L)
     (hsgn : (-1 : L) ^ σr.natAbs * s0 ^ (r - 1) = 1) (f : ZMod n → L) (hf : f ∈ Gprime n a r σr (kappa n L) ω)
     (hE1 : ∀ α ∈ layer0' n a, f (2 * α) = s0⁻¹ * H15_hmid t s0 (α + half n) * f α)
-    (e : L) (he2 : e ^ 2 = (n : L) ^ 2) (her : e ^ r = e) :
+    (e : L) (he2 : e ^ 2 = (n : L) ^ 2) (he_r : e ^ r = e) :
     F1 r σr ω (H15_h a t s0 f e) ∧ F3r (kappa n L) ω (H15_h a t s0 f e) ∧ F4 (H15_h a t s0 f e) := by
   have hp : r.Prime := Fact.out
   have hrodd : Odd r := H15_r_odd hn ha hr
@@ -551,7 +551,7 @@ theorem H15_build {a nodd r : ℕ} [Fact r.Prime] (hn : n = 2 ^ a * nodd) (ha : 
     by_cases hk : 2 ^ a ∣ k.val
     · by_cases hk0 : k = 0
       · subst hk0
-        rw [mul_zero, hdef, H15_h_zero, ZMod.val_zero, pow_zero, one_zpow, one_mul, her]
+        rw [mul_zero, hdef, H15_h_zero, ZMod.val_zero, pow_zero, one_zpow, one_mul, he_r]
       · have hrk : 2 ^ a ∣ ((r : ZMod n) * k).val := (H15_dvd_mul_odd hA hrodd k).mpr hk
         have hrk0 : (r : ZMod n) * k ≠ 0 := fun h0 => hk0 ((hu.mul_right_eq_zero).mp h0)
         rw [hdef, H15_h_L0 t s0 f e hrk hrk0, H15_h_L0 t s0 f e hk hk0]
@@ -1390,12 +1390,12 @@ theorem H15_card_F66 {a r : ℕ} [Fact r.Prime] [CharP L r] [IsAlgClosed L] (hn 
           (fun _ => (1 : L)) (2 * α) = s⁻¹ * H15_hmid t s (α + half n) * (fun _ => (1 : L)) α :=
         fun α hα => absurd ((H15_L0_iff hn α).mp ((H15_mem_layer0' α).mp hα).1) ((H15_mem_layer0' α).mp hα).2
       have he' : e ^ 2 = (n : L) ^ 2 := he
-      have her : e ^ r = e := by
+      have he_r : e ^ r = e := by
         rcases sq_eq_sq_iff_eq_or_eq_neg.mp he' with h | h
         · rw [h, H15_natCast_pow_r]
         · rw [h, hrodd.neg_pow, H15_natCast_pow_r]
       refine ⟨H15_h a t s (fun _ => 1) e,
-        H15_build hn1 ha odd_one hrn σr ω hω t ht s hs hsgn _ hf1 hE1 e he her, ?_⟩
+        H15_build hn1 ha odd_one hrn σr ω hω t ht s hs hsgn _ hf1 hE1 e he he_r, ?_⟩
       obtain ⟨hma, hhalf⟩ := H15_hmid_half hn1 ha odd_one hrn σr ω hω t ht s hs hsgn
       simp only [H15_Phi, Prod.mk.injEq]
       refine ⟨funext fun k => ?_, by rw [H15_h_mid t s _ e hma, hhalf], H15_h_zero a t s _ e⟩

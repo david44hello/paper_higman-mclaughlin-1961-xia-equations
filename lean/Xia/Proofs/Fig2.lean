@@ -83,7 +83,7 @@ theorem fig2Layer_eq (j : ℕ) : fig2Layer j = fig2LayerC j := by
     · rw [← mul_assoc, show (16 : ZMod 80) * 65 = 0 by decide, zero_mul]
     · rw [← mul_assoc, show (5 : ZMod 80) * 16 = 0 by decide, zero_mul]
 
-/-- Row fig2_layers (Figure 2's caption, s4_normfree.tex:72). -/
+/-- Row fig2_layers (Figure 3's caption, s4_normfree.tex:90). -/
 theorem fig2_layers_proved :
     (80 : ℕ) = 2 ^ 4 * 5 ∧
     (fig2Layer 0).card = 5 ∧ (fig2Layer 1).card = 5 ∧ (fig2Layer 2).card = 10 ∧ (fig2Layer 3).card = 20 ∧
@@ -106,11 +106,11 @@ theorem fig2_layers_proved :
   all_goals try rw [H18_topOrbits_eq 4 (by norm_num) H25_three80]
   all_goals decide +kernel
 
-/-- Row intro_planar_H7 (P10s_main.tex:74): `H = {1, 2, 4}` in `F_7`. -/
+/-- Row intro_planar_H7 (P10s_main.tex:84-86): `H = {1, 2, 4}` in `F_7`. -/
 theorem intro_planar_H7_proved : univ.filter (fun h : ZMod 7 => h ^ 3 = 1) = {1, 2, 4} := by
   decide
 
-/-- Row intro_sigma_order (P10s_main.tex:174): `n/σ` is the order of `3` in `F_p^× ⧸ H`. -/
+/-- Row intro_sigma_order (P10s_main.tex:105-106): `n/σ` is the order of `3` in `F_p^× ⧸ H`. -/
 theorem intro_sigma_order_proved (n : ℕ) (h8 : 8 ∣ n) (hp : (pp n).Prime) {M : Type*} [Field M]
     (χ : MulChar (ZMod (pp n)) M)
     (g : (ZMod (pp n))ˣ) (hg : ∀ x : (ZMod (pp n))ˣ, x ∈ Subgroup.zpowers g)

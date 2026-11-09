@@ -1,6 +1,4 @@
-# Xia's equations for the Higman–McLaughlin (1961) conjecture: exact counts and the two norm conditions
-
-The paper: https://doi.org/10.5281/zenodo.23874482
+# Xia's equations for the Higman–McLaughlin (1961) conjecture: exact solution counts when the norm equation is replaced by its sum
 
 What is in this repository:
 

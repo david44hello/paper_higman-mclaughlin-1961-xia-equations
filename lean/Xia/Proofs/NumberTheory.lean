@@ -75,7 +75,7 @@ lemma H1_J_four (n : ℕ) : jacobiSym 4 (2 * n + 1) = 1 := by
   rw [this]
   exact Nat.gcd_one_left 2
 
-/-- The paper's chain (s2_xia.tex:30-33): `J(2n+1 | p) = J(2n+1 | 3)` for `8 ∣ n`. -/
+/-- The paper's chain (s2_xia.tex:43-46): `J(2n+1 | p) = J(2n+1 | 3)` for `8 ∣ n`. -/
 lemma H1_jacobi_chain (n : ℕ) (h8 : 8 ∣ n) :
     jacobiSym ((2 * n + 1 : ℕ) : ℤ) (pp n) = jacobiSym ((2 * n + 1 : ℕ) : ℤ) 3 := by
   have hw4 : (2 * n + 1) % 4 = 1 := by omega

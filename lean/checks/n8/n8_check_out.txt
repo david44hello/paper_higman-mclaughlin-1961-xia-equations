@@ -1,0 +1,56 @@
+F_81 = F_3[x]/(1+x^2+x^3+x^4); elements printed as polynomials in x (the class of x).
+(1) norm-free system ((L1), (L3), R(4) = 1, (L4)): 32 solutions (Theorem A for n = 8: 4(3^2-1) = 32).
+(2) Xia's system ((L1)-(L4)): 16 solutions.
+    cross-check Section 2: norm-free solutions with N(y0) = N(y1) = -1: 16; same set as Xia's: True
+    S = sum (-1)^t y_t over the norm-free solutions: {'2+0i': 16, '1+0i': 16} (Proposition prop:fourier, 2.4 in v3.80: S^2 = 1)
+(3) Plane PG(2,8): p = 73, H = [1, 2, 4, 8, 16, 32, 37, 55, 64]; gamma choices (gamma^2 H = 3H, order 8): [11, 13]
+    F_3^12 = F_3[x]/(1+x^8+x^11+x^12); embeddings of F_81: 4; primitive 73rd roots: 72
+    576 (gamma, zeta, embedding) choices: Gauss-period vector outside F_81 in 0; solves Xia's system in 576.
+    distinct Gauss-period vectors: 8; all among Xia's 16: True; equal to Xia's set: False
+    the 8 plane vectors = the 8 shifts y_s -> y_(s+b) of one of them: True
+    the other 8 Xia solutions = the negatives -y of the plane vectors: True
+    sum_t y_t: plane vectors ['1'], the others ['2'] (n * sum of all periods = -n = 1 in F_3)
+    norm-free set closed under y -> -y: True
+(4) Fibres (same values of y^(xi) = sum_t y_t xi^t on xi = 1, -1, i, -i; i = x+2x^2, i^2 = -1; values a+bi in F_9):
+    Xia's system: 16 solutions in 8 fibres, sizes [2, 2, 2, 2, 2, 2, 2, 2]
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 2)
+         y0 =           2x^2   y1 =         2x+x^2  <- a Gauss-period vector of PG(2,8)
+         y0 =      2+2x+2x^2   y1 =         2x+x^2  <- a Gauss-period vector of PG(2,8)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 2)
+         y0 =    2x+x^2+2x^3   y1 =         x+2x^2  <- a Gauss-period vector of PG(2,8)
+         y0 =   2+2x+x^2+x^3   y1 =         x+2x^2  <- a Gauss-period vector of PG(2,8)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 2)
+         y0 =         2x+x^2   y1 =    2x+x^2+2x^3  <- a Gauss-period vector of PG(2,8)
+         y0 =         2x+x^2   y1 =   2+2x+x^2+x^3  <- a Gauss-period vector of PG(2,8)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 2)
+         y0 =         x+2x^2   y1 =           2x^2  <- a Gauss-period vector of PG(2,8)
+         y0 =         x+2x^2   y1 =      2+2x+2x^2  <- a Gauss-period vector of PG(2,8)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 0)
+         y0 =         2x+x^2   y1 =            x^2
+         y0 =         2x+x^2   y1 =        1+x+x^2
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 0)
+         y0 =         x+2x^2   y1 =     x+2x^2+x^3
+         y0 =         x+2x^2   y1 =  1+x+2x^2+2x^3
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 0)
+         y0 =     x+2x^2+x^3   y1 =         2x+x^2
+         y0 =  1+x+2x^2+2x^3   y1 =         2x+x^2
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 0)
+         y0 =            x^2   y1 =         x+2x^2
+         y0 =        1+x+x^2   y1 =         x+2x^2
+    norm-free system: 32 solutions in 16 fibres, sizes [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 2)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '1+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 2)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 2)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 2)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('1+0i', '2+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '1+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '1+1i', '2+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '1+2i', '2+2i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '2+1i', '1+1i'): 2   (Gauss-period vectors of the plane here: 0)
+      fibre (y^(1), y^(-1), y^(i), y^(-i)) = ('2+0i', '2+0i', '2+2i', '1+2i'): 2   (Gauss-period vectors of the plane here: 0)

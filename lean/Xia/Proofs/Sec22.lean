@@ -52,7 +52,7 @@ theorem H2_sgn_succ {n : ℕ} [NeZero n] (hn : Even n) (h1 : (1 : ZMod n).val = 
   rw [h]
   ring
 
-/-! ## Section 2.2: consequences of (L1) with `σ = 2` -/
+/-! ## Section 2.3: consequences of (L1) with `σ = 2` -/
 
 /-- (L1) with `σ = 2` iterated: `y_{t+2j} = y_t^{3^j}`. -/
 theorem H2_iter {n : ℕ} [NeZero n] {K : Type*} [CommRing K] {y : ZMod n → K} (h1 : L1 3 2 y)

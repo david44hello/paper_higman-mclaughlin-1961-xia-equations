@@ -621,7 +621,7 @@ theorem thm_5_1_c_yform_of (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (
       · rw [hHeven _ hk, hfib k hk]
       · rw [hHodd _ hk, htop'' k hk]
 
-/-! ## Part E — fibres: differences of two points of a fibre (Theorem 5.1(d), Figure 1) -/
+/-! ## Part E — fibres: differences of two points of a fibre (Theorem 5.1(d), Figure 2) -/
 
 section Fibre
 
@@ -909,7 +909,7 @@ theorem thm_5_1_d_yform_of (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (
   · rw [← sub_eq_zero, e0]; exact hcore.1
   · rw [← sub_eq_zero, e1]; exact hcore.2
 
-/-! ## Coverage — Figure 1 caption, y-form -/
+/-! ## Coverage — Figure 2 caption, y-form -/
 
 theorem H19_encard_two {α β γ : Type*} [Field γ] (S : Set α) (g : α → β) (k : α → γ) (c : γ)
     (hk : ∀ a ∈ S, k a ^ 2 = c) (hg : ∀ a ∈ S, ∀ b ∈ S, k a = k b → g a = g b) : (g '' S).encard ≤ 2 := by

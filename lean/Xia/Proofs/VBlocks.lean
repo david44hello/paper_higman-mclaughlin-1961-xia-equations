@@ -883,7 +883,7 @@ end H29Parts
 
 /-! ## 6. The row -/
 
-/-- Row 18V(c-blocks) — Theorem 5.1(c), the block parameter spaces (s5_twonorms.tex:24-33, Table 1). -/
+/-- Row 18V(c-blocks) — Theorem 5.1(c), the block parameter spaces (s5_twonorms.tex:43-56, Table 1). -/
 theorem thm_5_1_c_V_blocks_proved (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 3 ≤ a) (hodd : Odd nodd)
     (h3 : ¬ 3 ∣ n) {L : Type*} [Field L] [Algebra (GaloisField 3 (n / 2)) L] (ω : L) (hω : IsPrimitiveRoot ω n)
     (y : ZMod n → GaloisField 3 (n / 2)) (hy : y ∈ NFSet n 2) :

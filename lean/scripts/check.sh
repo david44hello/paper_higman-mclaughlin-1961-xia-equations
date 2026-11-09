@@ -24,6 +24,23 @@ audit_has_gaps() {
     rg -q '[|] (OPEN|VIOLATION) [|]' "$1"
 }
 
+# The repository is under the Apache License 2.0 (LICENSE at its root): the rights sentence used before it must not come
+# back in any file. Dependencies, Git data, the generated logs/ and backups in any versions/ folder are not scanned.
+rights_pattern='all rights reserve[d]'
+
+scan_rights() {
+    local source_dir=$1 status=0
+    [[ -d "$source_dir" ]] || { echo "ERROR: missing source directory: $source_dir" >&2; return 2; }
+    (cd "$source_dir" && rg --hidden --no-ignore -i -l --glob '!.lake/**' --glob '!.git/**' --glob '!**/versions/**' \
+        --glob '!logs/**' "$rights_pattern" .) || status=$?
+    if (( status == 0 )); then
+        echo 'ERROR: the files above carry the rights sentence used before the Apache License 2.0; use the line' \
+            '"Licensed under the Apache License 2.0; see LICENSE."' >&2
+        return 1
+    fi
+    (( status == 1 )) || return "$status"
+}
+
 scan_sources() {
     local source_dir=$1 mode=$2 status=0 failed=0
     local -a final_skip=()
@@ -63,6 +80,22 @@ run_tests() (
     printf 'axiom old_assumption : True\ntheorem old_gap : True := by sorry\n' > "$fixture/versions/Old.lean"
     printf 'axiom old_assumption : True\ntheorem old_gap : True := by sorry\n' > "$fixture/Xia/Paper/versions/Statements_version_0.1.lean"
     scan_sources "$fixture" work || return 1
+    # Rights line: the old sentence fails in a Lean file and in any other file, in any letter case; backups,
+    # dependencies and generated logs are not scanned.
+    scan_rights "$fixture" || { echo 'TEST FAILED: the rights scan rejected a clean folder.' >&2; return 1; }
+    local rights_bad old_rights
+    old_rights=$(printf 'Copyright (C) Dave Goel 2026--now. All rights %s.' reserved)
+    for rights_bad in "Xia/Old.lean:-- $old_rights" "README.md:$old_rights" "notes.txt:${old_rights^^}"; do
+        printf '%s\n' "${rights_bad#*:}" > "$fixture/${rights_bad%%:*}"
+        if scan_rights "$fixture" >/dev/null 2>&1; then
+            echo "TEST FAILED: the rights scan accepted ${rights_bad%%:*}" >&2; return 1
+        fi
+        rm -- "$fixture/${rights_bad%%:*}"
+    done
+    mkdir -p "$fixture/logs"
+    printf '%s\n' "$old_rights" | tee "$fixture/versions/Old_rights.lean" "$fixture/.lake/packages/dependency/LICENSE.txt" \
+        "$fixture/logs/run.log" >/dev/null
+    scan_rights "$fixture" || { echo 'TEST FAILED: the rights scan read backups, dependencies or logs.' >&2; return 1; }
     local bad_source
     for bad_source in 'theorem hole : True := by sorry' 'theorem hole : True := by admit' \
         'axiom invented : True' 'axiom\ninvented : True' 'def hidden := sorryAx' \
@@ -117,7 +150,7 @@ run_tests() (
         printf '| 1 | bad | %s |\n' "$claim_status" > "$fixture/AUDIT.md"
         audit_has_gaps "$fixture/AUDIT.md" || { echo "TEST FAILED: missed $claim_status" >&2; return 1; }
     done
-    echo 'PASS: source policy and audit completeness accept valid inputs and reject forbidden/open inputs.'
+    echo 'PASS: source policy, rights line and audit completeness accept valid inputs and reject forbidden/open inputs.'
 )
 
 main() {
@@ -134,8 +167,10 @@ main() {
     # Fail before the real build if Mathlib would need compilation (run `lake exe cache get` first).
     lake build --no-build mathlib/Mathlib
     lake build Xia
-    local scan_status=0
+    local scan_status=0 rights_status=0
     scan_sources . "$mode" || scan_status=$?
+    scan_rights . || rights_status=$?
+    (( scan_status != 0 )) || scan_status=$rights_status
     python3 scripts/audit.py
     if [[ "$mode" == final ]]; then
         python3 scripts/final_gate.py "$statements" CLAIMS.json OPEN_ROWS.txt || return 1

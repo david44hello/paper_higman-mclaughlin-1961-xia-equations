@@ -341,9 +341,9 @@ theorem H9_L2_all {n : ℕ} [NeZero n] (hn : Even n) {K : Type*} [CommRing K] {c
     rw [add_assoc, H9_two_half hn, add_zero] at h
     rw [mul_comm]; exact h
 
-/-! ## 5. Row 6 — Remark 2.6 -/
+/-! ## 5. Row 6 — Remark 2.5 -/
 
-/-- Row 6 — Remark 2.6, with hypothesis `hF4` = the exact instance `prop_2_4_F4 n _ h3 ω hω y`. -/
+/-- Row 6 — Remark 2.5, with hypothesis `hF4` = the exact instance `prop_2_4_F4 n _ h3 ω hω y`. -/
 theorem rem_2_6_of (n : ℕ) [NeZero n] (h4 : 4 ∣ n) (_h3 : ¬ 3 ∣ n) {L : Type*} [Field L]
     [Algebra (GaloisField 3 (n / 2)) L] (ω : L) (hω : IsPrimitiveRoot ω n) (y : ZMod n → GaloisField 3 (n / 2))
     (hy : y ∈ NFSet n 2) (hF4 : L4 y ↔ F4 (dftA ω y)) :

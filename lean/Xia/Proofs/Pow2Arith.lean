@@ -372,7 +372,7 @@ theorem thm_3_1_xi0_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ 
     exact ⟨2 * (2 * m + 1), by ring⟩
   · rw [hne]; positivity
 
-/-- Row 7d — s3_pow2.tex:17. -/
+/-- Row 7d — s3_pow2.tex:27. -/
 theorem thm_3_1_theta_set_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ e) :
     Nat.card {θ : GaloisField 3 (n / 2) // θ ^ (QQ n - 1) = -1} = QQ n - 1 ∧ 2 * (QQ n - 1) ∣ 3 ^ (n / 2) - 1 ∧
       {θ : GaloisField 3 (n / 2) | θ ^ (QQ n - 1) = -1} =
@@ -428,7 +428,7 @@ theorem thm_3_1_theta_set_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 
       right_inv := fun x => by ext; simp [hζ0] }
   rw [Nat.card_congr eqv, Nat.card_eq_finsetCard, hcardR]
 
-/-- Row 7e — proof of Theorem 3.1, Step 1 (s3_pow2.tex:20-24). -/
+/-- Row 7e — proof of Theorem 3.1, Step 1 (s3_pow2.tex:34-39). -/
 theorem thm_3_1_step1_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ e) :
     padicValNat 2 (3 ^ (n / 2) - 1) = e + 1 ∧ padicValNat 2 (QQ n - 1) = e ∧
       orderOf (3 : ZMod n) = 2 ^ (e - 2) ∧
@@ -454,7 +454,7 @@ theorem thm_3_1_step1_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 �
     apply H3_addOrder_half k j hj1 x _ hx
     rw [mul_add, hz, H3_two_mul_half, add_zero]
 
-/-- Coverage — s3_pow2.tex:84-95 (set-up of Section 3.2), `n = 2^e`, `e ≥ 4`. -/
+/-- Coverage — s3_pow2.tex:168-179 (set-up of Section 3.3), `n = 2^e`, `e ≥ 4`. -/
 theorem sec_3_2_setup_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 4 ≤ e) (ξ0 : GaloisField 3 (n / 2))
     (hξ0 : IsPrimitiveRoot ξ0 n) :
     QQ n = qq n ^ 2 ∧ orderOf (iota n ξ0) = 4 ∧ iota n ξ0 ^ QQ n = iota n ξ0 ∧ iota n ξ0 ^ 9 = iota n ξ0 ∧
@@ -536,7 +536,7 @@ theorem sec_3_2_setup_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 4 �
     field_simp
     ring
 
-/-- Row 13 — Remark 3.6(a),(b) (s3_pow2.tex:216-219). -/
+/-- Row 13 — Remark 3.6(a),(b) (s3_pow2.tex:310-313). -/
 theorem rem_3_6_proved :
     (∀ (n e : ℕ) [NeZero n], n = 2 ^ e → 4 ≤ e → ∀ ξ0 : GaloisField 3 (n / 2), IsPrimitiveRoot ξ0 n →
       (∀ θ ∈ Vsp n, Tmap n ξ0 (ξ0⁻¹ * θ) = -(ξ0⁻¹ * Tmap n ξ0 θ)) ∧
@@ -601,7 +601,7 @@ theorem rem_3_6_proved :
     calc ξ0 ^ 2 * (ξ0 ^ 2 * x ^ 3) ^ 3 = ξ0 ^ 8 * x ^ 9 := by ring
       _ = -x := by rw [h8, hx, one_mul]
 
-/-- Coverage — s4_normfree.tex:24: for `n = 2^e` there is one pair, `L_1 = n/4`. -/
+/-- Coverage — s4_normfree.tex:37: for `n = 2^e` there is one pair, `L_1 = n/4`. -/
 theorem thm_4_1_pow2_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ e) :
     (topPairs n 3).card = 1 ∧ ∀ P ∈ topPairs n 3, pairLen P = n / 4 := by
   obtain ⟨k, rfl⟩ : ∃ k, e = k + 3 := ⟨e - 3, by omega⟩

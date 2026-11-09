@@ -1,0 +1,37 @@
+solutions 32; theta of order 16 for all: True
+N(y0) = -1: 16;  N(y1) = -1: 16;  both (= Xia): 16
+S*yhat(1)*theta^4 on Xia solutions: ['xi0^6'];  on the others: ['xi0^2']
+  theta^2=xi0^1  S=+1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^1  S=+1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^1  S=+1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^1  S=+1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^1  S=-1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^1  S=-1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^1  S=-1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^1  S=-1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^3  S=+1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^3  S=+1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^3  S=+1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^3  S=+1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^3  S=-1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^3  S=-1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^3  S=-1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^3  S=-1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^5  S=+1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^5  S=+1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^5  S=+1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^5  S=+1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^5  S=-1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^5  S=-1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^5  S=-1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^5  S=-1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^7  S=+1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^7  S=+1 yhat(1)=+1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^7  S=+1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^7  S=+1 yhat(1)=-1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^7  S=-1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^7  S=-1 yhat(1)=+1  N(y0)=-1:False N(y1)=-1:False Xia:False key=xi0^2
+  theta^2=xi0^7  S=-1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+  theta^2=xi0^7  S=-1 yhat(1)=-1  N(y0)=-1:True  N(y1)=-1:True  Xia:True  key=xi0^6
+plane: 8 distinct shifts; shifts + negatives = 16; equal to Xia set: True
+plane vector: theta^2=xi0^3 S=+1 yhat(1)=+1

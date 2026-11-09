@@ -1,0 +1,6 @@
+modulus (low degree first): [2, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 1]
+norm-free system, n = 8, sigma = 2: 32 solutions (Theorem A predicts 4*(3^2-1) = 32)
+Xia's system, n = 8, sigma = 2: 16 solutions
+H = [1, 2, 4, 8, 16, 32, 37, 55, 64]; gamma = 52
+plane vector solves (L1): True, norm-free: True, (L2): True
+plane vector is among the brute-force Xia solutions: True

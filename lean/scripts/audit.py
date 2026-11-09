@@ -352,7 +352,7 @@ def build_printed(claims, rows):
 
 def claims_json(rows, printed, uncovered, omitted):
     """CLAIMS.json text: a function of its inputs only, like AUDIT.md."""
-    data = {"project": "010", "namespace": NAMESPACE, "statements": STATEMENTS_PATH,
+    data = {"project": "paper_higman-mclaughlin-1961-xia-equations", "namespace": NAMESPACE, "statements": STATEMENTS_PATH,
             "counts": count_words(row["status"] for row in rows), "claims": rows, "not_stated": omitted,
             "claim_map": CLAIM_MAP_PATH, "printed_claim_counts": count_words(c["status"] for c in printed),
             "printed_claims": printed, "rows_in_no_claim": uncovered}

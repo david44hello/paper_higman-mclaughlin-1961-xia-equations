@@ -34,7 +34,7 @@ theorem thm_B_subst_fibre_proved (n : ℕ) [NeZero n] (hn : n % 24 = 8) {L : Typ
     fun y' hy' => (hpts y' hy').2, hadd, fun h hh => ⟨(hmaps h hh).1, hinv h⟩⟩
 
 /-- Row thm_B_pow2_V: `thm_B_pow2_V_proved` (BPow2V.lean) plus `ŷ'(ξ_0) ∈ Vsp n` for every point `y'` of the fibre
-(so that "a point of the fibre is given by `x ∈ V`" then reads in this one row). -/
+(the RETIRED row thm_B_pow2_V together with `ŷ'(ξ_0) ∈ Vsp n`, in one statement). -/
 theorem thm_B_pow2_V_full (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 5 ≤ e) (heo : Odd e) (ξ0 : GaloisField 3 (n / 2))
     (hξ0 : IsPrimitiveRoot ξ0 n) (y : ZMod n → GaloisField 3 (n / 2)) (hy : y ∈ NFSet n 2) :
     let ν := nuData (topOf ξ0 y)

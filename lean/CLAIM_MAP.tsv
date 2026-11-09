@@ -5,57 +5,77 @@
 # coverage) are listed for completeness and do not change the claim's status. Empty REQUIRED = NOT FORMALIZED (reason given).
 1	Thm 2.1 (Xia Thm 1.3(b)) - CITED, not formalized (N1)		
 2	Lemma 2.2	lem_2_2_fourth_power,lem_2_2_sigma	lem_2_2_pow2
-3	Section 2.2 claims (Frobenius, L2 iff norms, R symmetry, Xia's equations)	sec_2_2_frobenius,sec_2_2_L2_iff,sec_2_2_R,sec_2_2_xia_eq	sec_2_2_norm
+3	Section 2.3 claims (Frobenius, L2 iff norms, R symmetry, Xia's equations)	sec_2_2_frobenius,sec_2_2_L2_iff,sec_2_2_R,sec_2_2_xia_eq	sec_2_2_norm
 4	Proposition 2.4	prop_2_4_bij,prop_2_4_F1,prop_2_4_F3,prop_2_4_F4,prop_2_4_more	fourier_inversion
-# NOT COUNTED (no mathematical claim): Remark 2.5 - shape analogy (N2); N3 - remarks on where hypotheses are used.
-6	Remark 2.6 (+ P10s_main.tex:198: on a fibre Nm(y_j) = (lower-layer part of y_j)^2 - (top-layer part)^2)	rem_2_6,intro_norm_layers	
+# NOT COUNTED (no mathematical claim): N3 - remarks on where hypotheses are used (with s2_xia.tex:104-106, which families come from the difference set, and s2_xia.tex:113, "These primes are not used later").
+6	Remark 2.5 (+ P10s_main.tex:275: on a fibre the lower-layer parts of y_0, y_1 are constant and Nm(y_j) = (lower-layer part of y_j)^2 - (top-layer part)^2; the rest of that paragraph is the proof of Theorem B(a), line B)	rem_2_6,intro_norm_layers	
 7	Theorem 3.1	thm_3_1_bij,thm_3_1_card,thm_3_1_xi0,thm_3_1_theta_set	thm_3_1_step1,thm_3_1_step2,thm_3_1_step3,thm_3_1_step4,pow2_range
 8	Corollary 3.2	cor_3_2	
 9	Remark 3.3	rem_3_3	
-11	Theorem 3.4	thm_3_4_a,thm_3_4_b,thm_3_4_c,thm_3_4_d	eq_top_all_V,sec_3_2_setup,sec_3_2_V_card
-12	Corollary 3.5 ((ii): "above each triple, that is, in each fibre of Theorem B")	cor_3_5_i,cor_3_5_ii,cor_3_5_fibre	
+11	Theorem 3.4	thm_3_4_a,thm_3_4_b,thm_3_4_c,thm_3_4_d	eq_top_all_V,sec_3_2_setup,sec_3_2_V_card,intro_conic_not_product
+12	Corollary 3.5 ((ii): "above each triple (ν, S, ŷ(1)), that is, in each fibre of Theorem B")	cor_3_5_i,cor_3_5_ii,cor_3_5_fibre	
 13	Remark 3.6(a),(b)	rem_3_6	
-14	Theorem 4.1	thm_4_1_count,thm_4_1_pairs	thm_4_1_pow2,sec_4_1_homog,thm_4_1_descent,thm_4_1_step2,thm_4_1_step4,thm_4_1_step5,thm_4_1_step6,thm_4_1_step7
+14	Theorem 4.1	thm_4_1_count,thm_4_1_pairs	sec_4_not_all_complete,thm_4_1_pow2,sec_4_1_homog,thm_4_1_descent,thm_4_1_step2,thm_4_1_step4,thm_4_1_step5,thm_4_1_step6,thm_4_1_step7
 15	Corollary 4.2	cor_4_2	
 16	Proposition 4.3	prop_4_3	prop_4_3_even,prop_4_3_odd
 17	Remark 4.4 (n = 80)	rem_4_4,rem_4_4_G	
-17N	Remark 4.4: other printed numbers (s4_normfree.tex:168-172, items (i)-(vi))	rem_4_4_N1,rem_4_4_N2,rem_4_4_N3,rem_4_4_N4,rem_4_4_N5,rem_4_4_N6	
-18	Theorem 5.1 (parts not tied to V)	thm_5_1_a,thm_5_1_b,thm_5_1_c_count,thm_5_1_c_yform,thm_5_1_d_yform	sec_5_setup,caseAB_even,fibre_not_linear
-18V	Theorem 5.1(c),(d): the space V, T, Y_0, Y_1	thm_5_1_c_V,thm_5_1_c_V_blocks,thm_5_1_d_V	caseB_delta
+17N	Remark 4.4: other printed numbers (s4_normfree.tex:198-202, items (i)-(vi))	rem_4_4_N1,rem_4_4_N2,rem_4_4_N3,rem_4_4_N4,rem_4_4_N5,rem_4_4_N6	
+18	Theorem 5.1 (parts not tied to V; (c) with the identification of the fibres of Theorem B, s5_twonorms.tex:84-85)	thm_5_1_a,thm_5_1_b,thm_5_1_c_count,thm_5_1_c_yform	sec_5_setup,caseAB_even,fibre_not_linear,sec_5_top_inv,thm_5_1_d_yform
+18V	Theorem 5.1(c): the block parameter space V and the involution T	thm_5_1_c_V,thm_5_1_c_V_blocks	caseB_delta,thm_5_1_d_V
 19	Corollary 5.2	cor_5_2	
 20	Proposition 6.1	prop_6_1_X12 | prop_6_1_X12_X34b | prop_6_1_noX35 | prop_6_1	sec_6_1_arith,xia_lemma_4_1,xia_thm_3_4b,prop_6_1_from_diffset
 21	Theorem 6.2	thm_6_2	thm_6_2_step1,thm_6_2_step2,thm_6_2_step3,thm_6_2_step4,thm_6_2_sets,sec_6_2_fourier,sec_6_1_R_kappa
 22	Corollary 6.3	cor_6_3	
 24	Theorem 6.4	thm_6_4	thm_6_4_pairs,thm_6_4_i,thm_6_4_ii,thm_6_4_step1,thm_6_4_step2,thm_6_4_step3,thm_6_4_step3b,thm_6_4_step45,thm_6_4_step67,sec_6_3_fourier
-24R	Remarks after Theorem 6.4 (s6_primes.tex:148-150: r = 3 with sigma_r a divisor of n, r = 5); P10s_main.tex:211 for r = 3 Xia's shift is the sigma of n (definitional)	thm_6_4_remarks,thm_6_4_r3	sigma_of_n
-25	Corollary 6.5	cor_6_5_sign_uncond,cor_6_5_solvable_uncond | cor_6_5	cor_6_5_sign,cor_6_5_solvable,xia_lemma_3_5
+24R	Remarks after Theorem 6.4 (s6_primes.tex:161-163: r = 3 with sigma_r a divisor of n, r = 5); P10s_main.tex:283 for r = 3 it is Xia's shift sigma (definitional)	thm_6_4_remarks,thm_6_4_r3	sigma_of_n
+25	Corollary 6.5	cor_6_5_sign_chain,cor_6_5_sign_uncond,cor_6_5_solvable_uncond | cor_6_5_sign_chain,cor_6_5	cor_6_5_sign,cor_6_5_solvable,xia_lemma_3_5
 26	Proposition 6.6	prop_6_6	prop_6_6_i,prop_6_6_ii
-27	Theorem A, last sentence	xia_sub_nf	
-A	Theorem A	thm_A	
-B	Theorem B (parts not tied to V)	thm_B_part	
-BV	Theorem B: the V sentences (P10s_main.tex:184-187; "acts on the points of the fibre")	thm_B_V,thm_B_subst_fibre	
+A	Theorem A (one L_i per pair {O, O^{-1}}: the common length)	thm_A,thm_4_1_pairs	
+B	Theorem B	thm_B_part	thm_B_V,thm_B_subst_fibre,thm_B_components,thm_B_xia_iff,fig1_caption,fig1_caption_sign
 C	Theorem C (one L_i per pair {O, O^{-1}}: the common length)	thm_C,thm_6_4_pairs	
 I1	Introduction: sum form of (L2), deleting the norm equation	intro_sum_L2,intro_zero	
-I2	Introduction (P10s_main.tex:74): planar difference sets n = 2 (H = {1,2,4} in F_7), n = 8	intro_planar_2_8,intro_planar_H7	
-I3	Introduction: the conic is not a product	intro_conic_not_product	
-F1	Figure 1 caption (P10s_main.tex:133-139; "A solution of Xia's system would be a crossing" = sec_2_2_xia_eq + thm_B_xia_iff)	fig1_caption,sec_2_2_xia_eq,thm_B_xia_iff	
+I2	Introduction (P10s_main.tex:84-86): planar difference sets n = 2 (H = {1,2,4} in F_7), n = 8	intro_planar_2_8,intro_planar_H7	
 L1	Link L1 (after Cor 3.5)	link_L1	
 L2	Link L2 (after Cor 5.2)	link_L2	
 L3	Link L3 (Table 4)	link_L3	
-S2m	s2_xia.tex:48-49: n = 8 mod 24 gives m = 4 mod 12, m/2 even, m = 1 mod 3	nit_s2_m	
-S4L	s4_normfree.tex:11-12: the top layer has m elements; Xi_a has 2^(a-1)	nit_s4_layers	
+S2m	s2_xia.tex:118-119: n = 8 mod 24 gives m = 4 mod 12, m/2 even, m = 1 mod 3	nit_s2_m	
+S4L	s4_normfree.tex:23-25: the top layer has m elements; Xi_a has 2^(a-1)	nit_s4_layers	
 17v	Remark 4.4 (added v1.90): n = 80 smallest with p prime (p = 6481); |D| = (3^4-1)^5	rem_4_4_v190	
 L3v	Table 4 caption (added v1.90): of the five values only n = 8, 80 make p prime	link_L3_v190	
-B2	Theorem B, n = 2^e sentence (P10s_main.tex:185): V = {x : x^{3^{n/4}} = -x}, point = yhat(xi_0), T(x) = xi_0^{n/4} x^{3^{n/8}}	thm_B_pow2_V	
-BI1	After Thm B (P10s_main.tex:202-203): top-layer part of y_0 (y_1) alone determines the V_+ (V_-) component	thm_B_components	
-BI2	After Thm B (P10s_main.tex:206): Xia solvable iff an allowed V_+-component and an allowed V_--component add up to a fibre point	thm_B_xia_iff	thm_B_components
-I4	Introduction (P10s_main.tex:84): e a power of 3; four prime factors; e >= 3^8 given n >= 2*10^11 (hypothesis)	intro_e_pow3	
-S2s	s2_xia.tex:17: the sigma of Xia's proof is determined by n	sigma_of_n	
-T4s	Table 4 caption (s5_twonorms.tex:95-96): for n = 80 the sigma of n is 10, not 2	table4_sigma80	sigma_of_n
-L3c	Table 4 caption (s5_twonorms.tex:95): "a counterexample needs n >= 2*10^11" - CITED (Thas-Zagier), not formalized		
-P2a	s2_xia.tex:46, second part: for a plane of order n = 2^e the sigma of n is 2 (Lemma 2.2; n in Xia's range and p prime from P2b); restated at s3_pow2.tex:5	lem_2_2_sigma,lem_2_2_pow2	
-P2b	s2_xia.tex:46, first part: a plane of order n = 2^e has n in Xia's range (Thm 2.1; restates claim 1) - CITED, not formalized		
-I5	P10s_main.tex:174: the sigma of n is 2 when n = 2^e >= 8 with p prime (Lemma 2.2: lem_2_2_pow2 gives n = 8 mod 24, then lem_2_2_sigma), 10 for n = 80	lem_2_2_sigma,lem_2_2_pow2,table4_sigma80	sigma_of_n,intro_e_pow3,pow2_range
-I6	P10s_main.tex:174 (and s2_xia.tex:37): n/sigma is the order of 3 in F_p^x/H	intro_sigma_order	sigma_of_n
-F2	Figure 2 caption (s4_normfree.tex:72): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again)	fig2_layers,rem_4_4_N1,rem_4_4	
-S2c	s2_xia.tex:17-18: by Thm 2.1 and its proof, no solution for n and the sigma of n excludes planes of order n - CITED, not formalized		
+I4	Remark 1.1 (P10s_main.tex:203-205): e a power of 3; four prime factors; e >= 3^8 given n >= 2*10^11 (hypothesis)	intro_e_pow3	
+S2s	s2_xia.tex:26: Xia's shift sigma is determined by n	sigma_of_n	
+T4s	s2_xia.tex:65-66 (also the Table 4 caption, s5_twonorms.tex:122): for n = 80 Xia's shift sigma is 10 (so the Table 4 row n = 80, a bound for sigma = 2, does not bound the system of a plane of order 80)	table4_sigma80	sigma_of_n
+L3c	Table 4 caption (s5_twonorms.tex:122): "a counterexample needs n >= 2*10^11" - CITED (Thas-Zagier), not formalized		
+P2a	s3_pow2.tex:7 ("for a possible counterexample of such an order Xia's shift σ is 2"): for a plane of order n = 2^e Xia's shift sigma is 2 (Lemma 2.2; n in Xia's range and p prime by Thm 2.1, census line 1)	lem_2_2_sigma,lem_2_2_pow2	
+I5	P10s_main.tex:105-106: Xia's shift sigma is 2 when n = 2^e >= 8 with p prime (Lemma 2.2: lem_2_2_pow2 gives n = 8 mod 24, then lem_2_2_sigma), and it can be larger for other n (10 for n = 80, row table4_sigma80)	lem_2_2_sigma,lem_2_2_pow2,table4_sigma80	sigma_of_n,intro_e_pow3,pow2_range
+I6	P10s_main.tex:105-106 (and s2_xia.tex:48-51): n/sigma is the order of 3 in F_p^x/H	intro_sigma_order	sigma_of_n
+F2	Figure 3 caption (s4_normfree.tex:90): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again)	fig2_layers,rem_4_4_N1,rem_4_4	
+S2c	s2_xia.tex:25-28: by Thm 2.1 and its proof, no solution for n and Xia's shift sigma excludes planes of order n - CITED, not formalized		
+S2L	s2_xia.tex:200 (and P10s_main.tex:211): layer j consists of the elements whose order has 2-part 2^j, the top layer is the layer of 2-part 2^a; squaring maps each layer above the bottom layer onto the layer just below it; and (second sentence) the values of yhat on the top layer and the sign S fix yhat on every layer except the bottom one (equation (descent), row thm_4_1_descent, stated for sigma = 2)	sec_2_3_layers,thm_4_1_descent	
+S5B	P10s_main.tex:248-250 (and s5_twonorms.tex:37; "We group these orbits into blocks"): the orbits of xi -> xi^3 on the top layer are grouped into blocks, {O,O^{-1}} in cases A and B and {O,O^{-1},-O,-O^{-1}} in case C; the blocks cover the top layer and are pairwise disjoint	sec_5_blocks_minimal	
+S3T	s3_pow2.tex:165-166 (n = 2^e, e >= 4): the involution T of Theorem 3.4 is the action of the substitution y_t -> y_{(1+n/2)t} on the parameter theta (Theorem 5.1(c), case A)	sec_3_3_T_subst	thm_B_pow2_V
+# NOT COUNTED (v4.00; status, where-used and Lean-folder sentences, no mathematical claim): "No new order of plane is excluded" and "both remain open" (P10s_main.tex:57-59, :97; Figure 1, fig0_chain.tex:21-23, "Open: ..."); the abstract's Lean sentence (P10s_main.tex:59-60); in Remark 1.1 "None of our results depends on this remark" (P10s_main.tex:205-206); "Nothing later depends on it except as motivation" (s2_xia.tex:70-71). Accounts of Xia's own heuristic and computations: Table 1's right column (P10s_main.tex:71-72).
+R11c	Remark 1.1 (P10s_main.tex:197-203): the published proofs of Feit and of Ho and Pott use a result of Gordon, Mills and Welch beyond the hypotheses under which it is proved; Gordon, Mills and Welch's Theorem 5 assumes one of their own difference sets or a Singer difference set; so the orders n = 2^e with p prime and n >= 2*10^11 are not settled by those two proofs - CITED (an account of the literature; note N1), not formalized		
+R25c	Section 2.2 (s2_xia.tex:79-80) and the introduction (P10s_main.tex:109-110): Xia's unknowns y_s are the reductions of n times the Gauss periods eta_s modulo a prime above 3 [Xia, Section 2.3 and proof of Theorem 3.4] - CITED, not formalized		
+R25g	s2_xia.tex:80-81: yhat(xi_j) is the reduction of n g(chi^j), n times the Gauss sum (in the characteristic-3 model of Section 2.2)	rem_2_5_gauss	
+S22o	Section 2.2 (s2_xia.tex:70-103; and the introduction's derivation of (L1), P10s_main.tex:110-112): for n = 8 (mod 24), p = n^2+n+1 prime and H a planar difference set, the reductions y_s of n eta_s modulo a prime above 3 solve Xia's system (1) with shift sigma (the Frobenius law for Gauss sums, s2_xia.tex:83, proved in the text at :87, and chi(-1) = -1, chi(4) = 1, eta_s eta_{s+n/2} = n and n^2 = p = 1 mod 3 are steps of the proof; Lean proves the consequence (F1) for the reductions through Gauss periods instead)	origin_xia_system	
+S22a	Section 2.2 (s2_xia.tex:108-113): for a prime p' = 1 (mod 3n) whose subgroup H' of index n has odd order and contains 2, the reductions of n times the Gauss periods of H' solve the norm-free system with shift sigma', a divisor of n for a suitable choice of varpi (so (L1), (L3), (L4) and the sum of (L2) hold without any difference set)	aux_primes_nf	
+S22l	Section 2.2 (s2_xia.tex:84-88): the reflection and product laws for Gauss sums, [Xia, Lemma 2.1] - CITED, not formalized (no row needs them: the rows reach the equations through Gauss periods)		
+I3c	P10s_main.tex:134-136: for n = 2^e the count of the norm-free system is 4(3^{n/4}-1), for every even sigma (the general count: line A)	intro_count_pow2	thm_A,thm_4_1_pow2
+N8a	s3_pow2.tex:102-111 (n = 8): the set-up at :102-106 (mu_8 lies in F_9; iota = xi_0^2 with iota^2 = -1 and xi_0^6 = -iota; the four layers; the two cubing orbits O and O^{-1} on the top layer: the case e = 3 of rows thm_3_1_xi0, thm_3_1_step1 and sec_2_3_layers); a solution of the norm-free system is given by theta = yhat(xi_0) with theta^8 = -1 (8 values) and the two signs S, yhat(1); 32 solutions (Theorem 3.1 with e = 3)	thm_3_1_bij,thm_3_1_card,thm_3_1_theta_set	thm_3_1_xi0,thm_3_1_step1,sec_2_3_layers
+N8T	s3_pow2.tex:111-125 (n = 8): the table of the values of yhat, the examples "For instance ...", the closing condition of the orbit O and y_t = -sum_xi yhat(xi) xi^{-t} - CHECKED BY COMPUTER (checks/n8/n8_text_check.py, on all 32 solutions and every xi_0 of order 8), not formalized		
+N8K	s3_pow2.tex:127-145 (n = 8): the two cases theta^4 = iota and theta^4 = -iota, and N(y_0) = -1 iff S yhat(1) theta^4 = -iota - CHECKED BY COMPUTER (both programs: checks/n8/n8_details.py and n8_text_check.py), not formalized (what the paper concludes from it is PROVED: lines N8N, N8C)		
+N8N	s3_pow2.tex:146-148 and :163: for n = 8 the two norm conditions are the same condition (on the 32 solutions of the norm-free system)	ex_n8_norms	rem_3_3
+N8C	s3_pow2.tex:148-149: the condition holds for exactly half of the 32 solutions, so for n = 8 Xia's system with sigma = 2 has exactly 16 solutions	ex_n8_norms,ex_n8_count	thm_3_1_card
+N8H	s3_pow2.tex:151-152: p = 73 is prime, H = {1,2,4,8,16,32,37,55,64} is the group generated by 2 modulo 73, and H is a planar difference set	ex_n8_H	intro_planar_2_8
+N8P	s3_pow2.tex:152-154 (with Section 2.2, s2_xia.tex:70-75): for n = 8 the reductions y_s of 8 eta_s solve Xia's system with sigma = 2, and yhat(1) = sum_s y_s = 1	ex_n8_plane,ex_n8_setting_nonempty	ex_n8_H
+N8S	s3_pow2.tex:154-156: Xia's system (n = 8, sigma = 2) is preserved by the translations y_t -> y_{t+b} and by y -> -y	ex_n8_symm	
+N8A	s3_pow2.tex:156-158 (and P10s_main.tex:193): the 8 translates of the plane's vector and their negatives are 16 distinct vectors, and every solution of Xia's system with sigma = 2 is one of them (that PG(2,8) is a projective plane: not formalized, no projective planes in Lean's library; its difference set: line N8H)	ex_n8_all,ex_n8_setting_nonempty	ex_n8_symm,rem_3_3
+N8I	P10s_main.tex:56 ("For n=8 we determine all its solutions: the translates of the solution given by PG(2,8) and their negatives") and :193 ("finds every solution"): 16 of the 32 solutions of the norm-free system solve Xia's system with sigma = 2, and they are the translates of the vector of PG(2,8) and their negatives	ex_n8_count,ex_n8_all,ex_n8_plane,ex_n8_setting_nonempty	thm_3_1_card
+N8F	s5_twonorms.tex:113-116 (n = 8; the fibres of Section 3.2): the values of yhat on mu_4 fix theta^2, S and yhat(1), so a fibre is a pair {theta, -theta} with Phi = 2 points, there are 16 fibres, and the 16 solutions of Xia's system fill 8 of them	ex_n8_fibres	link_L2,thm_5_1_c_count
+F1	Figure 2, right panel (fig1_before_after.tex:56): for n = 32 the norm-free system has 26 240 solutions in 320 fibres of 82, and at most 1 280 of them solve Xia's system (Table 4)	fig2_n32	thm_5_1_c_count,link_L3,link_L1
+# NOT COUNTED (restatements and a status sentence, no new claim): the Figure 2 caption (P10s_main.tex:182-185) restates Theorem A's count and Theorem B(a) (lines A, B) and the plane-to-solution arrow (line S22o); its "No dot is marked as a solution: for n>8 none is known" is a status sentence. Figure 1's note "This paper, for σ=2: an upper bound for the number of solutions" (fig0_chain.tex:23) restates Theorem B. Figure 1's other notes: fig0_chain.tex:22 reports cited work (as the introduction does, P10s_main.tex:86-89) and fig0_chain.tex:24 restates Theorem A (line A). Figure 2's left panel restates Xia's Theorem 1.3(b) (fig1_before_after.tex:30-32), reports Xia's computation for n = 32 (fig1_before_after.tex:39) and states that Xia's conjecture is open (fig1_before_after.tex:41); its right panel restates the plane-to-solution arrow, line SNF and Theorem A (fig1_before_after.tex:46-48; lines S22o, SNF, A) and states that Xia's question is still open (fig1_before_after.tex:58). Figure 2's numbers for n = 32 (fig1_before_after.tex:56) are line F1.
+SNF	P10s_main.tex:133-134 and s2_xia.tex:141 ("every solution of Xia's system solves it"): for every even n with n = 2 (mod 3) and every divisor sigma of n, every solution of Xia's system with shift sigma solves the norm-free system with shift sigma	xia_sub_nf_even	xia_sub_nf
+L35	s6_primes.tex:169 (proof of Corollary 6.5, "For prime p and 4 | n, this reproves" Xia's Lemma 3.5): for every n with 4 | n and p = n^2+n+1 prime and every prime r not dividing pn, (-1)^{sigma_r} = ((-1)^{n/2}p/r) = (p/r)	xia_lemma_3_5_four	xia_lemma_3_5,cor_6_5_sign_chain
+X34r	s6_primes.tex:136-139 and P10s_main.tex:280 ("Xia also derived systems in every characteristic"): if a plane of order n exists, Xia's Theorem 3.4(b) in characteristic r gives y with (L1_r)-(L4_r) - CITED, not formalized (a result of Xia's for general r; Lean proves the instances r = 5, n = 2^e, inside Proposition 6.1 given Xia's Proposition 1.2 (row xia_thm_3_4b), and r = 3, n = 8 mod 24, given p prime and the difference set (row origin_xia_system); the plane enters through the theorems of Kantor and of Thas and Zagier. P10s_main.tex:280, (L4) "takes this form because" 2 is in H, Xia's Lemma 4.1: PROVED in Lean for n = 2^e with e odd (row xia_lemma_4_1); for n = 8 (mod 24), p prime and H a planar difference set, 2 in H is a step inside the proof of row origin_xia_system)		xia_lemma_4_1,origin_xia_system
+NE	P10s_main.tex:136 (and the abstract, P10s_main.tex:53-54): "So any proof that Xia's system has no solution must use the norm equation itself, not only its sum": for n = 8 (mod 24) and p = n^2+n+1 prime, Xia's shift sigma is even (sigma = 2 mod 4, Lemma 2.2), the norm-free system with that sigma has a solution (Theorem A), and every solution of Xia's system solves it (n = 2 mod 3)	thm_A,lem_2_2_sigma,xia_sub_nf_even	

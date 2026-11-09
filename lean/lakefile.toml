@@ -1,4 +1,4 @@
-# Lean project for the paper "Xia's equations for the Higman-McLaughlin (1961) conjecture". Lean 4 v4.35.0 + Mathlib.
+# Lean project for the paper "Xia's equations for the Higman-McLaughlin (1961) conjecture: exact solution counts when the norm equation is replaced by its sum". Lean 4 v4.35.0 + Mathlib.
 name = "XiaLean"
 version = "0.1.0"
 defaultTargets = ["Xia"]

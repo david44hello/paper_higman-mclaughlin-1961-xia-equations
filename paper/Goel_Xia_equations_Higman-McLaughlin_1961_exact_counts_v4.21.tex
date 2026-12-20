@@ -1,0 +1,1375 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage{array}
+\usepackage[margin=1in]{geometry}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Xia's equations for the Higman-McLaughlin (1961) conjecture: exact solution counts when the norm equation is replaced by its sum}, pdfauthor={Dave Goel}}
+\hypersetup{colorlinks,linkcolor=black,citecolor=black,urlcolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\hy}{\widehat{y}}
+\newcommand{\hu}{\widehat{u}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title[Xia's equations for the Higman--McLaughlin (1961) conjecture]{Xia's equations for the Higman--McLaughlin (1961) conjecture: exact solution counts when the norm equation is replaced by its sum}
+\author{Dave Goel}
+\thanks{\raggedright Expanded version, with further results~\cite{expanded}: \url{https://doi.org/10.5281/zenodo.23609692}\spacefactor3000\relax}
+\subjclass[2020]{Primary 51E15; Secondary 05B10, 11T22, 11T24}
+\keywords{flag-transitive projective plane, planar difference set, finite fields, Gauss sums, Xia's equations}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{36pt}
+\begin{center}
+\vspace{-1.0\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.23874482}{First version: November 4, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.3\baselineskip}
+\begin{abstract}
+Every known finite flag-transitive projective plane is Desarguesian, and it is an old conjecture, first mentioned by Higman and
+McLaughlin in 1961, that there are no others. By theorems of Kantor and of Thas and Zagier, a counterexample of order $n$ would force $p=n^2+n+1$ to be prime and make the subgroup of order $n+1$ of $\F_p^\times$
+a planar difference set. Then $n\equiv8\pmod{24}$, and from the difference set Xia derived a further necessary condition: a system
+of polynomial equations over a field of characteristic $3$ has a solution. The system consists of a
+Frobenius relation, a norm equation, an autocorrelation equation and a doubling equation, and Xia conjectured that it has no solution for $n>8$. We completely solve the norm-free system, obtained
+by replacing the norm equation by its sum over all indices: for every $n\equiv8\pmod{24}$ and every even divisor $\sigma$ of $n$ (the
+shift in the Frobenius relation), the resulting system has
+exactly $4\prod_i(3^{L_i}-1)$ solutions, where the $L_i$ are the lengths of explicit Frobenius orbits on roots of unity. So any
+proof of Xia's conjecture must use the norm equation itself. For $\sigma=2$ we show that, once the Fourier transform of the unknowns
+is fixed on the $(n/2)$-th roots of unity, the norm equation becomes two conditions, each involving only one eigenspace of an involution of
+the remaining parameters. For $n=2^e$ with $e\ge5$ odd the two conditions are not independent: the remaining parameters lie on a conic. Xia's system with $\sigma=2$ has at most
+$16\,(4/3)^{b}\,3^{n/8}$ solutions ($b\ge0$ is an explicit integer, $b=0$ when $16\mid n$), and at most $16(3^{n/8}-1)$ when $n=2^e$ with $e\ge5$ odd. For $8\mid n$, the analogous exact count, $4\prod_i(r^{L_i}-1)$, holds for the norm-free versions of
+Xia's systems in every characteristic $r$ with $r\nmid pn$ and $r\not\equiv-1$ modulo the $2$-part of $n$. Both conjectures remain open. These results are verified in Lean.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (all times UTC; \href{https://github.com/david44hello/paper_higman-mclaughlin-1961-xia-equations/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-05, 03:34 UTC} --- v3.70 (first Zenodo release of focused preprint; first version November~4, 2026): \href{https://doi.org/10.5281/zenodo.23874482}{doi:10.5281/zenodo.23874482} (latest at \href{https://doi.org/10.5281/zenodo.23874481}{doi:10.5281/zenodo.23874481}).
+\item \textbf{2026-11-23, 10:35 UTC} --- v4.20: Zenodo \href{https://doi.org/10.5281/zenodo.24461814}{doi:10.5281/zenodo.24461814}.
+\item \textbf{2026-12-20, 22:19 UTC} --- v4.21 (this version; Zenodo draft reserved; Lean wording standardized, mathematics and cited \texttt{v3.71} proof unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25465017}{doi:10.5281/zenodo.25465017} and GitHub \url{https://github.com/david44hello/paper_higman-mclaughlin-1961-xia-equations/tree/v4.21}
+\end{itemize}}
+\footnotetext[2]{\raggedright These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_higman-mclaughlin-1961-xia-equations/tree/v3.71/lean} Details: Fifty of the 55 printed claims (including Theorems~A, B, and~C and Corollary~6.5) are proved outright in Lean~4 using only Lean's three standard axioms (zero custom axioms); Proposition~6.1 takes Xia's Proposition~1.2 as its sole external hypothesis; the remaining four rows restate cited literature, and both the Higman--McLaughlin and Xia conjectures remain open. On tag \texttt{v3.71}, the standalone \texttt{lake comparator} check using nanoda 0.4.32 covers 139 selected statements from the archived comparison roster (distinct from the 55 printed claims and from the separate \texttt{v4.10} census).}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+A projective plane is \emph{flag-transitive} if its collineation group acts transitively on the incident point--line pairs. The
+Desarguesian planes $\mathrm{PG}(2,q)$ are flag-transitive, and it is an old conjecture, first mentioned by Higman and McLaughlin
+\cite{HigmanMcLaughlin1961} in 1961 (see \cite[p.~174]{TZ}), that among the finite planes there are no others. We call this the Higman--McLaughlin (1961) conjecture. It is still open. A \emph{counterexample} would be a non-Desarguesian finite flag-transitive plane.
+Kantor \cite[Theorem~A]{Kantor} showed, using the classification of finite simple groups, that a finite flag-transitive plane of
+order $n$ is Desarguesian, or else its collineation group is a Frobenius group of odd order $(n^2+n+1)(n+1)$ and $p=n^2+n+1$ is
+prime. In the second case (Thas and Zagier
+\cite[Proposition~2.1, Theorem~2.4]{TZ}) the plane is the development of the subgroup $H$ of order $n+1$ of $\F_p^\times$: its lines are the translates $H+x$ with $x\in\F_p$. So the question is whether $H$ can be a planar difference set, that is, whether
+every non-zero element of $\F_p$ can be written as a difference $h-h'$ of two elements of $H$ in exactly one way. For $n=2$ ($H=\{1,2,4\}$ in $\F_7$) and $n=8$ it can,
+and the planes are $\mathrm{PG}(2,2)$ and $\mathrm{PG}(2,8)$. In a counterexample, $8\mid n$ (Jungnickel and Vedder \cite{JungnickelVedder1984}; also Feit \cite{Feit1990}); every divisor
+of $n$ lies in $H$ (Feit \cite{Feit1990}; see also \cite[p.~175]{TZ}); $n\equiv2\pmod3$ (\cite[p.~189]{TZ}, \cite[Lemma~4.1]{Xia});
+and $n\ge2\cdot10^{11}$ (\cite[Appendix]{TZ}). K.~Thas \cite{KThas2003} gave an elementary proof of the divisor condition.
+
+For the orders $n=2^e$ the published non-existence proofs of Feit \cite{Feit1990} and of Ho and Pott \cite{HoPott1990} use a result of Gordon, Mills and
+Welch \cite{GMW1962} beyond the hypotheses under which it is proved. For Feit's argument (in the proof of \cite[Theorem~A]{Feit1990}) this is pointed out by Thas and Zagier
+\cite[Remark~1.2]{TZ}. Ho and Pott state in \cite[Theorem~2.2]{HoPott1990} that for every cyclic projective plane of order
+$\ell^k$ ($\ell$ prime) the multipliers are the powers of $\ell$, and use this in the proof of their Lemma~3.1(2). Gordon, Mills
+and Welch \cite[Theorem~5]{GMW1962} prove this statement only for the difference sets that they construct, a class that includes
+the Singer difference sets. So the orders $n=2^e$ with $p$ prime and $n\ge2\cdot10^{11}$ appear to remain open. If $p=2^{2e}+2^e+1$ is prime, $e$ is a power of $3$: if $e=3^km$ with $m>1$ and $3\nmid m$, then $2^{2\cdot3^k}+2^{3^k}+1$ is a proper divisor of $p$. Hence $e\ge3^8$, as $n\ge2\cdot10^{11}$ and $p$ has a prime factor below $3\cdot10^5$ for $e=3^4,\dots,3^7$. Our results do not exclude any of these orders.
+
+Xia \cite[Theorem~1.3(b)]{Xia} derived a necessary condition from the Gauss periods of $H$. If a counterexample of order $n>8$ exists, then $n\equiv8\pmod{24}$, and for some even
+divisor $\sigma$ of $n$ the system \eqref{eq:xia12} below, in $n$ unknowns $y_0,\dots,y_{n-1}$ from
+$\F_{3^{n/\sigma}}$ (subscripts modulo $n$), has a solution: the reductions of $n$ times these periods (Remark~\ref{rem:gauss}). Its four lines are a Frobenius relation (L1) with shift~$\sigma$, a norm equation (L2), an autocorrelation equation (L3)
+and a doubling equation (L4):
+\begin{equation}\label{eq:xia12}
+\begin{aligned}
+&\text{(L1)}\quad y_{s+\sigma}=y_s^3, && s=0,1,\dots,n-1,\\
+&\text{(L2)}\quad y_s\,y_{s+n/2}=-1, && s=0,1,\dots,n/2-1,\\
+&\text{(L3)}\quad \textstyle\sum_{t=0}^{n-1}y_t\,y_{s+t}=0, && s=0,1,\dots,n/2-1,\\
+&\text{(L4)}\quad \textstyle\sum_{t=0}^{n-1}(-1)^t y_t\,y_{2s-t}=\bigl(y_s+y_{s+n/2}\bigr)\sum_{t=0}^{n-1}(-1)^t y_t, && s=0,1,\dots,n/2-1.
+\end{aligned}
+\end{equation}
+Xia conjectured, already in the first arXiv version of \cite{Xia} (2017), that for $n>8$ with $n\equiv8\pmod{24}$ the system has no solution for any even $\sigma\mid n$ \cite[Conjecture~5.2]{Xia}. We call \eqref{eq:xia12} Xia's system and this conjecture Xia's conjecture. Xia reports
+that it holds for $n=32$ \cite[Section~5]{Xia}. Figure~\ref{fig:chain} shows the chain of reductions from a counterexample to Xia's system, and where the results of this paper sit in it.
+
+\begin{figure}[tp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  chainbox/.style={draw, rounded corners=2pt, align=flush center, text width=6.0cm, inner sep=4pt},
+  ours/.style={chainbox, very thick},
+  note/.style={align=flush left, text width=6.6cm, inner sep=2pt},
+  opennote/.style={note, draw, dashed, inner sep=4pt},
+  imp/.style={-{Implies}, double, double distance=1.6pt, shorten >=1pt, shorten <=1pt}
+]
+\node[chainbox] (P) at (0,0) {A non-Desarguesian finite flag-transitive projective plane of order $n$ (hypothetical)};
+\node[chainbox, below=1.25cm of P] (D) {$p=n^2+n+1$ is prime, and the subgroup $H$ of order $n+1$ of $\F_p^\times$ is a planar difference set};
+\node[chainbox, below=1.25cm of D] (X) {$n\equiv8\pmod{24}$, and Xia's system (L1)--(L4) has a solution for some even $\sigma\mid n$};
+\node[ours, below=1.25cm of X] (N) {The norm-free system, (L1), (L3), (L4) and the sum of (L2) over $s$, has a solution};
+\draw[imp] (P) -- node[right=3pt, align=left] {Kantor \cite[Theorem~A]{Kantor};\\ Thas and Zagier \cite[Proposition~2.1, Theorem~2.4]{TZ}} (D);
+\draw[imp] (D) -- node[right=3pt] {Xia \cite[Theorem~1.3(b)]{Xia}} (X);
+\draw[imp] (X) -- node[right=3pt] {sum of (L2) over $s$} (N);
+\node[opennote, right=0.5cm of P] (Pn) {Open: the Higman--McLaughlin conjecture says that no such plane exists.};
+\node[note, right=0.5cm of D] (Dn) {Known: $8\mid n$, $n\equiv2\pmod3$, every divisor of $n$ lies in $H$, and $n\ge2\cdot10^{11}$.};
+\node[opennote, right=0.5cm of X] (Xn) {Open: Xia's conjecture says that there is no solution for $n>8$.}; \node[note, below=3pt of Xn] (Xb) {This paper, for $\sigma=2$: an upper bound for the number of solutions (Theorem~\ref{thm:B}).};
+\node[note, right=0.5cm of N] (Nn) {This paper: true for every even $\sigma\mid n$, and the solutions are counted exactly (Theorem~\ref{thm:A}).};
+\end{tikzpicture}
+
+\caption{The known chain of reductions, and where the results of this paper sit. The first three boxes concern a hypothetical plane of order $n$; the last holds for every $n\equiv8\pmod{24}$ (Theorem~\ref{thm:A}). Each double
+arrow is an implication for such a plane: the first two are proved in the cited works, and the last one sums (L2) over $s$. Dashed frames mark the two open conjectures, and the thick frame the condition that this paper proves.
+}\label{fig:chain}
+\end{figure}
+
+\begin{table}[b]
+\caption{The best results before this paper, and the new results. Here $2^a$ is the $2$-part of $n$, the $L_i$ are lengths of explicit
+Frobenius orbits on roots of unity, and $\sigma_r$ is Xia's shift in characteristic $r$ (Theorems~\ref{thm:A}--\ref{thm:C}
+below).}\label{tab:results}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.56\textwidth}}
+\hline
+Best result before this paper & New result\\
+\hline
+No count; Xia's heuristic compares $n$ unknowns with $5n/2$ equations \cite[Section~5]{Xia} & The norm-free system, for every even divisor $\sigma$ of every $n$ with \mbox{$8\mid n$} and \mbox{$3\nmid n$}, in particular every \mbox{$n\equiv8\pmod{24}$}: exactly $4\prod_i(3^{L_i}-1)$ solutions, always at least
+one (Theorem~\ref{thm:A})\\[3pt]
+No solution for $n=32$, reported in \cite[Section~5]{Xia}; no published bound for
+larger $n$ & Xia's system, $\sigma=2$: at most $16(3^{n/8}-1)$ solutions for $n=2^e$, $e\ge5$ odd, and at most $16\,(4/3)^{b}\,3^{n/8}$ for
+every $n\equiv8\pmod{24}$, where $b$ is the number of case-B blocks (defined before Theorem~\ref{thm:B}), $b=0$ when $16\mid n$ (Theorem~\ref{thm:B})\\[3pt]
+No count; the systems exist \cite[Theorem~3.4]{Xia}, and Xia's shift satisfies a sign condition \cite[Lemma~3.5]{Xia} & For \mbox{$8\mid n$}, the norm-free systems in characteristic \mbox{$r\nmid pn$}, \mbox{$r\not\equiv-1\pmod{2^a}$}: exactly \mbox{$4\prod_i(r^{L_i}-1)$} solutions for Xia's shift $\sigma_r$, none for a shift of the other parity
+(Theorem~\ref{thm:C})\\
+\hline
+\end{tabular}
+\end{table}
+
+Our results separate what the norm equation contributes from what the other three equations force. Summing
+$y_s\,y_{s+n/2}=-1$ over all $s\in\mathbb{Z}/n$ gives $R(n/2)=-n$, where $R(s):=\sum_ty_t\,y_{t+s}$ is the
+periodic autocorrelation of $y$. As $n\equiv2\pmod3$, $-n=1$ in $\F_3$. We call the system (L1), (L3), $R(n/2)=1$, (L4), for
+$y\in\F_{3^{n/\sigma}}^{\,n}$, the \emph{norm-free system with shift $\sigma$}, and for $\sigma=2$
+simply the \emph{norm-free system}. It makes sense for every even $n$.
+Every solution of Xia's system solves the norm-free system with the same $\sigma$, and for $\sigma=2$ the solutions of Xia's system are exactly those of the
+norm-free system that satisfy two norm conditions, $\Nm(y_0)=\Nm(y_1)=-1$, where $\Nm(x)=x^{1+3^{n/4}}$ is the norm from $\F_{3^{n/2}}$ to $\F_{3^{n/4}}$ (Section~\ref{sec:xia}). For $\sigma=2$, fix the values of the Fourier transform of $y$ on the $(n/2)$-th roots of unity (the \emph{lower layers}). The solutions of the norm-free system with these values form a \emph{fibre}, and Theorem~\ref{thm:B} places it in an $\F_3$-vector space $V$ with an involution $T$ whose eigenspaces are $V_+$ and $V_-$. Table~\ref{tab:results} and Figure~\ref{fig:beforeafter} compare
+our results with earlier work.
+
+\begin{figure}[tp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=flush center, text width=7.3cm, inner sep=4pt},
+  sysbox/.style={box, minimum height=1.75cm},
+  openbox/.style={draw, dashed, align=flush center, text width=7.3cm, inner sep=4pt},
+  imp/.style={-{Implies}, double, double distance=1.6pt, shorten >=1pt, shorten <=1pt},
+  axis/.style={-{Stealth[length=4pt]}, thin, black!70},
+  testA/.style={densely dashed, very thick, red!70!black},
+  testB/.style={densely dashed, very thick, blue!70!black},
+  crossing/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4.2pt}
+]
+\node[font=\small\bfseries] (Lh) at (3.9,0) {Known before};
+\node[box, below=0.25cm of Lh] (Lp) {A non-Desarguesian flag-transitive plane\\ of order $n>8$ (hypothetical)};
+\node[sysbox, below=0.75cm of Lp] (Ls) {Xia's system, for some even $\sigma$:\\ (L1) Frobenius, (L2) norm,\\ (L3) autocorrelation, (L4) doubling};
+\draw[imp] (Lp) -- node[right=2pt] {Xia \cite[Theorem~1.3(b)]{Xia}} (Ls);
+\begin{scope}[shift={($(Ls.south)+(0,-2.2)$)}]
+  \fill[black!8] plot[smooth cycle, tension=0.8]
+    coordinates {(-2.1,0.2) (-1.2,1.15) (0.3,0.95) (1.9,1.2) (2.3,0.1) (1.2,-1.05) (-0.4,-0.8) (-1.7,-1.1)};
+  \draw[pattern=north east lines, pattern color=black!45] plot[smooth cycle, tension=0.8]
+    coordinates {(-2.1,0.2) (-1.2,1.15) (0.3,0.95) (1.9,1.2) (2.3,0.1) (1.2,-1.05) (-0.4,-0.8) (-1.7,-1.1)};
+  \node[fill=white, inner sep=2pt, font=\large] at (0,0.05) {?};
+  \node[align=flush center, anchor=north] at (0,-1.45) {its solutions: no count, no structure;\\ none for $n=32$ \cite[Section~5]{Xia}};
+\end{scope}
+\node[openbox, anchor=north] (Lo) at ($(Ls.south)+(0,-5.25)$) {Xia's conjecture \cite[Conjecture~5.2]{Xia}: no\\ solution for $n>8$. It is open, and so\\ is the Higman--McLaughlin (1961) conjecture.};
+\draw[black!40] (8.25,-0.2) -- (8.25,-10.9);
+\node[font=\small\bfseries] (Rh) at (12.6,0) {Known after this paper};
+\node[box, below=0.25cm of Rh] (Rp) {Xia's system (L1)--(L4): a plane gives\\ a solution; the converse is not claimed};
+\node[sysbox, below=0.75cm of Rp, fill=green!12, draw=green!45!black] (Rs) {Norm-free system: (L2) replaced by\\ its sum $R(n/2)=1$. Exactly $4\prod_i(3^{L_i}-1)$\\ solutions, always at least one, for every\\ even divisor $\sigma$ of $n$ (Theorem~\ref{thm:A})};
+\draw[imp] (Rp) -- node[right=2pt] {each solution also solves} (Rs);
+\begin{scope}[shift={($(Rs.south)+(0,-2.2)$)}]
+  \draw[axis] (-3.1,0) -- (3.2,0) node[right, black] {$V_+$};
+  \draw[axis] (0,-1.4) -- (0,1.5) node[above, black] {$V_-$};
+  \draw[thick, green!45!black] (0,0) ellipse (2.2cm and 1.1cm);
+  \node[font=\scriptsize, text=green!45!black, anchor=north west, inner sep=1pt] at (2.3,-0.12) {fibre};
+  \draw[testA] (-1.4,-1.35) -- (-1.4,1.35);
+  \draw[testA] (1.4,-1.35) -- (1.4,1.35);
+  \draw[testB] (-3.4,0.6) -- (2.9,0.6);
+  \draw[testB] (-3.4,-0.6) -- (2.9,-0.6);
+  \node[anchor=south, fill=white, inner sep=0.5pt, font=\scriptsize, text=red!70!black] at (1.4,1.35) {$\Nm(y_0)=-1$};
+  \node[anchor=south west, fill=white, inner sep=0.5pt, font=\scriptsize, text=blue!70!black] at (-3.4,0.62) {$\Nm(y_1)=-1$};
+  \foreach \sx in {-1,1} \foreach \sy in {-1,1} \node[crossing] at (1.4*\sx,0.6*\sy) {};
+  \node[align=flush center, anchor=north] at (0,-1.45) {one fibre for $\sigma=2$ (lower layers fixed):\\ $\Nm(y_0)$ depends only on $V_+$, and $\Nm(y_1)$ only on $V_-$;\\ at most $4$ solutions of Xia's system (Theorem~\ref{thm:B})};
+\end{scope}
+\node[openbox, anchor=north] (Ro) at ($(Rs.south)+(0,-5.25)$) {Still open: does Xia's system have a solution\\ for some $n>8$? The Higman--McLaughlin\\ (1961) conjecture stays open too.};
+\end{tikzpicture}
+
+\caption{Xia's system before and after this paper. Left: a plane gives a solution of Xia's system (one-way arrow); the
+solutions were not classified. Right: with the norm equation replaced by its sum $R(n/2)=1$, the solutions are counted exactly
+(Theorem~\ref{thm:A}); for $\sigma=2$ each of the two norm conditions depends on one eigenspace of an involution $T$, and each fibre contains at most $4$ solutions of Xia's system (Theorem~\ref{thm:B}). The right picture is a schematic of one fibre (the
+closed curve) inside $V=V_+\oplus V_-$. The dashed vertical lines mark where $\Nm(y_0)=-1$ (at most two values of the
+$V_+$-component), and the dashed horizontal lines where $\Nm(y_1)=-1$ (at most two values of the $V_-$-component). A solution
+of Xia's system would be a crossing on the curve. Whether one exists for some $n>8$ is open, so the
+crossings (circles) are drawn off the curve. The involution $T$ fixes $V_+$ and negates $V_-$; the crossings on the curve, if there are any, form one orbit of the group generated by $T$ and $v\mapsto-v$.}\label{fig:beforeafter}
+\end{figure}
+
+To state the results, write $n=2^a n_{\mathrm{odd}}$ with $a\ge3$, $n_{\mathrm{odd}}$ odd and $3\nmid n$, and let $\mu_n$ be the
+group of $n$-th roots of unity in an algebraic closure of $\F_3$. The elements of $\mu_n$ whose order has a given $2$-part form a \emph{layer}. The map $\xi\mapsto\xi^3$ permutes the \emph{top layer}, the layer of $2$-part $2^a$; its orbits there come in pairs $\{O,O^{-1}\}$ with $O\ne O^{-1}$, and for each pair
+$i\in I$ ($I$ indexes the pairs) we write $L_i$ for the common length of $O$ and $O^{-1}$, so that $\sum_{i\in I}L_i=n/4$. For $y\in\F_{3^{n/\sigma}}^{\,n}$ put
+$\hy(\xi):=\sum_ty_t\xi^t$ ($\xi\in\mu_n$).
+
+\begin{mainthm}\label{thm:A}
+Let $8\mid n$ and $3\nmid n$. For every even divisor $\sigma$ of $n$, the norm-free system with shift $\sigma$
+(Definition~\ref{def:normfree}) has exactly
+\[
+4\prod_{i\in I}\bigl(3^{L_i}-1\bigr)
+\]
+solutions. In particular it always has a solution. For an odd divisor $\sigma$ of $n$, the norm-free system with shift $\sigma$ has no solution.
+For $n\equiv8\pmod{24}$ every solution of Xia's system solves the norm-free system with the same $\sigma$, so any proof that
+Xia's system has no solution must use the norm equation itself, beyond its consequence $R(n/2)=1$.
+\end{mainthm}
+
+Xia also conjectured that such systems have no solution ``even after deleting some equations'' \cite[Section~1]{Xia}. Without the norm
+equation, the system has the trivial solution $y=0$. Theorem~\ref{thm:A} says more: replacing the norm equation by its consequence
+$R(n/2)=1$, which excludes $y=0$, still leaves solutions. Hence Xia's statement cannot extend to deleting the norm equation, even with $y=0$ excluded. Xia's numbered conjectures are not
+affected: Conjecture~5.2 keeps all four lines of \eqref{eq:xia12}, and Conjecture~5.4 deletes the Frobenius relation
+(L1), not the norm equation (L2).
+
+The proof of Theorem~\ref{thm:A} (Section~\ref{sec:normfree}, with Proposition~\ref{prop:allsigma} for $\sigma\ne2$) works in the Fourier coordinates of Proposition~\ref{prop:fourier}, in which the equations of the norm-free system take the form of the Frobenius, reflection and
+product laws for Gauss sums (Remark~\ref{rem:gauss}), and it constructs every solution layer by layer (Figure~\ref{fig:layers} shows the layers for $n=80$). The construction is not a free choice of parameters: when $n_{\mathrm{odd}}>1$
+the values of $\hy$ on the top layer (the \emph{top data}) must be compatible with the bottom
+layer $\mu_{n_{\mathrm{odd}}}$. The key observation is that the quotient $\hy'/\hy$ of the Fourier transforms of two solutions
+satisfies homogeneous versions of these laws. Hence the set of solutions is either empty or a \emph{torsor} under the finite group
+$K_n$ of functions that satisfy the homogeneous laws ($K_n$ acts on it by multiplication, freely and transitively), and in the second case it has exactly
+$|K_n|$ elements. We compute $|K_n|=4\prod_{i\in I}(3^{L_i}-1)$ with a surjective homomorphism from the group of homogeneous top data onto a
+finite group attached to the bottom layer; the same surjectivity gives top data that are compatible with the bottom layer,
+so the set is not empty. For $n=2^e$ every solution is given by one parameter and two signs (Theorem~\ref{thm:lemma8}).
+
+Theorem~\ref{thm:B} concerns $\sigma=2$. Xia's proof fixes $\sigma$ for each $n$ ($n/\sigma$ is the order of $3$ in $\F_p^\times/H$), and we call it the $\sigma$ of $n$ (Section~\ref{sec:xia}). It is $2$ when $n=2^e\ge8$ with $p$ prime (Lemma~\ref{lem:sigma2}) and $10$ for $n=80$. To state the bound,
+note that $\xi\mapsto-\xi$ permutes the orbits of $\xi\mapsto\xi^3$ on the top layer. We group these orbits into \emph{blocks} (Figure~\ref{fig:layers}):
+a pair $\{O,O^{-1}\}$ is a block of \emph{case A} if $-O=O$ and of \emph{case B} if $-O=O^{-1}$, and every other orbit lies in a
+block $\{O,O^{-1},-O,-O^{-1}\}$ of \emph{case C}. We write $\mathcal A$, $\mathcal B$, $\mathcal C$ for the sets of blocks of each
+case and $b:=|\mathcal B|$. In cases A and B the length $L$ of $O$ is even, and we put $q_O:=3^{L/2}$. Case B occurs only when
+$a=3$, so $b=0$ when $16\mid n$ (Theorem~\ref{thm:8e}(b)).
+
+\begin{mainthm}\label{thm:B}
+Let $n\equiv8\pmod{24}$ and $\sigma=2$. The substitution $y\mapsto y^{(u)}$, $y^{(u)}_t:=y_{ut}$ with $u:=1+n/2$, is an
+involution of the solution set of the norm-free system. Fix the values of $\hy$ on $\mu_{n/2}$, the lower layers (all of $\mu_n$ except the top
+layer); the solutions with these values form a \emph{fibre}. Its points are given by top data in an explicit $\F_3$-vector
+space $V$ attached to the fibre. This space is the direct sum of the block parameter spaces of Section~\ref{sec:8e}. The substitution acts on the points of the fibre as an $\F_3$-linear involution $T$ of $V$ with eigenspaces $V_+$ and $V_-$ (Theorem~\ref{thm:8e}(c),(d)). For $n=2^e$ with $e\ge5$, the space $V$ is $\{x\in\F_{3^{n/2}}:x^{3^{n/4}}=-x\}$, a point of the fibre is given by $x=\hy(\xi_0)$ for a fixed $\xi_0$ of order $n$, and $T(x)=\xi_0^{n/4}x^{3^{n/8}}$ (Theorem~\ref{thm:decoupling}). On each fibre,
+$y_0$ is an injective function of the $V_+$-component alone and $y_1$ an injective function of the $V_-$-component alone, so the condition
+$\Nm(y_0)=-1$ involves only $V_+$ and $\Nm(y_1)=-1$ only $V_-$. Each fibre
+contains at most $4$ solutions of Xia's system, and Xia's system has at most
+\[
+16\prod_{\mathcal A}(q_O-1)\prod_{\mathcal B}(q_O+1)\prod_{\mathcal C}(3^{L}-1)\ \le\ 16\,(4/3)^{b}\,3^{n/8}
+\]
+solutions, where the products run over the blocks of each case and $L$ is the length of an orbit in the block
+(Section~\ref{sec:8e}). For $n=2^e$
+with $e\ge5$ odd this bound is $16(3^{n/8}-1)$, compared with the $4(3^{n/4}-1)$ solutions of the norm-free system.
+\end{mainthm}
+
+Theorem~\ref{thm:B} is Theorem~\ref{thm:8e} with Corollary~\ref{cor:8e}; for $n=2^e$ with $e\ge5$ it is Theorem~\ref{thm:decoupling} with
+Corollary~\ref{cor:decoupling}. It bears on a counterexample of order $n$ only when the $\sigma$ of $n$ is $2$. The bound of $4$ solutions per fibre is elementary. In $y_t=n^{-1}\sum_{\xi\in\mu_n}\hy(\xi)\xi^{-t}$, we call the sum over the lower layers the \emph{lower-layer part} of $y_t$ and the sum over the top layer its \emph{top-layer part} (Remark~\ref{rem:decouple}). On a fibre the lower-layer parts of $y_0$ and $y_1$ are constant, and $\Nm(y_j)$ is the square of the lower-layer part of $y_j$ minus the square of its top-layer part, so each norm condition determines one top-layer part up to sign. By (L1), $y$ is a function of $(y_0,y_1)$.
+The work lies in counting the fibres: their number is the count of Theorem~\ref{thm:A} divided by the size of a fibre (Theorem~\ref{thm:8e}(c)).
+
+The split $V=V_+\oplus V_-$ comes from the substitution $y\mapsto y^{(u)}$ of Theorem~\ref{thm:B}. Once a fibre is fixed, the proof extends the top data $\F_3$-linearly from the fibre to all of $V$ (the \emph{formal top function} of
+Section~\ref{sec:8e}). On the formal top function, $T$ acts by composition with the map $\xi\mapsto-\xi$ of the top layer, and at the points of the fibre it is the substitution itself, which preserves $y_0$ and replaces $y_1$ by its conjugate $\overline{y_1}=y_{1+n/2}$. The top-layer part of $y_0$, a plain sum over the top layer, is fixed by $T$, while that of $y_1$, which carries the factor $\xi^{-1}$, changes sign.
+So the first vanishes on $V_-$, where $T=-1$, and the second on $V_+$, where $T=1$. Together the two parts determine the point of $V$: by (L1), which the formal top function also satisfies in Fourier form (Section~\ref{sec:8e}), they determine the whole top-layer part of $y$, and Fourier inversion turns this into the top data, which give the point. Hence the top-layer part of $y_0$ alone determines the $V_+$-component, and that of $y_1$ the $V_-$-component, which is the injectivity in Theorem~\ref{thm:B}. So the condition $\Nm(y_0)=-1$ determines the $V_+$-component of a point of the fibre up to sign, and $\Nm(y_1)=-1$ determines its $V_-$-component up to sign.
+
+For $n=2^e$ with $e\ge5$ odd the two conditions are not independent: the points of a fibre form a conic
+in $V$ (Theorem~\ref{thm:decoupling}(c)), not a product of a subset of $V_+$ and a subset of $V_-$, so the $V_+$- and $V_-$-components allowed by the two conditions need not combine to a point of the fibre. For other $n$, Theorem~\ref{thm:8e}(c) describes the points of a fibre block by block (Table~\ref{tab:blocks} lists the blocks for the five smallest $n\equiv8\pmod{24}$). For every $n\equiv8\pmod{24}$ and $\sigma=2$, Xia's system has a solution if and only if, in some fibre, a $V_+$-component allowed by $\Nm(y_0)=-1$ and a $V_-$-component allowed by $\Nm(y_1)=-1$ add up to a point of the fibre. This is the open question drawn in Figure~\ref{fig:beforeafter}.
+
+Xia also derived systems in every characteristic $r\nmid pn$ \cite[Theorem~3.4]{Xia}. They have the same shape as \eqref{eq:xia12} because $2\in H$ \cite[Lemma~4.1]{Xia}. In these systems, (L1) becomes
+$y_{s+\sigma_r}=y_s^r$, with a shift $\sigma_r$ in place of $\sigma$, and (L2), (L3) read $y_sy_{s+n/2}=n^3$ and
+$\sum_ty_ty_{s+t}=n(1-p)$. Here Xia's shift $\sigma_r$ is defined by $\chi_r(r)=\varpi_r^{\sigma_r}$ for an $r$-adic multiplicative character $\chi_r$ of order $n$ on $\F_p$ (values in $\mathbb{C}_r$, as for $r=3$ in Section~\ref{sec:xia}) and a
+primitive $n$-th root of unity $\varpi_r$. For $r=3$, with $\varpi_3$ chosen so that $\sigma_3\mid n$ (as in Section~\ref{sec:xia}), it is the $\sigma$ of $n$. The character $\chi_r^{n/2}$ is the quadratic character of $\F_p$, so $(-1)^{\sigma_r}=\chi_r(r)^{n/2}=(r/p)$. Since $4\mid n$, we have
+$p\equiv1\pmod4$, and $r$ is odd as $r\nmid n$, so $(r/p)=(p/r)$ by quadratic reciprocity. Hence $\sigma_r$ satisfies the \emph{sign condition}
+$(-1)^{\sigma_r}=(p/r)$, which is \cite[Lemma~3.5]{Xia} in our setting. This argument needs only that $p$ is prime, not that a counterexample exists. In the \emph{norm-free system in characteristic $r$}, (L2) is
+again replaced by its sum, $R(n/2)=n^4$; (L4) is unchanged, and the unknowns lie in $\F_{r^{n/g}}$ with $g=\gcd(\sigma_r,n)$.
+
+\begin{mainthm}\label{thm:C}
+Let $8\mid n$ (here $3\mid n$ is allowed), let $2^a$ be the $2$-part of $n$, and let $r$ be a prime with $r\nmid pn$ and $r\not\equiv-1\pmod{2^a}$. Let $\sigma_r$ be any integer (Xia's shift is one choice),
+and let $L_i$ be the common length of $O$ and $O^{-1}$ for the $i$-th pair $\{O,O^{-1}\}$ of orbits of
+$\xi\mapsto\xi^r$ on the elements of $\mu_n$ (in an algebraic closure of $\F_r$) whose order is divisible by $2^a$. If
+$(-1)^{\sigma_r}\ne(p/r)$, the norm-free system in characteristic $r$ (Section~\ref{sec:L9r}) has no solution; if
+$(-1)^{\sigma_r}=(p/r)$, it has exactly $4\prod_{i}(r^{L_i}-1)$ solutions.
+\end{mainthm}
+
+Theorem~\ref{thm:C} is Theorem~\ref{thm:L9r}. Its proof follows that of Theorem~\ref{thm:A} with $3$ replaced by $r$; the new
+point is where the sign condition enters. Here $S:=\hy(-1)$ satisfies $S^2=\kappa:=n^2p$, and at the first step down from the top
+layer the Frobenius law picks up the factor $(-1)^{\sigma_r}S^{r-1}$, which is $(-1)^{\sigma_r}(p/r)$ by Euler's criterion
+($S^{r-1}=\kappa^{(r-1)/2}$). Thus the descent (the construction from the top layer down) closes exactly when $(-1)^{\sigma_r}=(p/r)$; otherwise the forced values contradict
+the reflection law. Xia's own shift $\sigma_r$ always satisfies the sign condition, so the case without solutions concerns only
+other shifts. Hence, for $r\not\equiv-1\pmod{2^a}$, and for every $r$ when $n=2^a$, no argument that uses one of these systems
+without its norm equation can exclude a counterexample (Corollary~\ref{cor:L9r}). What is new in Theorem~\ref{thm:C} is the exact count and
+the sufficiency of the sign condition for the norm-free system, not the systems or the sign condition themselves.
+
+The proofs use the discrete Fourier transform on $\mu_n$, finite group theory and linear algebra over finite fields.
+Section~\ref{sec:xia} recalls Xia's system and puts it in Fourier form. Section~\ref{sec:pow2} treats $n=2^e$, and Sections~\ref{sec:normfree} and~\ref{sec:8e} prove Theorems~\ref{thm:A} and~\ref{thm:B}.
+Section~\ref{sec:otherprimes} first treats $r=5$ for $n=2^e$, where one norm condition on $y_0$ remains
+(Corollary~\ref{cor:r5norm}), and then proves Theorem~\ref{thm:C}. An expanded version of
+this paper, with further results, is posted on Zenodo \cite{expanded}.
+
+
+\section{Xia's system and its Fourier form}\label{sec:xia}
+We recall Xia's theorem, reduce the system for $\sigma=2$ to the norm-free system and two norm conditions, and put the
+equations in the Fourier form that the later sections use.
+
+\subsection{Xia's theorem}
+Let $n\ge2$ and $p:=n^2+n+1$. We write $H$ for the subgroup of order $n+1$ of $\F_p^{\times}$ when $p$ is prime.
+\begin{theorem}[{Xia \cite[Theorem~1.3(b)]{Xia}}]\label{thm:xia}
+If there exists a finite non-Desarguesian flag-transitive projective plane of order $n$, then $p=n^2+n+1$ is prime,
+$n\equiv8\pmod{24}$, $n>8$, and there exist a positive even integer $\sigma$ dividing $n$ and $y_0,\dots,y_{n-1}\in\F_{3^{n/\sigma}}$
+such that \eqref{eq:xia12} of the introduction holds.
+\end{theorem}
+The system \eqref{eq:xia12} is the system~(12) in \cite[Conjecture~5.2]{Xia}. In (L4) the factor $y_s+y_{s+n/2}$ multiplies the whole
+alternating sum. The integer $\sigma$ comes from the proof of Theorem~1.3 in \cite{Xia}: if $\chi$ is a $3$-adic multiplicative character of
+order $n$ on $\F_p$, then $\chi(3)=\varpi^{\sigma}$ for a primitive $n$-th root of unity $\varpi$ in $\mathbb{C}_3$ and a positive
+divisor $\sigma$ of $n$. Here $\mathbb{C}_3$ is the completion of an algebraic closure of $\mathbb{Q}_3$. This $\sigma$ is determined by $n$ (see the proof of Lemma~\ref{lem:sigma2}), and we call it the \emph{$\sigma$ of $n$}. By Theorem~\ref{thm:xia} and its proof in \cite{Xia}, to exclude the planes of order $n$ it suffices to prove that \eqref{eq:xia12} has no
+solution for this $n$ and the $\sigma$ of $n$.
+
+\begin{lemma}\label{lem:sigma2}
+Let $8\mid n$ and let $p=n^2+n+1$ be prime. Then $3$ is a fourth power modulo $p$ if and only if $3\mid n$. Consequently, if
+$n\equiv8\pmod{24}$, then the $\sigma$ of $n$ satisfies $\sigma\equiv2\pmod4$, and $\sigma=2$ when $n$ is a power of $2$.
+\end{lemma}
+
+\begin{proof}
+Since $8\mid n$, $p\equiv1\pmod8$, so $-1$ is a fourth power modulo $p$, and $3$ is a fourth power if and only if $-3$ is. Since
+$4p=(2n+1)^2+3$, we have $-3\equiv(2n+1)^2\pmod p$; as $-1$ is a square (and $x^2=z^4$ means $x=\pm z^2$), $-3$ is a fourth power if and only if $2n+1$ is a square
+modulo $p$. Here $p$ is a prime larger than $2n+1$, so $\gcd(2n+1,p)=1$, and $3\nmid2n+1$ (else $3\mid4p$, so $p=3$). Applying Jacobi
+reciprocity twice ($p\equiv2n+1\equiv1\pmod4$) and using $\bigl(\frac{4}{2n+1}\bigr)=1$ and $4p\equiv3\pmod{2n+1}$, we get
+\[
+\Bigl(\frac{2n+1}{p}\Bigr)=\Bigl(\frac{p}{2n+1}\Bigr)=\Bigl(\frac{4p}{2n+1}\Bigr)=\Bigl(\frac{3}{2n+1}\Bigr)=\Bigl(\frac{2n+1}{3}\Bigr),
+\]
+which is $1$ if and only if $2n+1\equiv1\pmod3$, that is, $3\mid n$.
+
+For the consequence, write $3=g^c$ for a generator $g$ of $\F_p^{\times}$. Since $\chi(g)$ is a primitive $n$-th root of unity,
+$\chi(3)$ has order $n/\gcd(c,n)$. Xia takes $\varpi$ primitive and $\sigma\mid n$ with $\chi(3)=\varpi^{\sigma}$
+\cite[proof of Theorem~1.3]{Xia}, so $\varpi^{\sigma}$ has order $n/\sigma$, and $\sigma=\gcd(c,n)$. As $H=\ker\chi$, $n/\sigma$ is also the order of $3$ in $\F_p^\times/H$. This does not depend on $g$: another generator is $g^u$ with $\gcd(u,p-1)=1$, and $3=(g^u)^{c'}$
+gives $uc'\equiv c\pmod{p-1}$, so $\gcd(c',n)=\gcd(c,n)$ as $n\mid p-1$. Since $n\equiv8\pmod{24}$,
+$n\equiv2\pmod3$, so $p\equiv4+2+1\equiv1\pmod3$; also $p\equiv1\pmod4$. Quadratic reciprocity then shows that $3$ is a square modulo
+$p$, so $c$ is even. Since $3\nmid n$, by the first part $3$ is not a fourth power, so $c\equiv2\pmod4$. With $8\mid n$ this gives
+$\sigma=2\gcd(c,n_{\mathrm{odd}})$, where $n_{\mathrm{odd}}$ is the odd part of $n$. Since $\gcd(c,n_{\mathrm{odd}})$ is odd,
+$\sigma\equiv2\pmod4$, and $\sigma=2$ when $n$ is a power of $2$. (A power $n=2^e$ with $8\mid n$ and $p$ prime has $e$ odd: for $e$
+even, $n\equiv1\pmod3$ and $3\mid p$. So it lies in the range $n\equiv8\pmod{24}$.)
+\end{proof}
+
+We call the residue class $n\equiv8\pmod{24}$ \emph{Xia's range}. If a non-Desarguesian flag-transitive plane of order $n=2^e$ exists, then $n$ is in Xia's range (Theorem~\ref{thm:xia}) and the $\sigma$ of $n$ is $2$ (Lemma~\ref{lem:sigma2}).
+For $n_{\mathrm{odd}}>1$ the $\sigma$ of $n$ may exceed $2$. For $n=80$ it is $10$ by the proof of Lemma~\ref{lem:sigma2}, as $3^{1296}\equiv1\pmod{6481}$ makes $3$ a fifth power modulo $p$.
+Proposition~\ref{prop:allsigma} counts the solutions of the norm-free system with shift $\sigma$ for every even divisor $\sigma$ of $n$. In the next subsection, apart from Definition~\ref{def:normfree}, $\sigma=2$ and $n$ is in Xia's range.
+Then $m:=n/2\equiv4\pmod{12}$, so $m/2$ is even and $m\equiv1\pmod3$.
+
+\subsection{The norm-free system and the two norm conditions}
+With $\sigma=2$, (L1) ties every $y_t$ to $y_0$ or $y_1$, and (L2) reduces to two conditions. Put $F:=\F_{3^m}$, $\phi(x):=x^3$, $Q:=3^{m/2}$, $k_0:=\F_Q\subset F$, $\bar{x}:=\phi^{m/2}(x)=x^{Q}$ (the involution of $F$ over
+$k_0$), and $\Nm:=\Nm_{F/k_0}$, so $\Nm(x)=x\bar x$. By (L1) with $\sigma=2$,
+\[
+y_{2k}=\phi^k(y_0),\qquad y_{2k+1}=\phi^k(y_1)\qquad(k\in\mathbb{Z}/m),
+\]
+and $y_{t+m}=\overline{y_t}$. Hence (L2) holds if and only if $\Nm(y_0)=\Nm(y_1)=-1$.
+
+Let $R(s):=\sum_{t}y_t\,y_{t+s}$ for $s\in\mathbb{Z}/n$; then $R(-s)=R(s)$, so (L3) gives $R(s)=0$ for every $s\not\equiv m$, and
+(L2) gives $R(m)=\sum_t(-1)=-n$, which is $1$ in $\F_3$ as $n\equiv2\pmod3$. Let
+\[
+S:=\sum_{t=0}^{n-1}(-1)^t y_t .
+\]
+\begin{definition}\label{def:normfree}
+Let $\sigma$ be a divisor of $n$. The \emph{norm-free system with shift $\sigma$} is the system (L1), (L3), $R(m)=1$, (L4) for
+$y\in\F_{3^{n/\sigma}}^{\,n}$. For $\sigma=2$ we call it the \emph{norm-free system}; then $y\in F^n$.
+\end{definition}
+Hence the solutions of \eqref{eq:xia12} with $\sigma=2$ are exactly the solutions of the norm-free system with $\Nm(y_0)=\Nm(y_1)=-1$.
+
+\subsection{Fourier form}
+In this subsection $n$ is any even integer with $3\nmid n$, $m=n/2$, $F=\F_{3^m}$, and the norm-free system is defined as in
+Definition~\ref{def:normfree}. Let $\mu_n$ be the group of $n$-th roots of unity in an algebraic closure $\overline{\F}_3$ of $F$.
+For $y\in F^n$ put
+\[
+\hy(\xi):=\sum_{t\in\mathbb{Z}/n}y_t\,\xi^t\qquad(\xi\in\mu_n),\qquad\text{so}\qquad y_t=n^{-1}\sum_{\xi\in\mu_n}\hy(\xi)\,\xi^{-t}.
+\]
+Then $S=\hy(-1)$.
+
+\begin{proposition}\label{prop:fourier}
+Let $n$ be even with $3\nmid n$. The map $y\mapsto\hy$ is a bijection from the solutions of the norm-free system onto the functions
+$\hy\colon\mu_n\to\overline{\F}_3$ with
+\begin{align*}
+&\text{(F1)}\quad \hy(\xi^3)=\xi^6\,\hy(\xi)^3,\\
+&\text{(F3)}\quad \hy(\xi)\,\hy(\xi^{-1})=\xi^m,\\
+&\text{(F4)}\quad \hy(\xi)\,\hy(-\xi)=\hy(-1)\,\hy(\xi^2)
+\end{align*}
+for all $\xi\in\mu_n$ (the labels follow (L1), (L3), (L4); there is no (F2), as (L2) has been replaced by $R(m)=1$). Here (F1) is equivalent to (L1), (F3) to (L3) together with $R(m)=1$, and (F4) to (L4). Moreover,
+$\hy$ has no zero on $\mu_n$, $\hy(\xi^{3^k})=\xi^{2k3^k}\hy(\xi)^{3^k}$ for every $k\ge0$, and $S^2=(-1)^m$; so $S^2=1$ when $m$
+is even, in particular in Xia's range.
+\end{proposition}
+
+\begin{proof}
+(F1). We have $\hy(\xi)^3=\sum_t y_t^3\xi^{3t}$. If (L1) holds, this is $\sum_t y_{t+2}\xi^{3t}=\xi^{-6}\hy(\xi^3)$. Conversely, if (F1) holds
+on $\mu_n$, then cubing the inversion formula and using that $\xi\mapsto\xi^3$ permutes $\mu_n$ (and $n^{-1}\in\F_3$) gives $y_t^3=y_{t+2}$; then
+$y_t^{3^m}=y_{t+n}=y_t$, so $y_t\in F$. Iterating (F1) gives $\hy(\xi^{3^k})=\xi^{c_k}\hy(\xi)^{3^k}$ with $c_0=0$ and
+$c_{k+1}=6\cdot3^k+3c_k$, so $c_k=2k\,3^k$.
+
+(F3). We have $\hy(\xi)\hy(\xi^{-1})=\sum_{s}R(s)\xi^s$. Write $[P]$ for $1$ if $P$ holds and $0$ otherwise; the condition $R(s)=[s=m]$ for all $s\in\mathbb{Z}/n$ is exactly (L3) together with $R(m)=1$.
+By the inversion formula over $s$, this is equivalent to (F3) on all of $\mu_n$.
+
+(F4). Let $c(w):=\sum_t(-1)^t y_t\,y_{w-t}$; then $\sum_w c(w)\xi^w=\hy(-\xi)\hy(\xi)$. For odd $w$ the substitution $t\mapsto w-t$
+changes the sign of every term, so $c(w)=0$. (L4) says $c(2s)=S\,(y_s+y_{s+m})$ for $0\le s<m$; for $s\ge m$ both sides are
+unchanged by $s\mapsto s-m$, as $2s\equiv2(s-m)\pmod n$. Since $\sum_{s\in\mathbb{Z}/m}(y_s+y_{s+m})\xi^{2s}=\sum_{s\in\mathbb{Z}/n}y_s\xi^{2s}
+=\hy(\xi^2)$, (L4) is equivalent to (F4) on $\mu_n$, with $S=\hy(-1)$.
+
+Finally, (F3) shows that $\hy$ has no zero, and (F3) at $\xi=-1$ gives $S^2=\hy(-1)^2=(-1)^m$.
+\end{proof}
+
+\begin{remark}\label{rem:gauss}
+The identities (F1), (F3), (F4) have the shape of the Frobenius law, the reflection law and the Hasse--Davenport product law for
+Gauss sums (for the last two see \cite[Lemma~2.1]{Xia}). This is expected: in Xia's proof the $y_s$ are reductions of the sums $g_s$ of \cite[(1)]{Xia}, which are $n$ times Gauss
+periods \cite[\S2.3 and proof of Theorem~3.4]{Xia}.
+\end{remark}
+
+\begin{remark}[the two halves]\label{rem:decouple}
+Let $m$ be even. By (L1), $y_{t+m}=\overline{y_t}$. Write $y=y^++y^-$ with $y^+:=(y+\bar y)/2\in k_0^{\,n}$ (of period $m$) and
+$y^-:=(y-\bar y)/2$, so $\overline{y^-_t}=-y^-_t$ and $y^-_{t+m}=-y^-_t$. In (L3) and (L4) the cross terms
+$\sum_t y^+_t y^-_{t+s}$ and $\sum_t(-1)^t y^+_t y^-_{2s-t}$ change sign under $t\mapsto t+m$, so they vanish. Hence (L3) splits:
+$y^+$ has perfect periodic and $y^-$ perfect negaperiodic autocorrelation. (L4) does not split: its right side is
+$S(y_s+y_{s+m})=2Sy^+_s$. As $y^+$ has period $m$ and $y^-_{t+m}=-y^-_t$, $\hy^{+}$ vanishes where $\xi^m=-1$ and $\hy^{-}$
+where $\xi^m=1$. Thus $\hy=\hy^{+}$ on $\mu_m$ and $\hy=\hy^{-}$ on $\mu_n\setminus\mu_m$, and in the Fourier domain (L4) reads
+\[
+\hy^{+}(\xi)\,\hy^{+}(-\xi)=S\,\hy^{+}(\xi^2)\quad(\xi\in\mu_m),\qquad \hy^{-}(\xi)\,\hy^{-}(-\xi)=S\,\hy^{+}(\xi^2)\quad(\xi\in\mu_n\setminus\mu_m).
+\]
+So (L4) couples the halves, and the norm equation, $(y^+_t)^2-(y^-_t)^2=-1$ for every $t$, couples them index by index.
+Since $\mu_m$ is the union of the lower layers and $\mu_n\setminus\mu_m$ is the top layer, $y^+$ is the lower-layer part of $y$ and
+$y^-$ its top-layer part. Theorem~\ref{thm:B} fixes the first and studies the second.
+\end{remark}
+
+
+
+\section{The case \texorpdfstring{$n=2^e$}{n=2\textasciicircum e}}\label{sec:pow2}
+
+We treat $n=2^e$ first because every map is explicit here, and because for a possible counterexample of such an order the $\sigma$ of $n$ is $2$ (Lemma~\ref{lem:sigma2}), so that Theorem~\ref{thm:B} bears on it. In this section $n=2^e$ with $e\ge3$, $m=n/2$, $Q=3^{m/2}$, $F=\F_{3^m}$ and $k_0=\F_Q$, as in Section~\ref{sec:xia}. Such an $n$ is
+in Xia's range ($n\equiv8\pmod{24}$) exactly when $e$ is odd. We solve the norm-free system completely: its solutions are given by one parameter $\theta$ and
+two signs.
+
+\subsection{One parameter and two signs}\label{sec:lemma8}
+\begin{theorem}\label{thm:lemma8}
+Let $n=2^e$ with $e\ge3$, and fix $\xi_0\in F$ of order $n$. The norm-free system has exactly $4(Q-1)$ solutions $y\in F^n$. The map
+$y\mapsto(\hy(\xi_0),S,\hy(1))$ is a bijection onto
+\[
+\{\theta\in F:\ \theta^{Q-1}=-1\}\times\{1,-1\}\times\{1,-1\}.
+\]
+\end{theorem}
+The first set has $Q-1$ elements: $2(Q-1)$ divides $3^m-1=(Q-1)(Q+1)$, and the set is $\mu_{2(Q-1)}\setminus\mu_{Q-1}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lemma8}]
+\emph{Step 1 (the group $\mu_n$).} By the lifting-the-exponent lemma ($v_2$ is the $2$-adic valuation), $v_2(3^m-1)=v_2(m)+2=e+1$ and $v_2(Q-1)=v_2(m/2)+2=e$ (as $m/2=2^{e-2}$ is
+even), so $\mu_n\subset k_0\subset F$. Further $(\mathbb{Z}/2^e)^{\times}=\{\pm1\}\times\langle3\rangle$ with $\ord(3)=2^{e-2}=m/2$. Hence the
+elements of order $n$ form two Frobenius orbits $O=\{\xi_0^{3^k}\}$ and $O^{-1}=\{\xi_0^{-3^k}\}$ ($k\bmod m/2$), exchanged by
+$\xi\mapsto\xi^{-1}$. Every element of order $2^j$, $1\le j\le e-1$, has exactly two square roots $\pm\xi$ in $\mu_n$, both of
+order $2^{j+1}$.
+
+\emph{Step 2 (top layer).} Given a solution, put $\theta:=\hy(\xi_0)$; it is non-zero by Proposition~\ref{prop:fourier}. The iterate of
+(F1) with $k=m/2$ (so $3^k=Q\equiv1\pmod n$) gives
+\[
+\theta=\xi_0^{2kQ}\theta^Q=\xi_0^{mQ}\theta^Q=-\theta^Q,
+\]
+as $\xi_0^m=-1$ and $Q$ is odd; that is, $\theta^{Q-1}=-1$. Conversely, for such $\theta$ define $\hy(\xi_0^{3^k}):=\xi_0^{2k3^k}\theta^{3^k}$ for
+$k=0,\dots,m/2-1$. Then (F1) holds along $O$; at the wrap $k=m/2-1\to0$ (where (F1) closes up after going once around the orbit) it is the identity $\theta=-\theta^Q$. Define $\hy$ on $O^{-1}$ by
+(F3): $\hy(\xi^{-1}):=\xi^m/\hy(\xi)=-1/\hy(\xi)$. The orbits $O$ and $O^{-1}$ are disjoint, as $-1\notin\langle3\rangle$ modulo $2^e$
+($\langle3\rangle=\{1,3\}$ modulo $8$), so this does not clash with the definition on $O$. (F1) on $O^{-1}$:
+$\hy(\xi^{-3})=-1/\hy(\xi^3)=-1/(\xi^6\hy(\xi)^3)=(\xi^{-1})^6\bigl(-1/\hy(\xi)\bigr)^3=(\xi^{-1})^6\hy(\xi^{-1})^3$.
+
+\emph{Step 3 (descent, $j=e-1,\dots,1$).} Fix a sign $S\in\{1,-1\}$ (for a given solution, $S=\hy(-1)$; see Step~4).
+For $\eta$ of order $2^j$ write $\eta=\xi^2$ with $\xi$ of order $2^{j+1}$ and define
+\[
+\hy(\eta):=S\,\hy(\xi)\,\hy(-\xi)
+\]
+(by (F4); the two roots $\pm\xi$ give the same product). If (F1) and (F3) hold on the layer of order $2^{j+1}$, they hold at $\eta$:
+since $\eta^3=(\xi^3)^2$ and $-(\xi^3)=(-\xi)^3$,
+\[
+\hy(\eta^3)=S\,\hy(\xi^3)\hy(-\xi^3)=S\,\xi^{12}\bigl(\hy(\xi)\hy(-\xi)\bigr)^3=S\,\xi^{12}\bigl(S\hy(\eta)\bigr)^3=\eta^6\,\hy(\eta)^3
+\]
+(using $S^4=1$), and
+\[
+\hy(\eta)\hy(\eta^{-1})=S^2\bigl[\hy(\xi)\hy(\xi^{-1})\bigr]\bigl[\hy(-\xi)\hy(-\xi^{-1})\bigr]=\xi^m(-\xi)^m=\xi^{2m}=\eta^m
+\]
+($m$ even). (F4) holds at every $\xi$ of order at least $4$: it is the definition of $\hy(\xi^2)$. This descent is the
+classical Hasse--Davenport computation for Gauss sums of $2$-power order (compare \cite[Lemma~2.1(b)]{Xia}).
+
+\emph{Step 4 (bottom).} The elements of order $4$ of $\mu_n$ are $\pm\iota$, where $\iota:=\xi_0^{n/4}$. The step $j=1$ gives
+$\hy(-1)=S\,\hy(\iota)\hy(-\iota)=S\,\iota^m=S$ by (F3) at $\iota$, as $4\mid m$. So (F4) at $\xi=\pm1$, which reads $\hy(-1)\hy(1)=S\,\hy(1)$, holds for every value of $\hy(1)$; (F3) at $1$ forces
+$\hy(1)^2=1$, and then (F1) at $1$ holds. (F3) at $-1$ gives $S^2=1$. Finally $S=\hy(-1)=\sum_t(-1)^ty_t$, so the $S$ used in (F4) is
+the $S$ of $y$, as (L4) requires.
+
+\emph{Step 5 (count).} By Proposition~\ref{prop:fourier}, the $y$ built from $(\theta,S,\hy(1))$ solves the norm-free system. Conversely,
+every value of $\hy$ of a solution is forced by $(\theta,S,\hy(1))$ through Steps~2--4, and $y\leftrightarrow\hy$ is a bijection
+($n$ is invertible modulo $3$). Hence the map of the theorem is a bijection, and the count is $(Q-1)\cdot2\cdot2$.
+\end{proof}
+
+\begin{corollary}\label{cor:lemma8}
+Let $n=2^e$ with $e\ge3$ odd. Then \eqref{eq:xia12} with $\sigma=2$ has a solution if and only if some $\theta$ with $\theta^{Q-1}=-1$,
+together with some signs $S$ and $\hy(1)$, gives $\Nm(y_0)=\Nm(y_1)=-1$, where $y_0$ and $y_1$ are computed from
+$(\theta,S,\hy(1))$ by the construction in the proof of Theorem~\ref{thm:lemma8}.
+\end{corollary}
+
+\begin{proof}
+For $e$ odd, $n\equiv8\pmod{24}$, and by Section~\ref{sec:xia} the solutions of \eqref{eq:xia12} with $\sigma=2$ are the solutions of
+the norm-free system with $\Nm(y_0)=\Nm(y_1)=-1$. Apply Theorem~\ref{thm:lemma8}.
+\end{proof}
+
+\begin{remark}[translation]\label{rem:shift}
+The translation $y_t\mapsto y_{t+1}$ maps the solution set of the norm-free system to itself: (L1), (L3) and $R(m)$ are translation invariant, and in (L4)
+$\sum_t(-1)^ty_{t+1}y_{2s+1-t}=-c(2s+2)=-S\,(y_{s+1}+y_{s+1+m})$, while $S$ becomes $-S$. In the parameters of
+Theorem~\ref{thm:lemma8} it acts by $(\theta,S,\hy(1))\mapsto(\xi_0^{-1}\theta,-S,\hy(1))$, and it maps $y_0$ to $y_1$. So the two norm
+conditions of Corollary~\ref{cor:lemma8} are exchanged by a symmetry of the system.
+\end{remark}
+
+\subsection{The two norm conditions on the eigenspaces of \texorpdfstring{$T$}{T}}\label{sec:lemma8c}
+In this subsection $n=2^e$ with $e\ge4$. This is the one-block case of Section~\ref{sec:8e}. In this case the two components $\theta_+,\theta_-$ of the parameter (Theorem~\ref{thm:decoupling}(c)) are tied to each other by a conic. Put
+\[
+q:=3^{m/4}=3^{n/8},\qquad \iota:=\xi_0^{\,n/4},\qquad V:=\{x\in F:\ x^Q=-x\},
+\]
+so $Q=q^2$, $\iota$ has order $4$ and lies in $\F_9\subset k_0$, and $V$ is an $\F_3$-subspace of $F$ of dimension $m/2$ whose non-zero
+elements are exactly the parameters $\theta$ of Theorem~\ref{thm:lemma8}. Since $m/4=2^{e-3}$ is even, $q\equiv1\pmod4$, so $\iota^q=\iota$;
+and by the lifting-the-exponent lemma, $v_2(q-1)=e-1$, that is,
+\begin{equation}\label{eq:qmodn}
+q\equiv1+n/2\pmod n .
+\end{equation}
+For a parameter $\theta$ put $\nu:=\theta^{1+q}$. Then $\nu^{q-1}=\theta^{Q-1}=-1$, so $\nu^q=-\nu$ and $\nu\in k_0$. For a solution we write
+$y_j=y_j^++y_j^-$ ($j=0,1$) with $y_j^{\pm}=(y_j\pm\overline{y_j})/2$, as in Remark~\ref{rem:decouple}; then
+$\Nm(y_j)=(y_j^+)^2-(y_j^-)^2$. The signs in $y_j^{\pm}$ refer to the conjugation $x\mapsto\overline{x}$, not to the eigenspaces $V_\pm$ of Theorem~\ref{thm:decoupling}.
+For $\nu\in k_0$ with $\nu^{q-1}=-1$ define the $\F_3$-linear maps $F\to F$ below; by Theorem~\ref{thm:decoupling}(b) they give
+the top-layer parts $y_0^-$, $y_1^-$ of $y_0$, $y_1$ in terms of the parameter $\theta$:
+\begin{align*}
+\Lambda_\nu(x)&:=\sum_{k=0}^{m/4-1}\Bigl(\xi_0^{\,2k3^k}-\xi_0^{-2k3^k}(\iota\nu)^{-3^k}\Bigr)x^{3^k},\\
+\Lambda'_\nu(x)&:=\sum_{k=0}^{m/4-1}\Bigl(\xi_0^{\,(2k-1)3^k}+\xi_0^{-(2k-1)3^k}(\iota\nu)^{-3^k}\Bigr)x^{3^k}.
+\end{align*}
+
+\begin{theorem}\label{thm:decoupling}
+Let $n=2^e$ with $e\ge4$.
+\begin{enumerate}
+\item[(a)] $T(x):=\iota x^q$ is an $\F_3$-linear involution of $V$. Hence $V=V_+\oplus V_-$ with $V_\pm:=\{x\in V:\ T x=\pm x\}$, and
+each of $V_+$, $V_-$ is a line over $\F_q$.
+\item[(b)] For every solution $(\theta,S,\hy(1))$ of the norm-free system, with $\nu=\theta^{1+q}$,
+\[
+y_0^-=n^{-1}\Lambda_\nu(\theta+T\theta),\qquad y_1^-=n^{-1}\Lambda'_\nu(\theta-T\theta).
+\]
+\item[(c)] $\nu=-\iota\,\theta\,T(\theta)$. With $\theta=\theta_++\theta_-$, where $\theta_\pm\in V_\pm$, this reads $\theta_+^2-\theta_-^2=\iota\nu$. The values
+$y_0^+$ and $y_1^+$ depend only on $(\nu,S,\hy(1))$; hence $y_0$ depends only on $(\nu,S,\hy(1),\theta_+)$ and $y_1$ only on
+$(\nu,S,\hy(1),\theta_-)$. The map $T$ sends parameters to parameters, preserves $\nu$, and satisfies $y_0(T\theta)=y_0(\theta)$ and
+$y_1(T\theta)=\overline{y_1(\theta)}$ (with the same $S$ and $\hy(1)$).
+\item[(d)] For every $\nu\in k_0$ with $\nu^{q-1}=-1$, $\Lambda_\nu$ is injective on $V_+$ and $\Lambda'_\nu$ is injective on $V_-$.
+Hence the $\F_3$-linear map $x\mapsto n^{-1}\Lambda_\nu(x+Tx)$ on $V$ has kernel exactly $V_-$.
+\end{enumerate}
+\end{theorem}
+
+By (a), $\theta+T\theta=2\theta_+=-\theta_+$ and $\theta-T\theta=-\theta_-$. So, with Corollary~\ref{cor:lemma8}, each of the two norm conditions involves only one of the two
+components $\theta_+$, $\theta_-$ of the parameter:
+
+\begin{corollary}\label{cor:decoupling}
+Let $n=2^e$ with $e\ge5$ odd, so that $q=3^{n/8}$.
+\begin{enumerate}
+\item[(i)] System~\eqref{eq:xia12} with $\sigma=2$ has a solution if and only if there exist $\nu$ with $\nu^{q-1}=-1$, signs $S$, $\hy(1)$, and
+$(\theta_+,\theta_-)\in V_+\times V_-$ on the conic $\theta_+^2-\theta_-^2=\iota\nu$ with
+\[
+\Nm\bigl(y_0^+ + n^{-1}\Lambda_\nu(-\theta_+)\bigr)=-1\quad\text{and}\quad\Nm\bigl(y_1^+ + n^{-1}\Lambda'_\nu(-\theta_-)\bigr)=-1,
+\]
+where $y_0^+$, $y_1^+$ are the values determined by $(\nu,S,\hy(1))$. The first condition involves only $\theta_+$, the second only $\theta_-$.
+\item[(ii)] Above each triple $(\nu,S,\hy(1))$, that is, in each fibre of Theorem~\ref{thm:B}, system~\eqref{eq:xia12} with $\sigma=2$ has at most $4$ solutions; if there are any, they
+form the orbit $\{\pm\theta_+\pm\theta_-\}$ of the group generated by $T$ and $\theta\mapsto-\theta$, so there are $0$, $2$ or $4$ of them.
+Hence \eqref{eq:xia12} with $\sigma=2$ has at most $16(q-1)=16(3^{n/8}-1)$ solutions.
+\end{enumerate}
+\end{corollary}
+For comparison, the norm-free system has $4(Q-1)=4(q^2-1)$ solutions (Theorem~\ref{thm:lemma8}); for $n=32$ the bound is $1\,280$, compared with
+$26\,240$, and for $n=128$ the two numbers are $688\,747\,520$ and $7\,412\,080\,755\,407\,360$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decoupling}]
+(a) For $x\in V$, $(\iota x^q)^Q=\iota(x^Q)^q=-\iota x^q$, as $\iota\in k_0$; so $T(V)\subseteq V$. Further
+$T^2x=\iota^{1+q}x^{q^2}=\iota^2x^Q=-\iota^2x=x$. As $2$ is invertible modulo $3$, $V=V_+\oplus V_-$. For every constant $c$ the map $x\mapsto x^q-cx$ is
+$\F_q$-linear, so $V_\pm=\{x\in V:\ x^q=\pm\iota^{-1}x\}$ are $\F_q$-subspaces; each has at most $q$ elements (roots of $x^q=\pm\iota^{-1}x$),
+and $|V|=q^2$, so each is a line.
+
+(b) By Step~2 of the proof of Theorem~\ref{thm:lemma8} and (F3),
+\[
+\hy(\xi_0^{3^k})=\xi_0^{2k3^k}\theta^{3^k},\qquad \hy(\xi_0^{-3^k})=-\xi_0^{-2k3^k}\theta^{-3^k}\qquad(k\ge0),
+\]
+where for $k\ge m/2$ the formulas follow from (F1), the step from $k$ to $k+m/2$ being the wrap $\theta^Q=-\theta$ (as $\xi_0^{mQ}=-1$). By
+Remark~\ref{rem:decouple}, $\hy=\hy^-$ on $O\cup O^{-1}=\mu_n\setminus\mu_m$, so $y_0^-=n^{-1}\sum_{\xi\in O\cup O^{-1}}\hy(\xi)$ and
+$y_1^-=n^{-1}\sum_{\xi\in O\cup O^{-1}}\hy(\xi)\xi^{-1}$. Pair the index $k$ with $k+m/4$ for $0\le k<m/4$. By \eqref{eq:qmodn},
+$2(k+m/4)3^{k+m/4}\equiv2k3^k+(n/4)3^k\pmod n$, so
+\[
+\xi_0^{2(k+m/4)3^{k+m/4}}=\xi_0^{2k3^k}\iota^{3^k}.
+\]
+On $O$, since $3^{k+m/4}=q3^k$, the pair contributes $\xi_0^{2k3^k}\bigl(\theta^{3^k}+\iota^{3^k}\theta^{q3^k}\bigr)=\xi_0^{2k3^k}(\theta+\iota\theta^q)^{3^k}$.
+On $O^{-1}$ use $\theta^{-1}=\theta^q/\nu$: then $\theta^{-3^k}=\nu^{-3^k}\theta^{q3^k}$, and $\theta^{-q3^k}=(\theta^{q^2}\nu^{-q})^{3^k}=\bigl((-\theta)(-\nu^{-1})\bigr)^{3^k}
+=\nu^{-3^k}\theta^{3^k}$, so the pair contributes
+\[
+-\xi_0^{-2k3^k}\nu^{-3^k}\bigl(\theta^{q3^k}+\iota^{-3^k}\theta^{3^k}\bigr)=-\xi_0^{-2k3^k}(\iota\nu)^{-3^k}(\theta+\iota\theta^q)^{3^k}.
+\]
+Summing over $k<m/4$ gives $y_0^-=n^{-1}\Lambda_\nu(\theta+T\theta)$. For $y_1^-$ the extra factor $\xi^{-1}$ is $\xi_0^{-3^k}$ on $O$ and
+$\xi_0^{3^k}$ on $O^{-1}$, and at the paired index the extra factor is multiplied by $\xi_0^{-(n/2)3^k}=-1$; the same steps give
+$y_1^-=n^{-1}\Lambda'_\nu(\theta-T\theta)$.
+
+These computations use only $\theta^Q=-\theta$ and $\nu^q=-\nu$. Fix $\nu$ with $\nu^{q-1}=-1$, and for $x\in V$ define
+the function $h_x$ on $O\cup O^{-1}$ by $h_x(\xi_0^{3^k}):=\xi_0^{2k3^k}x^{3^k}$ and $h_x(\xi_0^{-3^k}):=-\xi_0^{-2k3^k}\nu^{-3^k}x^{q3^k}$. Then
+\begin{equation}\label{eq:top-all-V}
+n^{-1}\sum_{\xi\in O\cup O^{-1}}h_x(\xi)=n^{-1}\Lambda_\nu(x+Tx),\qquad n^{-1}\sum_{\xi\in O\cup O^{-1}}h_x(\xi)\xi^{-1}=n^{-1}\Lambda'_\nu(x-Tx)
+\end{equation}
+for every $x\in V$; for a parameter $x=\theta$ with $\theta^{1+q}=\nu$, $h_\theta=\hy$ on $O\cup O^{-1}$.
+
+(c) $\theta^q=\iota^{-1}T\theta=-\iota\,T\theta$, so $\nu=\theta\theta^q=-\iota\,\theta\,T(\theta)=-\iota(\theta_++\theta_-)(\theta_+-\theta_-)$, and
+$\theta_+^2-\theta_-^2=-\iota^{-1}\nu=\iota\nu$. Moreover, $T\theta$ is a non-zero element of $V$, hence a parameter, and
+$(T\theta)^{1+q}=\iota^{1+q}\theta^q\theta^{q^2}=-\theta^q(-\theta)=\nu$.
+
+The values $y_0^+$, $y_1^+$ are determined by $\hy$ on $\mu_m$ (Remark~\ref{rem:decouple}). Every element $\eta$ of order $m$ is $\rho^2$
+with $\rho=\xi_0^{\pm3^k}$, and by \eqref{eq:qmodn} $-\rho=\rho^{1+n/2}=\rho^q$ lies in the same orbit as $\rho$. So Step~3 of the proof of
+Theorem~\ref{thm:lemma8} gives $\hy(\eta)=S\,\hy(\rho)\hy(\rho^q)=S\,\xi_0^{2k3^k}\xi_0^{2(k+m/4)3^{k+m/4}}\,\nu^{3^k}$ for $\rho\in O$, and
+$S\,\xi_0^{-2k3^k}\xi_0^{-2(k+m/4)3^{k+m/4}}\,\nu^{-3^k}$ for $\rho\in O^{-1}$. The values at the elements of order $2^{e-2},\dots,2$ are products of these values and $S$, and
+$\hy(1)$ is the remaining value (Steps~3--4). Thus $\hy$ on $\mu_m$, and with it $y_0^+$ and $y_1^+$, depends only on $(\nu,S,\hy(1))$.
+Finally $T\theta+T(T\theta)=\theta+T\theta$ and $T\theta-T(T\theta)=-(\theta-T\theta)$, so by (b) $y_0(T\theta)=y_0(\theta)$ and $y_1(T\theta)=y_1^+-y_1^-=\overline{y_1(\theta)}$.
+
+(d) Fix $\nu$. For $x\in V$ let $h_x$ be as in (b), and put $y^-_t(x):=n^{-1}\sum_{\xi\in O\cup O^{-1}}h_x(\xi)\xi^{-t}$ for $t\in\mathbb{Z}/n$.
+(i) $x\mapsto h_x$ is injective, as $h_x(\xi_0)=x$. (ii) $h_x\mapsto(y^-_t(x))_t$ is injective: it is the inverse Fourier transform of a
+function supported on $O\cup O^{-1}$. (iii) $h_x$ satisfies (F1) on $O\cup O^{-1}$ for every $x\in V$: along $O$,
+$\xi_0^{6\cdot3^k}\bigl(\xi_0^{2k3^k}x^{3^k}\bigr)^3=\xi_0^{2(k+1)3^{k+1}}x^{3^{k+1}}$, along $O^{-1}$ likewise, and the two wraps at $k=m/2$
+use only $x^Q=-x$ and $\nu^Q=\nu$. As $n^{-1}\in\F_3$ and $\xi\mapsto\xi^3$ permutes $O\cup O^{-1}$,
+\[
+\phi\bigl(y^-_t(x)\bigr)=n^{-1}\sum_\xi h_x(\xi)^3\xi^{-3t}=n^{-1}\sum_\xi\xi^{-6}h_x(\xi^3)\xi^{-3t}=y^-_{t+2}(x),
+\]
+so $(y^-_0(x),y^-_1(x))$ determines every $y^-_t(x)$. (iv) By \eqref{eq:top-all-V}, $y^-_0(x)=n^{-1}\Lambda_\nu(x+Tx)$ and
+$y^-_1(x)=n^{-1}\Lambda'_\nu(x-Tx)$. By (i)--(iv), $x\mapsto\bigl(\Lambda_\nu(x+Tx),\Lambda'_\nu(x-Tx)\bigr)$ is injective on $V$. For
+$x\in V_+$ this is $(\Lambda_\nu(-x),0)$, so $\Lambda_\nu$ is injective on $V_+$; for $x\in V_-$ it is $(0,\Lambda'_\nu(-x))$, so $\Lambda'_\nu$
+is injective on $V_-$. Since $x+Tx=-x_+$ for the $V_+$-component $x_+$ of $x$, the map $x\mapsto n^{-1}\Lambda_\nu(x+Tx)$ vanishes exactly when $x_+=0$, that is, on $V_-$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:decoupling}]
+(i) For $e$ odd the solutions of \eqref{eq:xia12} with $\sigma=2$ are the solutions of the norm-free system with $\Nm(y_0)=\Nm(y_1)=-1$
+(Corollary~\ref{cor:lemma8}). By Theorem~\ref{thm:lemma8} and Theorem~\ref{thm:decoupling}(b), (c), these are the parameters
+$\theta=\theta_++\theta_-$ on the conic of (c) that, together with signs $S$ and $\hy(1)$, satisfy the two displayed conditions; conversely, since
+$\theta^{1+q}=-\iota\,\theta\,T(\theta)$ for every $\theta\in V$, every $\theta=\theta_++\theta_-$ on the conic is non-zero and has $\theta^{1+q}=\nu$.
+
+(ii) Let $(\theta,S,\hy(1))$ be a solution and $\nu=\theta^{1+q}$. From $\Nm(y_0)=(y_0^+)^2-(y_0^-)^2=-1$ and Theorem~\ref{thm:decoupling}(c),
+$y_0^-$ is one of the two square roots of $(y_0^+)^2+1$, where $y_0^+$ is fixed by $(\nu,S,\hy(1))$. As $y_0^-=n^{-1}\Lambda_\nu(-\theta_+)$
+and $\Lambda_\nu$ is injective and $\F_3$-linear on $V_+$ (Theorem~\ref{thm:decoupling}(d)), $\theta_+$ is one of two values $\pm x_0$.
+Likewise $\Nm(y_1)=-1$ fixes $\theta_-$ up to sign. Hence at most $4$ solutions lie above $(\nu,S,\hy(1))$. The two norm conditions and the conic
+are invariant under $T$ ($\theta_++\theta_-\mapsto\theta_+-\theta_-$) and under $\theta\mapsto-\theta$ (which preserves $\nu$, as $1+q$ is even), so the solutions
+above $(\nu,S,\hy(1))$, if there are any, form one orbit of the group of order $4$ generated by these two maps, of size $2$ (when $\theta_+=0$ or $\theta_-=0$) or $4$. There are $q-1$
+values of $\nu$ (the set $\mu_{2(q-1)}\setminus\mu_{q-1}$, as after Theorem~\ref{thm:lemma8} with $q$ for $Q$) and $4$ choices of the signs, so there are at most $16(q-1)$ solutions.
+\end{proof}
+
+\begin{remark}\label{rem:decoupling-shift}
+(a) The translation of Remark~\ref{rem:shift}, $(\theta,S,\hy(1))\mapsto(\xi_0^{-1}\theta,-S,\hy(1))$, exchanges the two components: by \eqref{eq:qmodn},
+$T(\xi_0^{-1}\theta)=\xi_0^{-q}T\theta=-\xi_0^{-1}T\theta$, so $\theta\mapsto\xi_0^{-1}\theta$ maps $V_-$ onto $V_+$. This matches the fact that the translation maps
+$y_0$ to $y_1$.
+(b) The hypothesis $e\ge4$, that is, $m/4$ even, is used for $\iota^q=\iota$ and for \eqref{eq:qmodn}, which fails at $e=3$ since $q=3\not\equiv5\pmod 8$. For $n=8$ (the order of $\mathrm{PG}(2,8)$), $m/4=1$ is odd and $T^2=-1$, so the theorem does not apply there.
+(c) In Theorem~\ref{thm:decoupling} the two components remain coupled through
+$\nu$, which enters $y_0^+$, $y_1^+$, $\Lambda_\nu$, $\Lambda'_\nu$ and the conic.
+\end{remark}
+
+
+
+\section{The norm-free system for general \texorpdfstring{$n$}{n}}\label{sec:normfree}
+
+This section proves Theorem~\ref{thm:A} (Theorem~\ref{thm:normfree} and Proposition~\ref{prop:allsigma}). Here
+$n=2^a n_{\mathrm{odd}}$ with $a\ge3$, $n_{\mathrm{odd}}$ odd and $3\nmid n$, and $m=n/2$; we use Proposition~\ref{prop:fourier},
+which holds for every even $n$ with $3\nmid n$. With $F=\F_{3^m}$, we write $\mathrm{NF}(n)\subset F^n$ for the set of solutions of
+the norm-free system (Definition~\ref{def:normfree}); as in Section~\ref{sec:xia}, $\mu_n$ lies in an algebraic closure
+$\overline{\F}_3$ of $F$. Every $\xi\in\mu_n$ can be written
+uniquely as $\xi=\zeta\alpha$ with $\zeta\in\mu_{2^a}$ and $\alpha\in\mu_{n_{\mathrm{odd}}}$; $\xi$ lies in layer $j(\xi):=\log_2\ord(\zeta)$.
+As in the introduction, the top layer is $\mathcal L_a:=\{\xi:j(\xi)=a\}$, of size $m$, and layer $0$ (the bottom layer) is $\mu_{n_{\mathrm{odd}}}$. Let $\Xi_a$ be the set of the
+$2^{a-1}$ elements of order $2^a$ of $\mu_{2^a}$.
+
+\begin{theorem}\label{thm:normfree}
+Let $n=2^a n_{\mathrm{odd}}$ as above. The orbits of $\xi\mapsto\xi^3$ on $\mathcal L_a$ come in pairs $\{O,O^{-1}\}$ with $O\ne O^{-1}$; for each pair
+$i\in I$ ($I$ indexes the pairs) let $L_i$ be the common length of $O$ and $O^{-1}$, so that $\sum_{i\in I}L_i=n/4$. Then the number of
+solutions $y\in F^n$ of the norm-free system is
+\[
+|\mathrm{NF}(n)|=4\prod_{i\in I}\bigl(3^{L_i}-1\bigr).
+\]
+In particular $\mathrm{NF}(n)$ is not empty, and $|\mathrm{NF}(n)|=4\,Q\prod_{i\in I}(1-3^{-L_i})$ with $Q=3^{n/4}$.
+\end{theorem}
+
+For $n=2^e$ there is one pair, of length $n/4$, and the count is the $4(Q-1)$ of Theorem~\ref{thm:lemma8}.
+
+\begin{corollary}\label{cor:normfree}
+Let $n\equiv8\pmod{24}$. Then \eqref{eq:xia12} with $\sigma=2$ has a solution if and only if some point of $\mathrm{NF}(n)$ has
+$\Nm(y_0)=\Nm(y_1)=-1$. In particular, any proof that \eqref{eq:xia12} with $\sigma=2$ has no solution must use the norm equation (L2)
+beyond its consequence $R(m)=1$.
+\end{corollary}
+
+\begin{proof}
+By Section~\ref{sec:xia}, the solutions of \eqref{eq:xia12} with $\sigma=2$ are the points of $\mathrm{NF}(n)$ with
+$\Nm(y_0)=\Nm(y_1)=-1$, and by Theorem~\ref{thm:normfree} $\mathrm{NF}(n)$ is not empty.
+\end{proof}
+
+Xia's heuristic \cite[Section~5]{Xia}, which compares the number of equations with the number of unknowns, cannot tell \eqref{eq:xia12} from the norm-free system: both have more equations than their $n$ unknowns ($5n/2$ and $2n+1$, respectively), yet by Theorem~\ref{thm:normfree} the norm-free system has solutions.
+
+\subsection{Homogeneous laws}
+If $\hy,\hy'$ satisfy (F1), (F3), (F4), then $\lambda:=\hy'/\hy$ satisfies the homogeneous laws
+\[
+\text{(h1)}\ \lambda(\xi^3)=\lambda(\xi)^3,\qquad \text{(h3)}\ \lambda(\xi)\,\lambda(\xi^{-1})=1,\qquad
+\text{(h4)}\ \lambda(\xi)\,\lambda(-\xi)=\lambda(-1)\,\lambda(\xi^2),
+\]
+and conversely, if $\hy$ satisfies (F1), (F3), (F4) and $\lambda$ satisfies (h1), (h3), (h4), then $\lambda\hy$ satisfies (F1),
+(F3), (F4). Hence $\mathrm{NF}(n)$, identified with the set of the $\hy$, is empty or a torsor under the group $K_n$ of solutions of
+(h1), (h3), (h4): $K_n$ acts on it by multiplication, freely and transitively. The group $K_n$ is finite, since (h1) iterated $\ord_n(3)$
+times gives $\lambda(\xi)^{3^{\ord_n(3)}-1}=1$.
+
+\subsection{Proof of Theorem~\ref{thm:normfree}}
+The proof fixes $\hy$ layer by layer, from the top layer down to layer~$0$. Table~\ref{tab:layers} lists the steps and the
+choices at each layer. For $n=80$, Figure~\ref{fig:layers} draws the layers and Remark~\ref{rem:n80} follows the proof.
+
+\begin{table}[ht]
+\caption{The layers of $\mu_n$ in the proof of Theorem~\ref{thm:normfree}. The choices multiply to
+$|\mathrm{NF}(n)|=4\prod_{i\in I}(3^{L_i}-1)$. Layer~$0$ uses $f$ and $P$ of Step~4 and $G$, $G^\tau$, $G''_0$ of Step~5.}\label{tab:layers}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.38\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}}
+\hline
+Layer & Elements & What fixes $\hy$ there & Choices\\
+\hline
+$a$ (top) & $\mathcal L_a=\mu_n\setminus\mu_m$ & (F1) along each orbit of $\xi\mapsto\xi^3$, with its wrap, and (F3) from $O$ to $O^{-1}$ (Step~2) & $\prod_{i\in I}(3^{L_i}-1)$\\[3pt]
+$a-1,\dots,1$ & $\mu_m\setminus\mu_{n_{\mathrm{odd}}}$ & a sign $S$, then (F4): $\hy(\eta^2)=S\,\hy(\eta)\hy(-\eta)$ (Step~3) & $2$ (the sign $S$)\\[3pt]
+$0$ & $\mu_{n_{\mathrm{odd}}}$ & $f(1)=\pm1$, and (E1)--(E3) on $\mu_{n_{\mathrm{odd}}}\setminus\{1\}$, whose solutions form a $G^\tau$-torsor if $P\in G''_0$ and do not exist otherwise (Steps~4--7) & $2\,|G^\tau|$ for a fraction $1/|G^\tau|$ of the top data, none for the rest\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  dot/.style={circle, fill=black, inner sep=0pt, minimum size=2.6pt},
+  orb/.style={draw, rounded corners=2pt, minimum width=0.74cm, minimum height=0.32cm, inner sep=0pt},
+  sq/.style={-{Stealth[length=3.5pt]}, thin},
+  lab/.style={anchor=west, align=left},
+  side/.style={anchor=west, align=left, text width=3.6cm}
+]
+\def\cx{7.6}
+\node[lab] at (0,4.1) {layer $4$ (top),\\ $40$ elements};
+\node[lab] at (0,3.0) {layer $3$: $20$};
+\node[lab] at (0,2.0) {layer $2$: $10$};
+\node[lab] at (0,1.0) {layer $1$: $5$};
+\node[lab] at (0,0.0) {layer $0$: $\mu_5$, $5$};
+\foreach \p in {0,...,4} {
+  \foreach \h in {0,1} {
+    \pgfmathsetmacro{\bx}{3.15 + \p*1.86 + \h*0.80}
+    \node[orb] at (\bx,4.1) {};
+    \foreach \d in {0,...,3} { \node[dot] at ({\bx - 0.24 + \d*0.16},4.1) {}; }
+  }
+}
+\foreach \p in {0,1,3} { \node[font=\scriptsize] at ({3.55 + \p*1.86},3.72) {$O,\ O^{-1}$}; }
+\foreach \p in {2,4} { \node[font=\scriptsize] at ({3.55 + \p*1.86},3.72) {$-O,\ -O^{-1}$}; }
+\draw (2.75,4.32) -- (2.75,4.42) -- node[above=1pt, font=\scriptsize] {case A, $\alpha=1$} (4.35,4.42) -- (4.35,4.32);
+\draw (4.61,4.32) -- (4.61,4.42) -- node[above=1pt, font=\scriptsize] {case C, $\alpha\ne1$} (8.07,4.42) -- (8.07,4.32);
+\draw (8.33,4.32) -- (8.33,4.42) -- node[above=1pt, font=\scriptsize] {case C, $\alpha\ne1$} (11.79,4.42) -- (11.79,4.32);
+\foreach \i in {0,...,19} { \node[dot] at ({\cx - 4.18 + \i*0.44},3.0) {}; }
+\foreach \i in {0,...,9}  { \node[dot] at ({\cx - 4.05 + \i*0.90},2.0) {}; }
+\foreach \i in {0,...,4}  { \node[dot] at ({\cx - 3.6 + \i*1.80},1.0) {}; }
+\foreach \i in {0,...,4}  { \node[dot] at ({\cx - 3.6 + \i*1.80},0.0) {}; }
+\foreach \y/\z in {3.82/3.18, 2.82/2.18, 1.82/1.18, 0.82/0.18} { \draw[sq] (2.45,\y) -- (2.45,\z); }
+\node[anchor=east, font=\scriptsize, align=right] at (2.4,2.5) {$\xi\mapsto\xi^2$};
+\node[side] at (12.2,4.1) {$3^4-1$ choices per pair:\\ $(3^4-1)^5=80^5$};
+\draw (11.95,3.15) -- (12.05,3.15) -- (12.05,0.85) -- (11.95,0.85);
+\node[side] at (12.2,2.0) {a sign $S$, then (F4)\\ downwards: $2$};
+\node[side] at (12.2,0.0) {$4$ ways for half of\\ the top data, none for\\ the other half};
+\end{tikzpicture}
+
+\caption{The layers of $\mu_n$ for $n=80$ (Remark~\ref{rem:n80}: $a=4$, $n_{\mathrm{odd}}=5$). An element $\xi=\zeta\alpha$ lies in layer $j$ when $\zeta$ has order $2^j$. The top layer has $40$ elements and splits into ten orbits of $\xi\mapsto\xi^3$, each of length $4$, in five inverse pairs $\{O,O^{-1}\}$. The pair with $\alpha=1$ is a block of case A ($-O=O$), and the four pairs with $\alpha\ne1$ form two blocks $\{O,O^{-1},-O,-O^{-1}\}$ of case C (Table~\ref{tab:blocks}). Squaring maps each layer above layer~$0$ onto the layer below. The proof of Theorem~\ref{thm:normfree} fixes $\hy$ from the top layer down; the right column gives the choices of Table~\ref{tab:layers}, which multiply to $4\cdot80^5$.}\label{fig:layers}
+\end{figure}
+
+\emph{Step 1 (top orbits).} If $\xi\in\mathcal L_a$ and $\xi^{-1}=\xi^{3^k}$, the $2$-parts give $\zeta^{3^k+1}=1$ with $\ord(\zeta)=2^a$, so
+$3^k\equiv-1\pmod{2^a}$, which is impossible for $a\ge3$ since $\langle3\rangle=\{1,3\}$ modulo $8$. Thus no orbit on $\mathcal L_a$ is
+self-inverse.
+
+\emph{Step 2 (top data).} On an orbit $O=\{\rho^{3^k}\}$ of length $L$, (F1) gives $\hy(\rho^{3^k})=\rho^{2k3^k}\hy(\rho)^{3^k}$, and the
+wrap gives $\hy(\rho)^{3^L-1}=\rho^{-2L3^L}$: there are $3^L-1$ choices of $t=\hy(\rho)$ (the polynomial $X^{3^L-1}-c$ with $c\ne0$ has distinct roots, as $3\nmid 3^L-1$). Then (F3) defines $\hy$ on
+$O^{-1}$ by $\hy(\xi^{-1})=\xi^m/\hy(\xi)$, and (F1) holds there, by the computation in Step~2 of the proof of Theorem~\ref{thm:lemma8}. Let
+$\mathcal D$ be the set of such top data; $|\mathcal D|=\prod_{i\in I}(3^{L_i}-1)$. Its homogeneous version $\mathcal D^0$, the set of
+$\lambda\colon\mathcal L_a\to\overline{\F}_3^{\,\times}$ with (h1) and (h3) on $\mathcal L_a$, is a group of the same order.
+
+\emph{Step 3 (descent, layers $a-1,\dots,1$).} Fix a sign $S\in\{1,-1\}$ (for a given solution, $S=\hy(-1)$). For
+$1\le j(\xi)\le a-1$ both square roots $\pm\eta$ of $\xi$ lie in layer $j+1$,
+and (F4) at $\eta$ defines $\hy(\xi):=S\,\hy(\eta)\hy(-\eta)$. By induction,
+\begin{equation}\label{eq:descent}
+\hy(\xi)=S^{2^{a-j}-1}\prod_{\rho\in\mathcal L_a,\ \rho^{2^{a-j}}=\xi}\hy(\rho)\qquad(j=j(\xi)\ge1),
+\end{equation}
+the $2^{a-j}$ roots all lying in $\mathcal L_a$. (F1) and (F3) pass from layer $j+1$ to layer $j$ exactly as in Theorem~\ref{thm:lemma8},
+Step~3 (the odd part plays no role: $(\eta^3)^2=(\eta^2)^3$, $(-\eta)^3=-\eta^3$, $S^4=1$, $\eta^{2m}=(\eta^2)^m$). At $-1$ (layer $1$, odd
+part $1$), \eqref{eq:descent} gives $\hy(-1)=S\prod_{\zeta\in\Xi_a}\hy(\zeta)$, and, pairing $\zeta$ with $\zeta^{-1}$, we get from (F3)
+$\prod_{\zeta\in\Xi_a}\hy(\zeta)=\prod_{\{\zeta,\zeta^{-1}\}}\zeta^m=(-1)^{2^{a-2}}=1$ ($\zeta^m=(-1)^{n_{\mathrm{odd}}}=-1$; $a\ge3$). So $\hy(-1)=S$ for both
+signs of $S$.
+
+\emph{Step 4 (layer $0$).} For $\alpha\in\mu_{n_{\mathrm{odd}}}$ the remaining equations are (F1) and (F3) on $\mu_{n_{\mathrm{odd}}}$, and (F4) at $\alpha$ and at $-\alpha$; these two instances of (F4) both read
+\[
+\text{(E1)}\quad f(\alpha^2)=P(\alpha)\,f(\alpha),\qquad f:=\hy|_{\mu_{n_{\mathrm{odd}}}},\quad
+P(\alpha):=S\,\hy(-\alpha)=\prod_{\rho\in\mathcal L_a,\ \rho^{2^{a-1}}=-\alpha}\hy(\rho)
+\]
+(by \eqref{eq:descent} with $j=1$ and $S^{2^{a-1}}=1$); $P$ does not depend on $S$. At $\alpha=1$: $P(1)=1$ (Step~3), (F3) gives
+$f(1)=\pm1$, and (F1), (F4) hold, so there are $2$ choices. On $\mu_{n_{\mathrm{odd}}}\setminus\{1\}$ the equations are (E1) and
+\[
+\text{(E2)}\quad f(\alpha^3)=\alpha^6f(\alpha)^3,\qquad \text{(E3)}\quad f(\alpha)\,f(\alpha^{-1})=\alpha^m,
+\]
+and $P$ inherits from layer $1$ the laws $P(\alpha^3)=\alpha^6P(\alpha)^3$ and $P(\alpha)P(\alpha^{-1})=\alpha^m$.
+
+\emph{Step 5 (the group $G$).} Let $G$ be the group of maps $g\colon\mu_{n_{\mathrm{odd}}}\setminus\{1\}\to\overline{\F}_3^{\,\times}$ with
+$g(\alpha^3)=g(\alpha)^3$ and $g(\alpha^{-1})=g(\alpha)^{-1}$; it is finite, and the map $\tau$ given by $(\tau g)(\alpha):=g(\alpha^2)$ is an automorphism of $G$
+(squaring permutes $\mu_{n_{\mathrm{odd}}}$ and commutes with cubing and inversion). Let $G'$ be the set of $f$ with (E2), (E3), and $G''$ the
+set of $P$ with $P(\alpha^3)=\alpha^6P(\alpha)^3$, $P(\alpha)P(\alpha^{-1})=\alpha^m$; when non-empty, both are torsors under $G$, and
+$f\mapsto\tau f/f$ maps $G'$ into $G''$. We write $G$ multiplicatively and put $(\tau-1)G:=\{\tau g/g:\ g\in G\}$ and
+$G^\tau:=\{g\in G:\ \tau g=g\}$. Given $P\in G''$ and $f_0\in G'$, write $f=f_0g$ with $g\in G$. Then (E1) reads
+$\tau g/g=P\,f_0/\tau f_0$. Hence the $f\in G'$ with (E1) form a $G^\tau$-torsor if $P\in G''_0:=(\tau f_0/f_0)\,(\tau-1)G$, a coset
+independent of $f_0$, and there is none otherwise. The set $G'$ is non-empty: on an orbit of
+$\langle3\rangle$ of length $\ell$ choose $f(\alpha)$ with $f(\alpha)^{3^\ell-1}=\alpha^{-2\ell3^\ell}$ and extend along the orbit by (E2); pair the orbits that are not
+self-inverse by (E3); on a self-inverse orbit ($\alpha^{-1}=\alpha^{3^h}$, $\ell=2h$) take a root of $f(\alpha)^{3^h+1}=\alpha^{m-2h3^h}$
+((E3) at $\alpha$; $3\nmid3^h+1$). This choice also satisfies the wrap condition: after raising to the power $3^h-1$ and using $3^h\equiv-1$ modulo $\ord(\alpha)$, the
+exponents are $(m-2h3^h)(3^h-1)\equiv-2m-4h$ and $-2\ell\,3^\ell\equiv-4h$, which agree as $\ord(\alpha)\mid n_{\mathrm{odd}}\mid m$; and (E3) on the whole orbit then follows from (E2).
+Hence $G''$ is non-empty too: it contains $\tau f_0/f_0$.
+
+\emph{Step 6 (surjectivity).} For $\lambda\in\mathcal D^0$ put
+$P_\lambda(\alpha):=\prod_{\rho\in\mathcal L_a,\ \rho^{2^{a-1}}=-\alpha}\lambda(\rho)$, the homogeneous version of $P$; it lies in
+$G$ by (h1) and (h3). The homomorphism $\Pi\colon \mathcal D^0\to G$, $\lambda\mapsto P_\lambda$, is onto. Indeed
+$P_\lambda(\alpha)=\widetilde P_\lambda(\beta)$ with $\beta:=\alpha^{2^{-(a-1)}}\in\mu_{n_{\mathrm{odd}}}$ and
+$\widetilde P_\lambda(\beta):=\prod_{\zeta\in\Xi_a}\lambda(\zeta\beta)$, and
+$\beta\leftrightarrow\alpha$ commutes with cubing and inversion. Fix $\beta_0\in\mu_{n_{\mathrm{odd}}}\setminus\{1\}$, let $\ell$ be the length of its
+$\langle3\rangle$-orbit, and let $O$ be the top orbit of $\rho_0:=\zeta_0\beta_0$ with $\zeta_0\in\Xi_a$ (length $L$, $\ell\mid L$). Put $\lambda=1$ on every top orbit except
+$O$ and $O^{-1}$, and $\lambda(\rho_0)=t$ with $t\in\mu_{3^L-1}$. The elements of $O$ over $\beta_0$ (that is, with odd part $\beta_0$) are $\rho_0^{3^{j\ell}}$, $j<L/\ell$, so their product
+is $s:=t^{(3^L-1)/(3^\ell-1)}$, which runs over all of $\mu_{3^\ell-1}$.
+(i) If the orbit of $\beta_0$ is not self-inverse, $O^{-1}$ lies over the inverse orbit, and $\widetilde P_\lambda(\beta_0)=s$ runs over
+$\mu_{3^\ell-1}$, the set of values of the $g\in G$ at $\beta_0$.
+(ii) If it is self-inverse, say $\beta_0^{-1}=\beta_0^{3^h}$ with $\ell=2h$, then $O^{-1}$ also contains elements over $\beta_0$, namely the inverses of the
+$\rho_0^{3^{h+j\ell}}$. They contribute $s^{-3^h}$, and they lie in an orbit other than $O$, since $O^{-1}\ne O$ by Step~1. So
+$\widetilde P_\lambda(\beta_0)=s^{1-3^h}$, which runs over $\mu_{3^h+1}$. This is again the set of values at
+$\beta_0$ of the $g\in G$, since every $g\in G$ satisfies $g(\beta_0)^{-1}=g(\beta_0)^{3^h}$.
+For such $\lambda$, $\widetilde P_\lambda$ is $1$ off the orbit of $\beta_0$ and its inverse, and $g\in G$ is determined by its values at one $\beta_0$ in each
+$\langle3,-1\rangle$-orbit; as $\Pi$ is a homomorphism, its image contains a generating set of $G$, so $\Pi$ is onto.
+
+\emph{Step 7 (count).} Consider first the homogeneous laws; here $S$ stands for $\lambda(-1)=\pm1$. Then
+$\lambda\in\mathcal D^0$ and $S$ determine layers $a-1,\dots,1$ (Step~3). In the homogeneous
+case we may take $f_0=1$, so $G''_0=(\tau-1)G$; thus $\lambda$ extends if and only if $P_\lambda\in(\tau-1)G$, and then in exactly $|G^\tau|$ ways on $\mu_{n_{\mathrm{odd}}}\setminus\{1\}$, times $2$ at $\alpha=1$, times
+$2$ for $S$. As $\Pi$ is onto, the number of $\lambda$ with $P_\lambda\in(\tau-1)G$ is $|\mathcal D^0|\,|(\tau-1)G|/|G|=|\mathcal D^0|/|G^\tau|$
+(as $|(\tau-1)G|\,|G^\tau|=|G|$). Hence $|K_n|=4\,|G^\tau|\,|\mathcal D^0|/|G^\tau|=4\prod_{i\in I}(3^{L_i}-1)$. To see that $\mathrm{NF}(n)$ is not empty, fix $S$; as the top data vary, the inhomogeneous $P$ runs through a coset of $\Pi(\mathcal D^0)=G$ in $G''$, which is all of $G''$ (non-empty by Step~5); so some
+top data give $P\in G''_0$, and then $f$ exists (Step~5). Hence $|\mathrm{NF}(n)|=|K_n|$.\qed
+
+\begin{proposition}[arbitrary shift $\sigma$]\label{prop:allsigma}
+Let $\sigma$ be a divisor of $n$. If $\sigma$ is even, the norm-free system with shift $\sigma$ (Definition~\ref{def:normfree}) has
+exactly $4\prod_{i\in I}(3^{L_i}-1)$ solutions. If $\sigma$ is odd, it has none.
+\end{proposition}
+
+\begin{proof}
+As in Proposition~\ref{prop:fourier}, $y\mapsto\hy$ identifies the solutions with the functions satisfying (F3), (F4) and
+(F1$_\sigma$) $\hy(\xi^3)=\xi^{3\sigma}\hy(\xi)^3$; in the converse, $y_t^{3^{n/\sigma}}=y_{t+n}=y_t$. The homogeneous laws (h1),
+(h3), (h4) do not involve $\sigma$, so $K_n$ and Steps~1, 6 and~7 are unchanged; we check that the other steps still close for even
+$\sigma$. Step~2: the iterate is $\hy(\rho^{3^k})=\rho^{\sigma k3^k}\hy(\rho)^{3^k}$, and the wrap $\hy(\rho)^{3^L-1}=\rho^{-\sigma L3^L}$
+again has $3^L-1$ roots. Step~3: one layer down, (F1$_\sigma$) becomes $\hy(\xi^3)=(-1)^{\sigma}S^4\xi^{3\sigma}\hy(\xi)^3$, which is
+(F1$_\sigma$) since $\sigma$ is even and $S^2=1$. Step~4: (E2) and the law of $P$ become $f(\alpha^3)=\alpha^{3\sigma}f(\alpha)^3$
+and $P(\alpha^3)=\alpha^{3\sigma}P(\alpha)^3$, as $(-\alpha)^{3\sigma}=\alpha^{3\sigma}$, and $f\mapsto\tau f/f$ still maps $G'$ into
+$G''$. Step~5: on a self-inverse orbit take a root of
+$f(\alpha)^{3^h+1}=\alpha^{m-\sigma h3^h}$; after raising it to the power $3^h-1$, the exponents are $-2m-2\sigma h$ and $-2\sigma h$, which agree
+as $\ord(\alpha)\mid m$. For odd $\sigma$, (L1) gives $S^3=\sum_t(-1)^ty_{t+\sigma}=-S$, while (F3) at $-1$ gives $S^2=(-1)^m=1$; so
+$S=S^3=-S$, hence $S=0$, a contradiction.
+\end{proof}
+
+\begin{remark}[$n=80$]\label{rem:n80}
+Here $a=4$ and $n_{\mathrm{odd}}=5$; $n=80$ is the smallest $n>8$ in Xia's range with $p$ prime ($p=6481$). Over $\alpha=1$ there are two top orbits of length $4$ (one pair), and over $\alpha\ne1$ eight (four
+pairs), so $|\mathcal D|=(3^4-1)^5=80^5$. On layer $0$, $\mu_5\setminus\{1\}$ is one orbit of $\langle2\rangle=\langle3\rangle=(\mathbb Z/5)^\times$; $G$ consists of the $g$ with
+$g(\beta)\in\mu_{80}$, $g(\beta)^{-1}=g(\beta)^9$, so $|G|=10$, and $G^\tau=\{\pm1\}$. The extendable top data satisfy $P(\alpha)^5=\alpha^2$, which holds for half of the $10$ possible values of $P(\alpha)$. (For
+$f_0\in G'$, (E2) and (E3) give $f_0(\alpha)^{10}=\alpha^{-1}$ and $\tau f_0/f_0=f_0^{\,6}$, and $(\tau-1)G=\{g:\ g^5=1\}$.)
+Each such top datum extends in $2$ ways at $\alpha\ne1$, so the count is $80^5\cdot\frac12\cdot2\cdot4=4\cdot80^5$, as the theorem says.
+\end{remark}
+
+
+
+\section{The two norm conditions for general \texorpdfstring{$n$}{n}}\label{sec:8e}
+This section proves Theorem~\ref{thm:B}. A fibre is not a linear space, so we place it in an $\F_3$-vector space $V$ with one
+summand for each block. On $V$ the substitution $y\mapsto y^{(u)}$ becomes an $\F_3$-linear involution $T$, and we extend the
+top data linearly to all of $V$ (the formal top function in the proof of Theorem~\ref{thm:8e}(d)). Throughout,
+$n=2^an_{\mathrm{odd}}$ with $a\ge3$, $n_{\mathrm{odd}}$ odd and $3\nmid n$, as in Theorem~\ref{thm:normfree}, and
+$u:=1+m$. The lower layers make up $\mu_m=\{\xi:\xi^m=1\}$ and the top layer is $\mathcal L_a=\{\xi:\xi^m=-1\}$; so, as in
+Remark~\ref{rem:decouple}, $y_j^+=n^{-1}\sum_{\xi\in\mu_m}\hy(\xi)\xi^{-j}$ and $y_j^-=n^{-1}\sum_{\xi\in\mathcal L_a}\hy(\xi)\xi^{-j}$.
+For a sequence $y$ put $y^{(u)}_t:=y_{ut}$.
+
+\subsection{Blocks and fibres}
+For each orbit $O$ of $\xi\mapsto\xi^3$ on $\mathcal L_a$ fix $\rho_O\in O$, let $L=|O|$, and put
+\[
+c_O:=\rho_O^{-2L},\qquad V_O:=\{t\in\overline{\F}_3:\ t^{3^L}=c_O\,t\},
+\]
+an $\F_3$-space of dimension $L$. By Step~2 of the proof of Theorem~\ref{thm:normfree}, the top data of a solution on $O$ are
+$\hy(\rho_O^{3^k})=\rho_O^{2k3^k}t^{3^k}$ with $t=\hy(\rho_O)\in V_O\setminus\{0\}$ (as $\rho_O^{3^L}=\rho_O$), and (F3) gives
+$\hy(\xi^{-1})=-1/\hy(\xi)$ on $\mathcal L_a$. Since $-\xi=\xi^u$, the map $\xi\mapsto-\xi$ permutes the orbits. As in the introduction, an orbit $O$ is of
+\emph{case A} if $-O=O$, of \emph{case B} if $-O=O^{-1}$, and of \emph{case C} otherwise. Its \emph{block} is $\{O,O^{-1}\}$ in cases A
+and B, and $\{O,O^{-1},-O,-O^{-1}\}$ in case C; let $\mathcal A$, $\mathcal B$, $\mathcal C$ be the sets of blocks of each case, and $b:=|\mathcal B|$. In cases
+A and B, $L$ is even (see the proof of Theorem~\ref{thm:8e}(c)) and we put $q_O:=3^{L/2}$.
+\begin{itemize}
+\item Case A: $-\rho_O=\rho_O^{q_O}$; put $\iota_O:=\rho_O^{Lq_O}$. The block parameter is $t\in V_O$, its \emph{$\nu$-datum} is
+$\nu_O:=\hy(\rho_O)\hy(-\rho_O)=\iota_O t^{1+q_O}$, and $T(t):=\iota_O t^{q_O}$.
+\item Case B: $-\rho_O=\rho_O^{-q_O}$. Here $\hy(\rho_O)\hy(-\rho_O)=-\rho_O^{-Lq_O}t^{1-q_O}$, and the $\nu$-datum is the coset
+$t\,\F_{q_O}^\times$. On a coset $t_0\F_{q_O}^\times$ write $t=t_0x$ and $\hy(\rho_O^{-1})=-t_0^{-1}x'$, so that (F3) reads $xx'=1$; the
+block parameter is $(x,x')\in\F_{q_O}^2$, the actual top data lie on the hyperbola $xx'=1$, and $T(x,x'):=(\delta_Ox',\,x/\delta_O)$ with $\delta_O:=-\rho_O^{-Lq_O}t_0^{-1-q_O}$. The substitution $y\mapsto y^{(u)}$ acts on $x$ by $x\mapsto\delta_O/x$ (proof of Theorem~\ref{thm:8e}(c)), which is not linear. With the second coordinate $x'=1/x$, it is the restriction of the linear map $T$ to the hyperbola.
+\item Case C: put $\rho_{-O}:=-\rho_O$, so $V_{-O}=V_O$. The block parameter is $(t,t')=(\hy(\rho_O),\hy(-\rho_O))\in V_O^2$, its
+$\nu$-datum is $\nu_O:=tt'$, and $T(t,t'):=(t',t)$.
+\end{itemize}
+Let $V$ be the direct sum of the block parameter spaces (for case B, with $t_0$ fixed). For $n=2^e$ with $e\ge4$ there is one block, of case A,
+with $q_O=q$, $\iota_O=\iota$ and $c_O=-1$, so $V_O$ and $T$ are the $V$ and $T$ of Theorem~\ref{thm:decoupling}, and $\nu_O=\iota\nu$. Table~\ref{tab:cases} summarizes the three cases.
+
+\begin{table}[ht]
+\caption{The three cases of blocks. The last two columns give the factor that a block contributes to the size $\Phi$ of a non-empty fibre
+(Theorem~\ref{thm:8e}(c)) and to the number of non-empty fibres. The number of non-empty fibres is $4$ times the product of the
+last column, and the bound of Corollary~\ref{cor:8e} is $16$ times that product.}\label{tab:cases}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llllllll}
+\hline
+Case & Condition & \begin{tabular}[b]{@{}l@{}}Occurs\\ only if\end{tabular} & Parameter & $\nu$-datum & $T$ & \begin{tabular}[b]{@{}l@{}}Factor\\ in $\Phi$\end{tabular} & \begin{tabular}[b]{@{}l@{}}Factor in\\ fibre count\end{tabular}\\
+\hline
+A & $-O=O$ & $a\ge4$ & $t\in V_O$ & $\iota_Ot^{1+q_O}$ & $t\mapsto\iota_Ot^{q_O}$ & $q_O+1$ & $q_O-1$\\
+B & $-O=O^{-1}$ & $a=3$ & $(x,x')\in\F_{q_O}^2$ & $t\,\F_{q_O}^\times$ & $(x,x')\mapsto(\delta_Ox',x/\delta_O)$ & $q_O-1$ & $q_O+1$\\
+C & otherwise & $n_{\mathrm{odd}}>1$ & $(t,t')\in V_O^2$ & $tt'$ & $(t,t')\mapsto(t',t)$ & $3^L-1$ & $3^L-1$\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:8e}
+Let $n=2^an_{\mathrm{odd}}$ with $a\ge3$, $n_{\mathrm{odd}}$ odd and $3\nmid n$.
+\begin{enumerate}
+\item[(a)] The map $y\mapsto y^{(u)}$ is an involution of $\mathrm{NF}(n)$ and of the solution set of \eqref{eq:xia12} with $\sigma=2$.
+It preserves $S$ and $\hy$ on $\mu_m$, satisfies $\widehat{y^{(u)}}(\xi)=\hy(-\xi)$ on $\mathcal L_a$, preserves $y_0$, and sends $y_1$ to
+$\overline{y_1}$.
+\item[(b)] For $a\ge4$ only cases A and C occur; for $a=3$ only cases B and C.
+\item[(c)] In each case $T$ is an $\F_3$-linear involution of the block parameter space, preserves the $\nu$-datum (in case B, preserves $xx'$),
+and is the action of $y\mapsto y^{(u)}$. The values of $\hy$ on $\mu_m$ depend only on the $\nu$-data, on $S$ and on
+$f:=\hy|_{\mu_{n_{\mathrm{odd}}}}$, and the equations for $f$ depend on the top data only through the $\nu$-data. Call the set of solutions of the norm-free system with given $\nu$-data, $S$ and $f$ a \emph{fibre}. A non-empty
+fibre is in bijection, through its top data, with the set of all top data with these $\nu$-data. Every non-empty fibre
+has
+\[
+\Phi:=\prod_{\mathcal A}(q_O+1)\prod_{\mathcal B}(q_O-1)\prod_{\mathcal C}(3^L-1)
+\]
+elements, and there are $|\mathrm{NF}(n)|/\Phi=4\prod_{\mathcal A}(q_O-1)\prod_{\mathcal B}(q_O+1)\prod_{\mathcal C}(3^L-1)$ non-empty fibres.
+\item[(d)] Fix a fibre, and let $V_+$ and $V_-$ be the eigenspaces of $T$, so that $V=V_+\oplus V_-$. There are $\F_3$-linear maps $\mathcal Y_0,\mathcal Y_1\colon
+V\to F$, with $\mathcal Y_0$ injective on $V_+$ and $\mathcal Y_1$ injective on $V_-$, such that every point $v=v_++v_-$ of the fibre
+has $y_0^-=\mathcal Y_0(v_+)$ and $y_1^-=\mathcal Y_1(v_-)$.
+\end{enumerate}
+\end{theorem}
+
+These fibres are those of Theorem~\ref{thm:B}: a fibre is the set of solutions with given values of $\hy$ on $\mu_m$, since by (c)
+these values are fixed by the
+$\nu$-data, $S$ and $f$; conversely they give $S=\hy(-1)$, $f$, and the $\nu$-data, as $\hy(\rho_O)\hy(-\rho_O)=S\,\hy(\rho_O^2)$
+(in case B this product fixes $t^{1-q_O}$, hence the coset $t\F_{q_O}^\times$).
+
+\begin{corollary}\label{cor:8e}
+Let $n\equiv8\pmod{24}$. Each fibre contains at most $4$ solutions of \eqref{eq:xia12} with $\sigma=2$; if it contains any, they form one
+orbit of the group generated by $T$ and $v\mapsto-v$, so there are $0$, $2$ or $4$ of them. Hence \eqref{eq:xia12} with $\sigma=2$ has
+at most
+\[
+16\prod_{\mathcal A}(q_O-1)\prod_{\mathcal B}(q_O+1)\prod_{\mathcal C}(3^L-1)\ \le\ 16\,(4/3)^{b}\,3^{n/8}
+\]
+solutions.
+\end{corollary}
+For $16\mid n$ there is no case-B block, and the bound is less than $16\cdot3^{n/8}$, compared with $|\mathrm{NF}(n)|<4\cdot3^{n/4}$
+(Theorem~\ref{thm:normfree}). For $n=2^e$ with $e\ge5$ odd it is the bound $16(q-1)$ of Corollary~\ref{cor:decoupling}. For $n=8$ (one case-B block,
+$L=2$) the bound $64$ exceeds $|\mathrm{NF}(8)|=32$. Table~\ref{tab:blocks} shows the blocks, $|\mathrm{NF}(n)|$ and the bound for
+the five smallest $n$ in Xia's range.
+
+\begin{table}[ht]
+\caption{Blocks (case: orbit length $L$), $|\mathrm{NF}(n)|$ (Theorem~\ref{thm:normfree}) and the bound of
+Corollary~\ref{cor:8e}. Of these five values, only $n=8$ and $n=80$ make $p=n^2+n+1$ prime, and a counterexample needs $n\ge2\cdot10^{11}$. For $n=80$ the $\sigma$ of $n$ (Section~\ref{sec:xia}) is $10$, not $2$, so the bound
+does not apply to a plane of order $80$.}\label{tab:blocks}
+\small
+\begin{tabular}{rrlrr}
+\hline
+$n$ & $a$ & blocks & $|\mathrm{NF}(n)|$ & bound\\
+\hline
+$8$ & $3$ & B: $2$ & $32$ & $64$\\
+$32$ & $5$ & A: $8$ & $26\,240$ & $1\,280$\\
+$56$ & $3$ & B: $2$, $6$, $6$ & $16\,959\,488$ & $50\,176$\\
+$80$ & $4$ & A: $4$; C: $4$, $4$ & $13\,107\,200\,000$ & $819\,200$\\
+$104$ & $3$ & B: $2$; C: $6$, $6$ & $8\,988\,257\,288\,192$ & $33\,918\,976$\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Proofs}
+\begin{proof}[Proof of Theorem~\ref{thm:8e}]
+(a) $u^2=1+2m+m^2\equiv1\pmod n$, as $2m=n$ and $m^2=n\cdot n/4$; so $u$ is a unit and $y\mapsto y^{(u)}$ is an involution. As $um\equiv m$,
+$y^{(u)}_ty^{(u)}_{t+m}=y_{ut}y_{ut+m}$, so (L2) is preserved; (L1) is preserved as $2u\equiv2$. In Fourier form $\widehat{y^{(u)}}(\xi)=\hy(\xi^u)$,
+and (F1), (F3), (F4) are preserved: $\xi^{6u}=\xi^6$, $\xi^{um}=\xi^m$, $(-\xi)^u=-\xi^u$ ($u$ odd), and $\hy((-1)^u)=S$. By
+Proposition~\ref{prop:fourier}, $\mathrm{NF}(n)$ is preserved. Now $\xi^u=\xi\cdot\xi^m$ is $-\xi$ on $\mathcal L_a$ and $\xi$ on $\mu_m$.
+The value $y_0=n^{-1}\sum_\xi\hy(\xi)$ is preserved, as $\xi\mapsto-\xi$ permutes $\mathcal L_a$, and $y^{(u)}_1=y_{1+m}=\overline{y_1}$.
+
+(b) $-O=O^{-1}$ means $-\rho_O=\rho_O^{-3^k}$ for some $k$, that is, $u\equiv-3^k$ modulo $\ord(\rho_O)$, a multiple of $2^a$. As
+$m\equiv2^{a-1}\pmod{2^a}$, this gives $3^k\equiv-1-2^{a-1}\pmod{2^a}$, hence $3^k\equiv7\pmod8$ when $a\ge4$, which is impossible since
+$\langle3\rangle=\{1,3\}$ modulo $8$. For $a=3$, case A needs $3^k\equiv1+m\equiv5\pmod8$, which is impossible too.
+
+(c) We treat case B last. \emph{Case A.} Let $-\rho_O=\rho_O^{3^h}$ with $0<h<L$. Then $\rho_O^{3^{2h}}=(-\rho_O)^{3^h}=-\rho_O^{3^h}=\rho_O$, so $L\mid2h$, and
+$2h=L$. Hence
+\begin{equation}\label{eq:8e-A}
+\rho_O^{q_O-1}=-1 .
+\end{equation}
+Then $\hy(-\rho_O)=\hy(\rho_O^{3^h})=\rho_O^{Lq_O}t^{q_O}=T(t)$, so $T$ is the action of $y\mapsto y^{(u)}$ on $t$. As $\rho_O^{3^L}=\rho_O$,
+we have $\iota_O^{3^L}=\iota_O$, and $c_O^{q_O-1}=(\rho_O^{q_O-1})^{-2L}=1$ by \eqref{eq:8e-A}; so
+$(Tt)^{3^L}=\iota_O(c_Ot)^{q_O}=c_O\,Tt$, and $T$ maps $V_O$ into $V_O$. Next $\iota_O^{1+q_O}c_O=\rho_O^{L(q_O+q_O^2-2)}=
+\rho_O^{L(q_O-1)}=1$ ($q_O^2=3^L\equiv1$ modulo $\ord(\rho_O)$, and $L$ is even), so $T^2t=\iota_O^{1+q_O}t^{3^L}=t$, and
+$\nu_O(Tt)=\iota_O^{1+q_O}c_O\cdot\iota_Ot^{1+q_O}=\nu_O(t)$.
+
+\emph{Case C.} $V_{-O}=V_O$, as $(-\rho_O)^{-2L}=c_O$; the swap is the action of $y\mapsto y^{(u)}$, since $\widehat{y^{(u)}}(\rho_O)=\hy(-\rho_O)$,
+and it preserves $tt'$.
+
+\emph{Case B.} Let $-\rho_O=\rho_O^{-3^g}$ with $0<g<L$. Raising to the power $-3^g$ gives $\rho_O^{3^{2g}}=\rho_O$, so $L\mid2g$; and
+$L\nmid g$, since otherwise $-\rho_O=\rho_O^{-1}$ and $\rho_O$ would have order $4$, while its order is a multiple of $2^a\ge8$. Hence $2g=L$, and
+\begin{equation}\label{eq:8e-B}
+\rho_O^{1+q_O}=-1 .
+\end{equation}
+By (F3), $\hy(-\rho_O)=\hy(\rho_O^{-q_O})=-1/\hy(\rho_O^{q_O})=-\rho_O^{-Lq_O}t^{-q_O}$, which gives the formula for $\hy(\rho_O)\hy(-\rho_O)$.
+The level sets of $t\mapsto\hy(\rho_O)\hy(-\rho_O)$ on $V_O\setminus\{0\}$ are the cosets $t_0\F_{q_O}^\times$, and there are $(3^L-1)/(q_O-1)=q_O+1$ of them. With $t=t_0x$, the map $y\mapsto y^{(u)}$
+sends $x$ to $\hy(-\rho_O)/t_0=\delta_O/x$, that is, $(x,x')\mapsto(\delta_Ox',x/\delta_O)$ on the hyperbola. Moreover
+$\delta_O\in\F_{q_O}$ for every $t_0\in V_O\setminus\{0\}$: by $t_0^{3^L-1}=c_O$,
+$\delta_O^{q_O-1}=\rho_O^{-Lq_O(q_O-1)}c_O^{-1}=\rho_O^{L(q_O+1)}=1$, using $q_O^2\equiv1$ modulo $\ord(\rho_O)$, \eqref{eq:8e-B} and $L$
+even. The formula for $T$ gives $T^2=\mathrm{id}$, and $T$ preserves $xx'$.
+
+\emph{Lower layers.} Every $\xi$ in layer $a-1$ is $\rho^2$ for exactly one pair $\pm\rho$ in $\mathcal L_a$, and $\pm\rho$ lie in one
+block. (F4) gives $\hy(\rho^2)=S\,\hy(\rho)\hy(-\rho)$, and for $\rho=\rho_O^{3^k}$,
+\[
+\hy(\rho)\hy(-\rho)=
+\begin{cases}
+\rho_O^{2k3^k(1+q_O)}\,\nu_O^{3^k} & \text{(case A)},\\
+\rho_O^{4k3^k}\,\nu_O^{3^k} & \text{(case C)},\\
+-\rho_O^{2k3^k-2(k+g)3^{k+g}}\,\bigl(t^{1-q_O}\bigr)^{3^k} & \text{(case B)},
+\end{cases}
+\]
+the last one constant on a coset $t_0\F_{q_O}^\times$. On $O^{-1}$ the products are the inverses of these, as
+$\hy(\rho^{-1})\hy(-\rho^{-1})=1/(\hy(\rho)\hy(-\rho))$. Hence the values of $\hy$ on layer $a-1$ are functions of the $\nu$-data and $S$, and so are those on layers
+$a-2,\dots,1$, by \eqref{eq:descent}. On layer $0$, the equations are (E1)--(E3) of Step~4 of the proof of Theorem~\ref{thm:normfree};
+(E2) and (E3) do not involve the top data, and in (E1), $P(\alpha)$ is the product of $\hy(\rho)$ over the $\rho\in\mathcal L_a$ with
+$\rho^{2^{a-1}}=-\alpha$; this set contains $-\rho$ with $\rho$, so $P$ is a product of values $\hy(\rho)\hy(-\rho)$, a function of the
+$\nu$-data. Hence, for $\nu$-data, $S$ and $f$ that occur, all top data with these $\nu$-data give solutions, and the top data
+determine them: the fibre is the set of $v$ with $\nu_O(v)=\nu_O$ for every block of case A or C and $xx'=1$ for every block of case B. Its size is a product over the blocks. In case A, $V_O\setminus\{0\}=t_1\F_{3^L}^\times$
+for any non-zero $t_1\in V_O$, and $t\mapsto\iota_Ot^{1+q_O}$ is $\iota_Ot_1^{1+q_O}$ times the norm from $\F_{3^L}$ to $\F_{q_O}$, whose
+level sets on $\F_{3^L}^\times$ have $q_O+1$ elements. In case C, $t$ is free in $V_O\setminus\{0\}$ and $t'=\nu_O/t$: $3^L-1$ elements. In case B, the coset has
+$q_O-1$ elements. As $\mathrm{NF}(n)$ is the disjoint union of the fibres, Theorem~\ref{thm:normfree} gives their number.
+
+(d) Fix a fibre. For $v\in V$ define the \emph{formal top function} $\mathrm{top}_v$ on $\mathcal L_a$: on $O$ by
+$\mathrm{top}_v(\rho_O^{3^k}):=\rho_O^{2k3^k}t^{3^k}$ (with $t'$ on $-O$ in case C, and $t=t_0x$ in case B), and on $O^{-1}$ by
+$\mathrm{top}_v(\rho_O^{-3^k}):=-\rho_O^{-2k3^k}(t^*)^{3^k}$, with the \emph{linear} formal inverse
+\[
+t^*:=\iota_Ot^{q_O}/\nu_O\ \ \text{(case A)},\qquad t^*:=t'/\nu_O,\ \ t'^*:=t/\nu_O\ \ \text{(case C)},\qquad t^*:=t_0^{-1}x'\ \ \text{(case B)}.
+\]
+On the fibre, $t^*=t^{-1}$ and $\mathrm{top}_v=\hy$ on $\mathcal L_a$. The map $v\mapsto\mathrm{top}_v$ is $\F_3$-linear. Put
+$y^-_s(v):=n^{-1}\sum_{\xi\in\mathcal L_a}\mathrm{top}_v(\xi)\xi^{-s}$, $\mathcal Y_0(v):=y^-_0(v)$ and $\mathcal Y_1(v):=y^-_1(v)$.
+
+(P1) \emph{$\mathrm{top}_v$ satisfies (F1) on $\mathcal L_a$ for every $v\in V$.} Along each orbit this holds by construction; the wraps
+need $t^{3^L}=c_Ot$ on $O$ and $(t^*)^{3^L}=c_O^{-1}t^*$ on $O^{-1}$. In case A, $\nu_O^{q_O}=\iota_O^{q_O}c_Ot^{1+q_O}=\iota_O^{q_O-1}c_O\nu_O$
+gives $(t^*)^{q_O}=\iota_Ot/\nu_O$, and then $(t^*)^{3^L}=\iota_O^{q_O}t^{q_O}/(\iota_O^{q_O-1}c_O\nu_O)=c_O^{-1}t^*$. In case C,
+$(t'/\nu_O)^{3^L}=c_Ot'/(c_O^2\nu_O)$. In case B, $x,x'\in\F_{q_O}\subseteq\F_{3^L}$. Consequently, as $n^{-1}\in\F_3$ and $\xi\mapsto\xi^3$
+permutes $\mathcal L_a$, $\phi(y^-_s(v))=y^-_{s+2}(v)$ for all $s$; and $y^-_{s+m}(v)=-y^-_s(v)$, as $\xi^{-m}=-1$ on $\mathcal L_a$. So
+$\phi^m$ fixes $y^-_s(v)$: the values $\mathcal Y_0(v)$, $\mathcal Y_1(v)$ lie in $F$ for every $v\in V$, not only on the fibre.
+
+(P2) \emph{$\mathrm{top}_{Tv}(\xi)=\mathrm{top}_v(-\xi)$ for all $\xi\in\mathcal L_a$ and $v\in V$.} By the wraps of (P1), both formulas
+defining $\mathrm{top}_v$ are $L$-periodic in $k$ (for instance $\rho_O^{2(k+L)3^{k+L}}(c_Ot)^{3^k}=\rho_O^{2k3^k}t^{3^k}$), so they may be
+used at indices $k+h$, $k+g\ge L$. In case C, (P2) is the definition of the swap. In case A, on $O$:
+$\mathrm{top}_{Tv}(\rho_O^{3^k})=\rho_O^{2k3^k}\iota_O^{3^k}t^{3^{k+h}}$ and $\mathrm{top}_v(-\rho_O^{3^k})=\mathrm{top}_v(\rho_O^{3^{k+h}})=
+\rho_O^{2(k+h)3^{k+h}}t^{3^{k+h}}$; with $\iota_O=\rho_O^{2h3^h}$ the exponents differ by $2k3^k(q_O-1)$, and
+$\rho_O^{2k3^k(q_O-1)}=1$ by \eqref{eq:8e-A}. On $O^{-1}$: $\iota_O^{1+q_O}c_O=1$ gives $(Tt)^*=t/\nu_O$, and $(t^*)^{q_O}=\iota_Ot/\nu_O$;
+so $\mathrm{top}_{Tv}(\rho_O^{-3^k})=-\rho_O^{-2k3^k}(t/\nu_O)^{3^k}$ and $\mathrm{top}_v(-\rho_O^{-3^k})=\mathrm{top}_v(\rho_O^{-3^{k+h}})
+=-\rho_O^{-2(k+h)3^{k+h}}\iota_O^{3^k}(t/\nu_O)^{3^k}$, and
+\[
+-2(k+h)3^{k+h}+2h3^h3^k=-2k3^kq_O=-2k3^k-2k3^k(q_O-1)
+\]
+shows that the two values agree. In case B, on $O$: $\mathrm{top}_{Tv}(\rho_O^{3^k})=\rho_O^{2k3^k}(t_0\delta_Ox')^{3^k}$, while
+$-\rho_O^{3^k}=\rho_O^{-3^{g+k}}\in O^{-1}$ gives $\mathrm{top}_v(-\rho_O^{3^k})=-\rho_O^{-2(g+k)3^{g+k}}t_0^{-3^{g+k}}x'^{3^k}$. With
+$\delta_O^{3^k}=-\rho_O^{-Lq_O3^k}t_0^{-3^k-3^{g+k}}$ both have the form $-\rho_O^{\varepsilon}t_0^{-3^{g+k}}x'^{3^k}$, with exponents $\varepsilon$ that differ by
+$2k3^k(1+q_O)$; so the two values agree by \eqref{eq:8e-B}. On $O^{-1}$: $\mathrm{top}_{Tv}(\rho_O^{-3^k})=-\rho_O^{-2k3^k}(t_0^{-1}x/\delta_O)^{3^k}$, while $-\rho_O^{-3^k}=\rho_O^{3^{g+k}}\in O$ gives
+$\mathrm{top}_v(-\rho_O^{-3^k})=\rho_O^{2(g+k)3^{g+k}}t_0^{3^{g+k}}x^{3^k}$ (as $x\in\F_{q_O}$); with $\delta_O^{-3^k}=-\rho_O^{Lq_O3^k}t_0^{3^k+3^{g+k}}$ both are
+$\rho_O^{\varepsilon'}t_0^{3^{g+k}}x^{3^k}$, and again the exponents $\varepsilon'$ differ by $2k3^k(1+q_O)$, so the two values agree.
+
+(P3) \emph{$v\mapsto\mathrm{top}_v$ is injective}: $\mathrm{top}_v(\rho_O)=t$, $\mathrm{top}_v(-\rho_O)=t'$ in case C, and in case B
+$\mathrm{top}_v(\rho_O)=t_0x$ and $\mathrm{top}_v(\rho_O^{-1})=-t_0^{-1}x'$.
+
+\emph{Separation.} By (P2), $\mathcal Y_0(Tv)=\mathcal Y_0(v)$ and $\mathcal Y_1(Tv)=n^{-1}\sum_\xi\mathrm{top}_v(-\xi)\xi^{-1}=-\mathcal Y_1(v)$.
+For $v\in V_-$ this gives $\mathcal Y_0(v)=\mathcal Y_0(Tv)=-\mathcal Y_0(v)$, so $\mathcal Y_0(V_-)=0$ (characteristic $3$); likewise
+$\mathcal Y_1(V_+)=0$. Hence $y_0^-=\mathcal Y_0(v_+)$ and $y_1^-=\mathcal Y_1(v_-)$ for every point $v$ of the fibre.
+
+\emph{Injectivity.} If $\mathcal Y_0(v)=\mathcal Y_1(v)=0$, then $y^-_s(v)=0$ for every $s$ by (P1), so $\mathrm{top}_v=0$ (inverse Fourier
+transform of a function supported on $\mathcal L_a$), so $v=0$ by (P3). For $v\in V_+$, $\mathcal Y_1(v)=0$ already, so
+$\mathcal Y_0(v)=0$ forces $v=0$. Likewise $\mathcal Y_1$ is injective on $V_-$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:8e}]
+For $n\equiv8\pmod{24}$ the solutions of \eqref{eq:xia12} with $\sigma=2$ are the points of $\mathrm{NF}(n)$ with $\Nm(y_0)=\Nm(y_1)=-1$
+(Corollary~\ref{cor:normfree}). In a fibre $y_0^+$ is fixed (it depends only on $\hy$ on $\mu_m$), so $\Nm(y_0)=(y_0^+)^2-(y_0^-)^2=-1$
+leaves two values $\pm w_0$ for $y_0^-$, and by Theorem~\ref{thm:8e}(d) $v_+$ is one of two values $\pm x_0$; likewise $v_-$. Hence a fibre
+contains at most $4$ solutions. Both norms are invariant under $T$ ($y_0$ is preserved, $y_1\mapsto\overline{y_1}$ and
+$\Nm(\overline{y_1})=\Nm(y_1)$) and under $v\mapsto-v$ ($y_j^-\mapsto-y_j^-$, $y_j^+$ preserved), and both maps preserve the fibre (case A:
+$(-1)^{1+q_O}=1$; case C: $(-t)(-t')=tt'$; case B: $(-x)(-x')=xx'$). So the solutions in a fibre, if any, form one orbit. Multiplying the bound $4$ by the number of non-empty fibres (Theorem~\ref{thm:8e}(c)) gives the bound. For the inequality, $n/4=\sum_{\mathcal A}L+\sum_{\mathcal B}L+2\sum_{\mathcal C}L$, and
+$q_O+1\le\frac43q_O$ as $L\ge2$.
+\end{proof}
+
+
+
+\section{Other characteristics}\label{sec:otherprimes}
+
+Xia's system \eqref{eq:xia12} is the case $r=3$ of a family: for every prime $r\nmid pn$ Xia's Theorem~3.4(b) gives a system over a
+finite field of characteristic $r$. We first treat $r=5$ for $n$ a power of $2$. A non-Desarguesian flag-transitive plane of order $2^e$
+also gives a solution of the system \eqref{eq:xia125} below (Proposition~\ref{prop:r5system}), so the solvability of \eqref{eq:xia125}
+is another necessary condition for such a plane. The solutions of the norm-free system in characteristic $5$ are again given by one
+parameter and two binary choices, and the norm equation becomes a \emph{single} condition, on $y_0$ alone (Corollary~\ref{cor:r5norm}).
+The Fourier form for $r=5$ carries over to every prime $r$. For $8\mid n$, Section~\ref{sec:L9r} counts the solutions of the norm-free system in characteristic $r$
+exactly for every prime $r\nmid pn$ with $r\not\equiv-1\pmod{2^a}$, where $2^a$ is the $2$-part of $n$, and, when $n=2^a$, for every prime $r\nmid pn$.
+
+\subsection{The system for \texorpdfstring{$r=5$}{r=5}}
+Let $n=2^e$ with $e$ odd, $e\ge3$, and $p=n^2+n+1$. Then $n\equiv2$ or $3\pmod 5$, $n^2\equiv-1$, $n^4\equiv1$ and $p\equiv n\pmod5$,
+so $p\equiv2$ or $3\pmod5$; in particular $5\nmid pn$.
+
+\begin{proposition}\label{prop:r5system}
+Let $n=2^e$ with $e\ge3$ odd, and suppose there is a non-Desarguesian flag-transitive projective plane of order $n$. Then there are
+$y_0,\dots,y_{n-1}\in\F_{5^n}$ such that, with subscripts modulo $n$ and $t$ running over $\mathbb{Z}/n$, (L1$_5$) holds for every
+$s\in\mathbb{Z}/n$ and (L2$_5$)--(L4$_5$) hold for $s=0,\dots,n/2-1$:
+\begin{equation}\label{eq:xia125}
+\begin{aligned}
+&\text{(L1$_5$)}\quad y_{s+1}=y_s^5,\qquad
+\text{(L2$_5$)}\quad y_s\,y_{s+n/2}=n^3,\qquad
+\text{(L3$_5$)}\quad \textstyle\sum_t y_t\,y_{s+t}=n(1-p),\\
+&\text{(L4$_5$)}\quad \textstyle\sum_t(-1)^t y_t\,y_{2s-t}=\bigl(y_s+y_{s+n/2}\bigr)S,\qquad S:=\sum_t(-1)^ty_t .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition~1.2]{Xia}, $p$ is prime and $H$ is a $(p,n+1,1)$ difference set, that is, an $n$th-cyclotomic difference
+set in the sense of \cite{Xia}. Here $H$, written $H_{v,n}$ by Xia (there $v$ is our $p$), is the group of non-zero $n$-th powers in $\F_p$, that is, the
+subgroup of order $n+1$ of $\F_p^{\times}$. Let $\chi_5$ be a $5$-adic multiplicative character of order $n$ on $\F_p$. For a primitive $n$-th root of unity
+$\varpi_5\in\mathbb{C}_5$ (defined as $\mathbb{C}_3$ is) write $\chi_5(5)=\varpi_5^{\sigma_5}$. By \cite[Lemma~3.5]{Xia},
+$(-1)^{\sigma_5}=\bigl((-1)^{n/2}p/5\bigr)=(p/5)=-1$, as the squares modulo $5$ are $1$ and $4$. Hence $\sigma_5$ is odd for every
+choice of $\varpi_5$ (\cite[Lemma~3.5]{Xia} holds for every primitive $\varpi_5$); so $\chi_5(5)$ has order $n=2^e$, and with $\varpi_5:=\chi_5(5)$ we get $\sigma_5=1$. Since
+$H=\ker\chi_5$ and $2\in H$ \cite[Lemma~4.1]{Xia}, we have $\chi_5(2)=1=\varpi_5^{0}$; the condition $2\in H$ is the case $d=2$ of Feit's condition that every
+divisor $d$ of $n$ satisfies $d^{n+1}\equiv1\pmod p$ (see \cite[p.~175]{TZ}). Apply \cite[Theorem~3.4(b)]{Xia} with Xia's $q$ equal to $p$, character
+order $n$, $r=5$, exponent $1$ for $\chi_5(5)$ and $0$ for $\chi_5(2)$. With $1+(n-1)p=n^3$ the resulting system is \eqref{eq:xia125}, over
+$\F_{5^{n/\gcd(1,n)}}=\F_{5^n}$.
+\end{proof}
+
+As for $r=3$, we replace the norm equation by its sum. With $m:=n/2$ and $R(s):=\sum_ty_ty_{t+s}$, we have $R(-s)=R(s)$, (L3$_5$) gives $R(s)=n(1-p)$ for $s\not\equiv m$, and (L2$_5$) gives
+$R(m)=n\cdot n^3=n^4$. The \emph{norm-free system in characteristic $5$} is (L1$_5$), (L3$_5$), $R(m)=n^4$, (L4$_5$) for $y\in\F_{5^n}^{\,n}$. Put
+\[
+\kappa:=n^2p\in\F_5 .
+\]
+Then $\kappa=-p$ is a non-square of $\F_5$ and $\kappa^2=p^2=-1$.
+
+\subsection{Fourier form for \texorpdfstring{$r=5$}{r=5}}
+With $\hy(\xi):=\sum_t y_t\xi^t$ for $\xi\in\mu_n\subset\overline{\F}_5$, exactly as in Proposition~\ref{prop:fourier} (now $5\nmid n$),
+the norm-free system in characteristic $5$ is equivalent to
+\begin{align*}
+&\text{(F1$_5$)}\quad \hy(\xi^5)=\xi^5\,\hy(\xi)^5,\\
+&\text{(F3$_5$)}\quad \hy(\xi)\,\hy(\xi^{-1})=\kappa\,\xi^m\ \ (\xi\ne1),\qquad \hy(1)^2=n^2,\\
+&\text{(F4$_5$)}\quad \hy(\xi)\,\hy(-\xi)=\hy(-1)\,\hy(\xi^2).
+\end{align*}
+Indeed, (F1$_5$) is equivalent to (L1$_5$) as in Proposition~\ref{prop:fourier}, with the iterate $\hy(\xi^{5^k})=\xi^{k5^k}\hy(\xi)^{5^k}$; for (F3$_5$),
+$\hy(\xi)\hy(\xi^{-1})=\sum_sR(s)\xi^s=n(1-p)\bigl(n[\xi=1]-\xi^m\bigr)+n^4\xi^m$, which is $n(n^3-1+p)\xi^m=\kappa\xi^m$ for $\xi\ne1$
+(as $n^3-1=(n-1)p$) and $n(1-p)(n-1)+n^4=n^2$ at $\xi=1$. Finally, (F4$_5$) is equivalent to (L4$_5$) by the proof for (F4), word for word, since $2$ is a unit modulo $5$.
+Also $S=\hy(-1)$.
+
+\subsection{The norm-free system in characteristic \texorpdfstring{$5$}{5}}
+\begin{theorem}\label{thm:r5}
+Let $n=2^e$ with $e$ odd, $e\ge3$, $p=n^2+n+1$, $Q_5:=5^{n/4}$, $\xi_0\in\F_{5^n}$ of order $n$, and $\iota_5:=\xi_0^{n/4}$. The
+norm-free system in characteristic $5$ has exactly $4(Q_5-1)$ solutions $y\in\F_{5^n}^{\,n}$, and $y\mapsto(\hy(\xi_0),S,\hy(1))$ is a bijection onto
+\[
+\{\theta'\in\F_{5^n}:\ \theta'^{\,Q_5-1}=-\iota_5\}\times\{S:\ S^2=\kappa\}\times\{n,-n\}.
+\]
+\end{theorem}
+The first set is a coset of $\mu_{Q_5-1}$ in $\mu_{4(Q_5-1)}$; it lies in $\F_{5^n}$, as $4(Q_5-1)$ divides
+$5^n-1=(Q_5-1)(Q_5+1)(Q_5^2+1)$, and it has $Q_5-1$ elements, as $x\mapsto x^{Q_5-1}$ maps $\mu_{4(Q_5-1)}$ onto $\mu_4\ni-\iota_5$. The
+second set lies in $\F_{25}$.
+
+\begin{proof}
+\emph{Step 1 (the group $\mu_n$).} By the lifting-the-exponent lemma, $v_2(5^{n/4}-1)=v_2(4)+v_2(n/4)=e$, so $\mu_n\subset\F_{Q_5}$. As
+$(\mathbb{Z}/2^e)^{\times}=\{\pm1\}\times\langle5\rangle$ with $\ord(5)=m/2$ and $-1\notin\langle5\rangle$, the elements of order $n$ form two
+disjoint Frobenius orbits $O=\{\xi_0^{5^k}\}$ and $O^{-1}=\{\xi_0^{-5^k}\}$ ($k\bmod m/2$), exchanged by $\xi\mapsto\xi^{-1}$. Every element of
+order $2^j$, $1\le j\le e-1$, has exactly two square roots $\pm\xi$ in $\mu_n$.
+
+\emph{Step 2 (top layer).} Put $\theta':=\hy(\xi_0)$. It is non-zero by (F3$_5$). The iterate of (F1$_5$) with $k=m/2$ (so $5^k=Q_5\equiv1\pmod n$) gives
+$\theta'=\xi_0^{(n/4)Q_5}\theta'^{\,Q_5}=\iota_5\,\theta'^{\,Q_5}$, as $Q_5\equiv1\pmod4$; so $\theta'^{\,Q_5-1}=-\iota_5$. Conversely, for such $\theta'$
+put $\hy(\xi_0^{5^k}):=\xi_0^{k5^k}\theta'^{\,5^k}$ for $0\le k<m/2$; (F1$_5$) holds along $O$, the wrap being $\theta'=\iota_5\theta'^{\,Q_5}$. On
+$O^{-1}$ put $\hy(\xi^{-1}):=\kappa\xi^m/\hy(\xi)=-\kappa/\hy(\xi)$; there is no clash as $O\cap O^{-1}=\emptyset$, (F3$_5$) between $O$ and
+$O^{-1}$ holds by definition, and (F1$_5$) on $O^{-1}$ reads $-\kappa/(\xi^5\hy(\xi)^5)=\xi^{-5}(-\kappa)^5/\hy(\xi)^5$, true as $\kappa^4=1$.
+
+\emph{Step 3 (descent, $j=e-1,\dots,1$).} Fix $S$ with $S^2=\kappa$. For $\eta=\xi^2$ of order $2^j$ put
+$\hy(\eta):=\hy(\xi)\hy(-\xi)/S$ (the same for $\pm\xi$). If (F1$_5$) and (F3$_5$) hold on the layer above, then
+$\hy(\eta^5)=\hy(\xi^5)\hy(-\xi^5)/S=-\xi^{10}S^4\hy(\eta)^5$, which equals $\eta^5\hy(\eta)^5=\xi^{10}\hy(\eta)^5$ because
+$S^4=\kappa^2=-1$; and for $\eta\ne1$, $\hy(\eta)\hy(\eta^{-1})=[\hy(\xi)\hy(\xi^{-1})][\hy(-\xi)\hy(-\xi^{-1})]/S^2=\kappa\xi^m\cdot\kappa(-\xi)^m/\kappa
+=\kappa\eta^m$. (F4$_5$) at every $\xi$ of order at least $4$ is the definition.
+
+\emph{Step 4 (bottom).} $\hy(-1)=\hy(\iota_5)\hy(-\iota_5)/S=\kappa\iota_5^m/S=\kappa/S=S$, so the $S$ of the construction is
+$\sum_t(-1)^ty_t$, as (L4$_5$) requires. (F4$_5$) at $\pm1$ is an identity; (F3$_5$) at $1$ gives $\hy(1)=\pm n$, and at $-1$ it gives
+$S^2=\kappa$; (F1$_5$) holds at $1$ and at $-1$, as $n^4=1$ and $S^4=-1$.
+
+\emph{Step 5 (count).} Every value of $\hy$ of a solution is forced by $(\theta',S,\hy(1))$: the top layer by (F1$_5$) and (F3$_5$), each
+layer of Step~3 by (F4$_5$), the bottom by $S$ and $\hy(1)$. Every triple gives a solution, and $y\leftrightarrow\hy$ is a bijection. The
+count is $(Q_5-1)\cdot2\cdot2$.
+\end{proof}
+
+The prime $5$ enters only in Step~1 (the orbits of $\langle5\rangle$), Step~2 (the wrap constant $\iota_5$) and Step~3, where
+$S^4=-1$ is equivalent to $p^2\equiv-1\pmod 5$, the same fact that makes $\sigma_5$ odd in Proposition~\ref{prop:r5system}. The proof
+uses only that $p\equiv\pm2\pmod5$ and $n=2^e\ge8$.
+
+\begin{corollary}\label{cor:r5norm}
+A sequence $y\in\F_{5^n}^{\,n}$ satisfies \eqref{eq:xia125} if and only if it solves the norm-free system in characteristic $5$ and $\Nm_5(y_0)=n^3$, where $\Nm_5(x):=x^{1+5^{n/2}}$.
+\end{corollary}
+
+\begin{proof}
+(L1$_5$) gives $y_{n/2}=y_0^{5^{n/2}}$, so (L2$_5$) at $s=0$ is $\Nm_5(y_0)=n^3$. If \eqref{eq:xia125} holds, (L2$_5$) gives
+$R(m)=n^4$, so $y$ solves the norm-free system in characteristic $5$, and $\Nm_5(y_0)=n^3$. Conversely, if $y$ solves the norm-free system in characteristic $5$ and
+$\Nm_5(y_0)=n^3$, then (L2$_5$) holds at $s=0$, and applying (L1$_5$) gives it for every $s$, as $n^3\in\F_5$.
+\end{proof}
+
+So for $r=5$, deciding whether \eqref{eq:xia125} has a solution comes down to one norm condition on $y_0$, compared with two conditions for $r=3$
+(Section~\ref{sec:xia}).
+
+\subsection{The norm-free system in characteristic \texorpdfstring{$r$}{r}}\label{sec:L9r}
+Let $n=2^an_{\mathrm{odd}}$ with $a\ge3$ and $n_{\mathrm{odd}}$ odd ($3\mid n$ is allowed when $r\ne3$), $m=n/2$, $p:=n^2+n+1$, and let $r$
+be a prime with $r\nmid pn$; the layers and $\mathcal L_a$ are as in Section~\ref{sec:normfree}, now in an algebraic closure of $\F_r$.
+In Theorem~\ref{thm:L9r} below, $n$, $p$ and the integer $\sigma_r$ are parameters: no plane is assumed. If a non-Desarguesian
+flag-transitive plane of order $n$ exists, let $\chi_r$ be an $r$-adic character of order $n$ on $\F_p$ and write $\chi_r(r)=\varpi_r^{\sigma_r}$
+for a primitive $n$-th root of unity $\varpi_r$. Then \cite[Theorem~3.4(b)]{Xia} with $\chi_r(2)=1$ gives, exactly as in the proof of
+Proposition~\ref{prop:r5system}, elements $y_0,\dots,y_{n-1}$ of $\F_{r^{n/g}}$, $g=\gcd(\sigma_r,n)$, with
+\[
+\text{(L1$_r$)}\ y_{s+\sigma_r}=y_s^r,\quad \text{(L2$_r$)}\ y_sy_{s+m}=n^3,\quad \text{(L3$_r$)}\ \textstyle\sum_ty_ty_{s+t}=n(1-p),\quad
+\text{(L4$_r$)}\ \text{as (L4$_5$)}.
+\]
+For $r=3$ this is \eqref{eq:xia12}; for $r=5$ and $n=2^e$ it is \eqref{eq:xia125}. As for $r=5$, (L2$_r$) gives
+$R(m)=n^4$. For any integer $\sigma_r$ and $g=\gcd(\sigma_r,n)$, the \emph{norm-free system in characteristic $r$} is (L1$_r$),
+(L3$_r$), $R(m)=n^4$, (L4$_r$) for $y\in\F_{r^{n/g}}^{\,n}$. With $\kappa:=n^2p\in\F_r$, this system is equivalent to (F1$_r$)
+$\hy(\xi^r)=\xi^{r\sigma_r}\hy(\xi)^r$, (F3$_r$) $\hy(\xi)\hy(\xi^{-1})=\kappa\xi^m$ ($\xi\ne1$), $\hy(1)^2=n^2$, and (F4$_r$)
+$\hy(\xi)\hy(-\xi)=\hy(-1)\hy(\xi^2)$,
+by the computation of the Fourier form for $r=5$ above with $5$ replaced by $r$ (and $\sigma_5=1$ by $\sigma_r$). (F3$_r$) at $-1$ gives $S^2=\kappa$.
+
+\begin{theorem}\label{thm:L9r}
+Let $n=2^an_{\mathrm{odd}}$ with $a\ge3$, let $r$ be a prime with $r\nmid pn$ and $r\not\equiv-1\pmod{2^a}$, and let $\sigma_r$ be any integer. The orbits of
+$\xi\mapsto\xi^r$ on $\mathcal L_a$ come in pairs $\{O,O^{-1}\}$ with $O\ne O^{-1}$; for each pair
+$i\in I_r$ let $L_i$ be the common length of $O$ and $O^{-1}$, so that $\sum_iL_i=n/4$.
+\begin{enumerate}
+\item[(i)] If $(-1)^{\sigma_r}\ne(p/r)$, the norm-free system in characteristic $r$ has no solution.
+\item[(ii)] If $(-1)^{\sigma_r}=(p/r)$, it has exactly $4\prod_{i\in I_r}(r^{L_i}-1)$ solutions.
+\end{enumerate}
+\end{theorem}
+
+For $r=3$ and $\sigma_r$ a divisor of $n$, this is Theorem~\ref{thm:normfree} with Proposition~\ref{prop:allsigma} ($\kappa=1$ and $(p/3)=1$ when $n\equiv2\pmod3$,
+so case (ii) is the case of even $\sigma$); for $r=5$ and $n=2^e$, $e$ odd,
+there is one pair, of length $n/4$, and the count is the $4(Q_5-1)$ of Theorem~\ref{thm:r5}.
+
+\begin{corollary}\label{cor:L9r}
+Let $p$ be prime, as it is when a non-Desarguesian flag-transitive plane of order $n$ exists. For every prime $r\nmid pn$,
+Xia's shift $\sigma_r$ satisfies $(-1)^{\sigma_r}=\bigl((-1)^{n/2}p/r\bigr)=(p/r)$ by \cite[Lemma~3.5]{Xia}. The argument before Theorem~\ref{thm:C} shows that this needs only that $p$ is prime. Thus the sign condition of Theorem~\ref{thm:L9r}(ii) and of Proposition~\ref{rem:L9r-minus1} holds. Hence the norm-free system in characteristic $r$ is solvable for every $r\not\equiv-1\pmod{2^a}$, and, by
+Proposition~\ref{rem:L9r-minus1}, for every $r$ when $n=2^a$. As this system is (L1$_r$)--(L4$_r$) with its norm equation (L2$_r$)
+replaced by the single consequence $R(m)=n^4$, no argument built on one such system without its norm equation can exclude a plane.
+\end{corollary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:L9r}]
+We follow the proof of Theorem~\ref{thm:normfree} with $3$ replaced by $r$, and list the changes.
+
+\emph{Step 1.} For $a\ge3$, $-1\in\langle r\rangle\bmod 2^a$ only if $r\equiv-1\pmod{2^a}$: write $r=\varepsilon5^c$ in
+$(\mathbb Z/2^a)^\times=\{\pm1\}\times\langle5\rangle$; $r^k=-1$ forces $k$ odd and $2^{a-2}\mid ck$, so $2^{a-2}\mid c$ and $r=\varepsilon=-1$.
+Hence no top orbit is self-inverse.
+
+\emph{Step 2.} On an orbit of length $L$, (F1$_r$) gives $\hy(\rho^{r^k})=\rho^{\sigma_rkr^k}\hy(\rho)^{r^k}$ and the wrap
+$\hy(\rho)^{r^L-1}=\rho^{-\sigma_rLr^L}$: $r^L-1$ choices; (F3$_r$) defines $\hy$ on $O^{-1}$, and (F1$_r$) holds there as $\kappa^r=\kappa$.
+
+\emph{Step 3.} For $\xi$ in layer $j$, $1\le j\le a-1$, put $\hy(\xi):=S^{-1}\hy(\eta)\hy(-\eta)$ ($\eta^2=\xi$). On the layer below, (F1$_r$)
+becomes $\hy(\xi^r)=(-1)^{\sigma_r}S^{r-1}\xi^{r\sigma_r}\hy(\xi)^r$, and $S^{r-1}=\kappa^{(r-1)/2}=(\kappa/r)=(p/r)$ by Euler's criterion,
+for both roots $S$. So the descent closes if and only if $(-1)^{\sigma_r}=(p/r)$; otherwise the forced values give
+$\hy(\xi^r)=-\hy(\xi^r)$ at layer $a-1$, so $\hy(\xi^r)=0$, contradicting (F3$_r$). This proves (i). (F3$_r$) passes down as
+$S^{-2}\kappa\eta^m\cdot\kappa(-\eta)^m=\kappa\xi^m$, and $\hy(-1)=S$ is consistent, as in Step~3 of the proof of
+Theorem~\ref{thm:normfree}: now $\prod_{\zeta\in\Xi_a}\hy(\zeta)=(-\kappa)^{2^{a-2}}=S^{2^{a-1}}$; (F1$_r$) at $-1$ is again $(-1)^{\sigma_r}S^{r-1}=1$,
+which is, in Fourier form, the argument by which Xia proves \cite[Lemma~3.5]{Xia}.
+
+\emph{Step 4.} (E1) reads $f(\alpha^2)=P(\alpha)f(\alpha)$ with $P(\alpha):=S^{-1}\hy(-\alpha)=\kappa^{-2^{a-2}}\prod\hy(\rho)$, the product
+over $\rho\in\mathcal L_a$ with $\rho^{2^{a-1}}=-\alpha$; it does not depend on $S$. Further $f(1)=\pm n$, (E2) $f(\alpha^r)=\alpha^{r\sigma_r}f(\alpha)^r$,
+(E3) $f(\alpha)f(\alpha^{-1})=\kappa\alpha^m$, and $P(\alpha^r)=\alpha^{r\sigma_r}P(\alpha)^r$, $P(\alpha)P(\alpha^{-1})=\alpha^m$.
+
+\emph{Step 5.} The group $G$ is defined with $r$ in place of $3$; $\kappa$ cancels in $\tau f/f$, and on a self-inverse orbit one takes a
+root of $f(\alpha)^{1+r^h}=\kappa\alpha^{m-\sigma_rhr^h}$.
+
+\emph{Steps 6 and 7} involve no constant and no $\sigma_r$ and go through word for word; in the homogeneous descent
+$\lambda(\xi^r)=s_0^{r-1}\lambda(\xi)^r=\lambda(\xi)^r$ for both $s_0=\lambda(-1)=\pm1$, as $r-1$ is even.
+\end{proof}
+
+\begin{proposition}[$r\equiv-1\pmod{2^a}$]\label{rem:L9r-minus1}
+Let $n=2^a$ with $a\ge3$, let $r$ be a prime with $r\nmid p$ and $r\equiv-1\pmod{2^a}$, and let $\sigma_r$ be any integer. If $(-1)^{\sigma_r}\ne(p/r)$, the
+norm-free system in characteristic $r$ has no solution; if $(-1)^{\sigma_r}=(p/r)$, it has exactly $4(r+1)^{n/4}$ solutions.
+\end{proposition}
+
+\begin{proof}
+Every top orbit is $\{\rho,\rho^{-1}\}$, as $\rho^r=\rho^{-1}$; (F1$_r$) at $\rho$ and (F3$_r$) give
+$\hy(\rho)^{1+r}=\kappa\rho^{m-r\sigma_r}$, with $r+1$ roots, and (F1$_r$) at $\rho^{-1}$ (the wrap) follows as
+$\rho^{m(r-1)}=1$. Step~3 of the proof of Theorem~\ref{thm:L9r} does not use Step~1, so the first claim follows as in that proof. In the
+second case layers $a-1,\dots,1$ are determined by the $n/4$ top orbits and by $S$, with $S^2=\kappa$, and layer $0$ is $\{1\}$,
+where $\hy(1)=\pm n$. So there are $(r+1)^{n/4}\cdot2\cdot2$ solutions.
+\end{proof}
+For $r\equiv-1\pmod{2^a}$ and $n_{\mathrm{odd}}>1$ we make no claim.
+
+
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Feit1990}
+W.~Feit, \emph{Finite projective planes and a question about primes}, Proc.
+  Amer. Math. Soc. \textbf{108} (1990), 561--564.
+
+\bibitem{expanded}
+D.~Goel, \emph{Xia's equations for the {H}igman--{M}c{L}aughlin (1961)
+  conjecture: exact solution counts when the norm equation is replaced by its
+  sum, and other miscellanea}, Zenodo, 2026,
+  \url{https://doi.org/10.5281/zenodo.23609692}.
+
+\bibitem{GMW1962}
+B.~Gordon, W.~H. Mills, and L.~R. Welch, \emph{Some new difference sets},
+  Canad. J. Math. \textbf{14} (1962), 614--625.
+
+\bibitem{HigmanMcLaughlin1961}
+D.~G. Higman and J.~E. McLaughlin, \emph{Geometric {$ABA$}-groups}, Illinois J.
+  Math. \textbf{5} (1961), 382--397.
+
+\bibitem{HoPott1990}
+C.~Y. Ho and A.~Pott, \emph{Multiplier groups of planar difference sets and a
+  theorem of {K}antor}, Proc. Amer. Math. Soc. \textbf{109} (1990), 803--808.
+
+\bibitem{JungnickelVedder1984}
+D.~Jungnickel and K.~Vedder, \emph{On the geometry of planar difference sets},
+  European J. Combin. \textbf{5} (1984), 143--148.
+
+\bibitem{Kantor}
+W.~M. Kantor, \emph{Primitive permutation groups of odd degree, and an
+  application to finite projective planes}, J. Algebra \textbf{106} (1987),
+  15--45.
+
+\bibitem{KThas2003}
+K.~Thas, \emph{Finite flag-transitive projective planes: a survey and some
+  remarks}, Discrete Math. \textbf{266} (2003), 417--429.
+
+\bibitem{TZ}
+K.~Thas and D.~Zagier, \emph{Finite projective planes, {F}ermat curves, and
+  {G}aussian periods}, J. Eur. Math. Soc. (JEMS) \textbf{10} (2008), 173--190.
+
+\bibitem{Xia}
+B.~Xia, \emph{New necessary conditions for the existence of finite
+  non-{D}esarguesian flag-transitive projective planes}, European J. Combin.
+  \textbf{110} (2023), Paper No. 103687, cited from the preprint
+  arXiv:1707.05486v7 (11 January 2023); section, equation and result numbers
+  refer to that version. The first version, arXiv:1707.05486v1 (18 July 2017),
+  has the system as (25) in Theorem~4.7 and the conjecture as Conjecture~4.8.
+
+\end{thebibliography}
+
+\end{document}

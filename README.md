@@ -34,7 +34,7 @@ These results are verified in Lean 4 given the stated hypotheses described next,
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v4.21`** — [`timestamps/v4.21/TIMESTAMP_PROOF.md`](timestamps/v4.21/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4.21/SHA256SUMS.txt`](timestamps/v4.21/SHA256SUMS.txt) (72 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 22:37:13 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 22:37 UTC`)
+- **`v4.21`** — [`timestamps/v4.21/TIMESTAMP_PROOF.md`](timestamps/v4.21/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4.21/SHA256SUMS.txt`](timestamps/v4.21/SHA256SUMS.txt) (72 files: PDF, source archive, lean/) | RFC 3161 (DigiCert): `2026-12-20 22:37:13 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980988** (`2026-12-20 23:05:57 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

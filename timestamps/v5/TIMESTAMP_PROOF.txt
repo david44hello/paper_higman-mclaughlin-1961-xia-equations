@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 04:37:17 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: b62fec37824e2cdc6c86791ea69d0c3aa8c80ed6a3048246069bd2a086111ccb
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 04:37:11 UTC (signed by DigiCert, serial 0x0DDFA35E226BC5651A578AE97982B8BF; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 04:37 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981278 at 2026-12-23 05:17:26 UTC (block hash 00000000000000000000fa8569830c80f5a9576937aa51423db8300709f15408; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 b62fec37824e2cdc6c86791ea69d0c3aa8c80ed6a3048246069bd2a086111ccb) at 2026-12-23 04:37:11 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf.tsr certifies Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf (SHA-256 f676b958e0c295c414b285daa78ce1b59a98ce69944cab5110699b8dd59ee03d) at 2026-12-23 04:37:11 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b62fec37824e2cdc6c86791ea69d0c3aa8c80ed6a3048246069bd2a086111ccb) — Pending Bitcoin confirmation — submitted 2026-12-23 04:37 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf.ots certifies Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf (SHA-256 f676b958e0c295c414b285daa78ce1b59a98ce69944cab5110699b8dd59ee03d) — Pending Bitcoin confirmation — submitted 2026-12-23 04:37 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 b62fec37824e2cdc6c86791ea69d0c3aa8c80ed6a3048246069bd2a086111ccb) — Confirmed in Bitcoin block #981278 at 2026-12-23 05:17:26 UTC (block 00000000000000000000fa8569830c80f5a9576937aa51423db8300709f15408).
+- OpenTimestamps (.ots): Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf.ots certifies Goel_Xia_equations_Higman-McLaughlin_1961_exact_counts_v5_frozen.pdf (SHA-256 f676b958e0c295c414b285daa78ce1b59a98ce69944cab5110699b8dd59ee03d) — Confirmed in Bitcoin block #981278 at 2026-12-23 05:17:26 UTC (block 00000000000000000000fa8569830c80f5a9576937aa51423db8300709f15408).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------

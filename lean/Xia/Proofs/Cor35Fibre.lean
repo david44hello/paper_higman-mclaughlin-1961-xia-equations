@@ -1,7 +1,11 @@
 /- Xia/Proofs/Cor35Fibre.lean — proofs of the rows cor_3_5_fibre of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.BSubst
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.BSubst
+
+@[expose] public section
 
 namespace Xia.Proofs
 

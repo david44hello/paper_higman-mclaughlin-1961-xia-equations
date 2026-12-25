@@ -1,7 +1,11 @@
 /- Xia/Proofs/Thm41Steps57.lean — proofs of the rows thm_4_1_step5, rem_4_4_G, thm_4_1_step7 of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Defs.Layer0
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Defs.Layer0
+
+@[expose] public section
 
 namespace Xia.Proofs
 

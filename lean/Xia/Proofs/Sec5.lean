@@ -1,13 +1,17 @@
 /- Xia/Proofs/Sec5.lean — proofs of the rows sec_5_setup, thm_5_1_c_yform, thm_5_1_d_yform, fig1_caption, cor_5_2, thm_B_part and 1 more of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.Combinatorics
-import Xia.Proofs.Coverage
-import Xia.Proofs.Thm31
-import Xia.Proofs.Sec22
-import Xia.Proofs.Signs
-import Xia.Proofs.Pow2Arith
-import Xia.Defs.Layer0
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.Combinatorics
+public import Xia.Proofs.Coverage
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Sec22
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Pow2Arith
+public import Xia.Defs.Layer0
+
+@[expose] public section
 
 namespace Xia.Proofs
 

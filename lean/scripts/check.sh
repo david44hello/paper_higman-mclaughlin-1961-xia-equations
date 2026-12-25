@@ -35,12 +35,21 @@ scan_sources() {
     esac
     # Deliberately conservative: forbidden words in comments/strings also fail.
     # Scan hidden/untracked Lean files too; dependencies, Git data, and backups in any versions/ folder are excluded.
+    # RegistryChallenge.lean is the Palomar challenge stub (sorry-only theorem bodies, checked for all other forbidden constructs below).
     (cd "$source_dir" && rg --hidden --no-ignore -n -w --glob '*.lean' \
-        --glob '!.lake/**' --glob '!.git/**' --glob '!**/versions/**' "${final_skip[@]}" "$forbidden" .) || status=$?
+        --glob '!.lake/**' --glob '!.git/**' --glob '!**/versions/**' --glob '!RegistryChallenge.lean' "${final_skip[@]}" "$forbidden" .) || status=$?
     if (( status == 0 )); then
         echo 'ERROR: proof hole, axiom or forbidden proof construct in local Lean sources.' >&2
         failed=1
     elif (( status != 1 )); then return "$status"; fi
+    if [[ -f "$source_dir/RegistryChallenge.lean" ]]; then
+        status=0
+        (cd "$source_dir" && rg -n -w "${forbidden#sorry|}" RegistryChallenge.lean) || status=$?
+        if (( status == 0 )); then
+            echo 'ERROR: forbidden proof construct in RegistryChallenge.lean.' >&2
+            failed=1
+        elif (( status != 1 )); then return "$status"; fi
+    fi
     if [[ "$mode" == final ]]; then
         # Statements.lean: every forbidden word but the placeholder, whose placement final_gate.py checks.
         status=0
@@ -132,8 +141,11 @@ main() {
     cd "$project_dir"
     export LEAN_NUM_THREADS=1
     # Fail before the real build if Mathlib would need compilation (run `lake exe cache get` first).
+    if [[ -f FROZEN_STATEMENTS_SHA256SUMS ]]; then
+        sha256sum --check --quiet FROZEN_STATEMENTS_SHA256SUMS
+    fi
     lake build --no-build mathlib/Mathlib
-    lake build Xia
+    lake build Xia RegistryChallenge RegistrySolution
     local scan_status=0
     scan_sources . "$mode" || scan_status=$?
     python3 scripts/audit.py

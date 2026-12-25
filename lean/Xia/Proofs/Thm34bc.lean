@@ -1,13 +1,17 @@
 /- Xia/Proofs/Thm34bc.lean — proofs of the rows eq_top_all_V, thm_3_4_b, thm_3_4_c, cor_3_5_i, cor_3_5_ii of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.Thm31
-import Xia.Proofs.Pow2Arith
-import Xia.Proofs.Decoupling34
-import Xia.Proofs.FourierSteps
-import Xia.Proofs.Coverage
-import Xia.Proofs.Signs
-import Xia.Proofs.Prop24
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Pow2Arith
+public import Xia.Proofs.Decoupling34
+public import Xia.Proofs.FourierSteps
+public import Xia.Proofs.Coverage
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Prop24
+
+@[expose] public section
 
 namespace Xia.Proofs
 

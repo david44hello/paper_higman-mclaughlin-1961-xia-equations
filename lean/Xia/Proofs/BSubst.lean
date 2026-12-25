@@ -1,8 +1,12 @@
 /- Xia/Proofs/BSubst.lean — proofs of the rows thm_B_subst_fibre, thm_B_pow2_V of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Proofs.VcV
-import Xia.Proofs.Sec5
-import Xia.Proofs.BPow2V
+module
+
+public import Xia.Proofs.VcV
+public import Xia.Proofs.Sec5
+public import Xia.Proofs.BPow2V
+
+@[expose] public section
 
 namespace Xia.Proofs
 

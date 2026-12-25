@@ -1,13 +1,17 @@
 /- Xia/Proofs/Thm62.lean — proofs of the rows thm_6_4_remarks, H14_theta, H14_F3r, sec_6_2_fourier, thm_6_2_step2, thm_6_2 of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.Thm31
-import Xia.Proofs.Coverage
-import Xia.Proofs.Combinatorics
-import Xia.Proofs.NumberTheory
-import Xia.Proofs.Pow2Arith
-import Xia.Proofs.Signs
-import Xia.Proofs.Sec22
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Coverage
+public import Xia.Proofs.Combinatorics
+public import Xia.Proofs.NumberTheory
+public import Xia.Proofs.Pow2Arith
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Sec22
+
+@[expose] public section
 
 namespace Xia.Proofs
 

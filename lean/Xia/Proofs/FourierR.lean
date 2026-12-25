@@ -1,10 +1,14 @@
 /- Xia/Proofs/FourierR.lean — proofs of the rows sec_6_3_fourier of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.Thm31
-import Xia.Proofs.Signs
-import Xia.Proofs.Sec22
-import Xia.Proofs.Coverage
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Sec22
+public import Xia.Proofs.Coverage
+
+@[expose] public section
 
 namespace Xia.Proofs
 

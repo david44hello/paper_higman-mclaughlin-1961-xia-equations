@@ -45,11 +45,11 @@ PROVED = only propext, Classical.choice, Quot.sound. PROVED GIVEN <names> = PROV
 | 33 | `rem_3_6` | Row 13 — Remark 3.6(a),(b) (s3_pow2.tex:216-219): (a) `T(ξ_0^{-1}θ) = -ξ_0^{-1}Tθ` for `θ ∈ V`, so | PROVED |
 | 34 | `thm_4_1_pairs` | Row 14a — Theorem 4.1 (s4_normfree.tex:15-16): the orbits of `ξ ↦ ξ^3` on `𝓛_a` come in pairs `{O, O^{-1}}` with | PROVED |
 | 35 | `thm_4_1_step2` | Row 14e — proof of Theorem 4.1, Step 2 (s4_normfree.tex:79-83), algebraically closed `L` of characteristic 3: the top | PROVED |
-| 36 | `thm_4_1_step4` | Row 14f — proof of Theorem 4.1, Step 4 (s4_normfree.tex:97-107), layer 0: for a solution, with `f := ŷ\|_{μ_{n_odd}}` and | PROVED |
+| 36 | `thm_4_1_step4` | Row 14f — proof of Theorem 4.1, Step 4 (s4_normfree.tex:97-107), layer 0: for a solution, with `f := ŷ` restricted to `μ_{n_odd}` and | PROVED |
 | 37 | `thm_4_1_step5` | Row 14g — proof of Theorem 4.1, Step 5 (s4_normfree.tex:109-121), algebraically closed `L` of characteristic 3: `G` is a | PROVED |
 | 38 | `thm_4_1_step6` | Row 14h — proof of Theorem 4.1, Step 6 (s4_normfree.tex:123-139): `Π : 𝒟^0 → G`, `λ ↦ P_λ`, is a homomorphism onto `G`. | PROVED |
-| 39 | `thm_4_1_step7` | Row 14i — proof of Theorem 4.1, Step 7 (s4_normfree.tex:141-146): `\|(τ-1)G\| · \|G^τ\| = \|G\|`, and | PROVED |
-| 40 | `thm_4_1_count` | Row 14b — Theorem 4.1 (s4_normfree.tex:16-21): `\|NF(n)\| = 4 ∏_{i ∈ I} (3^{L_i} - 1)`; in particular `NF(n)` is not | PROVED |
+| 39 | `thm_4_1_step7` | Row 14i — proof of Theorem 4.1, Step 7 (s4_normfree.tex:141-146): `#((τ-1)G) · #(G^τ) = #(G)`, and | PROVED |
+| 40 | `thm_4_1_count` | Row 14b — Theorem 4.1 (s4_normfree.tex:16-21): `#NF(n) = 4 ∏_{i ∈ I} (3^{L_i} - 1)`; in particular `NF(n)` is not | PROVED |
 | 41 | `thm_4_1_pow2` | Coverage — s4_normfree.tex:24: for `n = 2^e` there is one pair, `L_1 = n/4`. | PROVED |
 | 42 | `cor_4_2` | Row 15 — Corollary 4.2 (s4_normfree.tex:26-29): for `n ≡ 8 (mod 24)`, Xia's system with `σ = 2` has a solution iff | PROVED |
 | 43 | `prop_4_3_even` | Row 16a — Proposition 4.3, even part (s4_normfree.tex:148-150): for an even divisor `σ` of `n`, the norm-free | PROVED |
@@ -84,12 +84,12 @@ PROVED = only propext, Classical.choice, Quot.sound. PROVED GIVEN <names> = PROV
 | 72 | `thm_6_4` | Row 24 — Theorem 6.4 AS PRINTED (s6_primes.tex:138-146) = rows 24(pairs), 24(i), 24(ii). | PROVED |
 | 73 | `prop_6_6` | Row 26 — Proposition 6.6 AS PRINTED (s6_primes.tex:188-191) = rows 26(i) + 26(ii). | PROVED |
 | 74 | `cor_6_5` | SUPERSEDED by cor_6_5_sign_uncond + cor_6_5_solvable_uncond (no such hypothesis: Xia's Lemma 3.5 `hX35r` is proved in Lean as xia_lemma_3_5). Row 25 — Corollary 6.5 AS PRINTED (s6_primes.tex:152-156) = rows 25a + 25b, PROVED GIVEN Xia's Lemma 3.5. | PROVED GIVEN hX35r |
-| 75 | `sec_3_2_V_card` | Coverage — s3_pow2.tex:87 (review N1): `V` has `Q = 3^{m/2}` elements (`F_3`-dimension `m/2`), `n = 2^e`, `e ≥ 4`. | PROVED |
-| 76 | `sec_2_2_norm` | Coverage — s2_xia.tex:52-53 (review N3): for `4 ∣ n`, `N(x) = x x̄` and `N(x) ∈ k_0` (`\overline{N(x)} = N(x)`), and | PROVED |
-| 77 | `thm_6_2_sets` | Coverage — s6_primes.tex:72-74 (review N2): `4(Q_5-1)` divides `5^n - 1 = (Q_5-1)(Q_5+1)(Q_5^2+1)`, and | PROVED |
-| 78 | `caseAB_even` | Coverage — P10s_main.tex:178, s5_twonorms.tex:22 (review S3(b)): in cases A and B the length `L` of `O` is even. | PROVED |
-| 79 | `fibre_not_linear` | Coverage — s5_twonorms.tex:4 (review S3(c)): a fibre is not a linear space (it does not contain `0`). | PROVED |
-| 80 | `intro_conic_not_product` | Coverage — P10s_main.tex:205-206 (review S2(a)): for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V` | PROVED |
+| 75 | `sec_3_2_V_card` | Coverage — s3_pow2.tex:87: `V` has `Q = 3^{m/2}` elements (`F_3`-dimension `m/2`), `n = 2^e`, `e ≥ 4`. | PROVED |
+| 76 | `sec_2_2_norm` | Coverage — s2_xia.tex:52-53: for `4 ∣ n`, `N(x) = x x̄` and `N(x) ∈ k_0` (`\overline{N(x)} = N(x)`), and | PROVED |
+| 77 | `thm_6_2_sets` | Coverage — s6_primes.tex:72-74: `4(Q_5-1)` divides `5^n - 1 = (Q_5-1)(Q_5+1)(Q_5^2+1)`, and | PROVED |
+| 78 | `caseAB_even` | Coverage — P10s_main.tex:178, s5_twonorms.tex:22: in cases A and B the length `L` of `O` is even. | PROVED |
+| 79 | `fibre_not_linear` | Coverage — s5_twonorms.tex:4: a fibre is not a linear space (it does not contain `0`). | PROVED |
+| 80 | `intro_conic_not_product` | Coverage — P10s_main.tex:205-206: for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V` | PROVED |
 | 81 | `thm_3_1_step2` | Row 7f — proof of Theorem 3.1, Step 2 (s3_pow2.tex:26-35): for a solution, `θ := ŷ(ξ_0)` is non-zero and | PROVED |
 | 82 | `thm_3_1_step3` | Row 7g — proof of Theorem 3.1, Step 3 (s3_pow2.tex:37-51), the layer recursion: if (F1) and (F3) hold at `ξ` and | PROVED |
 | 83 | `thm_3_1_step4` | Row 7h — proof of Theorem 3.1, Step 4 (s3_pow2.tex:54-57), `ι = ξ_0^{n/4}`: (F3) gives `ŷ(ι)ŷ(-ι) = ι^m = 1`, so | PROVED |
@@ -99,7 +99,7 @@ PROVED = only propext, Classical.choice, Quot.sound. PROVED GIVEN <names> = PROV
 | 87 | `thm_B_part` | Theorem B (P10s_main.tex:174-195), the parts not tied to `V`, `T`: the substitution is an involution of the | PROVED |
 | 88 | `rem_4_4` | Row 17 (partial) — Remark 4.4 (s4_normfree.tex:167-172), `n = 80`: the top orbits form 5 pairs, each of length 4 | PROVED |
 | 89 | `link_L1` | Link L1 — after Corollary 3.5 (s3_pow2.tex:138-139): for `n = 32` the bound is `1280`, compared with `26240` | PROVED |
-| 90 | `rem_4_4_G` | Row 17b — Remark 4.4 (s4_normfree.tex:169-172), `n = 80`, `a = 4`, `n_odd = 5`: `\|G\| = 10`, `G^τ = {±1}` (2 elements), | PROVED |
+| 90 | `rem_4_4_G` | Row 17b — Remark 4.4 (s4_normfree.tex:169-172), `n = 80`, `a = 4`, `n_odd = 5`: `#G = 10`, `G^τ = {±1}` (2 elements), | PROVED |
 | 91 | `sec_5_setup` | Row 18d — Section 5 set-up (s5_twonorms.tex:13-33), algebraically closed `L` of characteristic 3: for each top orbit `O` | PROVED |
 | 92 | `thm_5_1_c_yform` | Row 18e — Theorem 5.1(c) in y-form (s5_twonorms.tex:59-63, :74-77): on solutions the substitution acts on the top data | PROVED |
 | 93 | `thm_5_1_d_yform` | Row 18f — Theorem 5.1(d) and the matching sentences of Theorem B, in y-form (s5_twonorms.tex:68-70; | PROVED |
@@ -108,7 +108,7 @@ PROVED = only propext, Classical.choice, Quot.sound. PROVED GIVEN <names> = PROV
 | 96 | `thm_6_2_step3` | Row 21e — proof of Theorem 6.2, Step 3 (s6_primes.tex:88-92): if `κ^2 = -1`, `S^2 = κ`, and (F1_5), (F3_5) hold at `ξ` | PROVED |
 | 97 | `thm_6_2_step4` | Row 21f — proof of Theorem 6.2, Step 4 (s6_primes.tex:94-96): (F3_5) at `ι_5` gives `ŷ(ι_5)ŷ(-ι_5) = κ`, so with `S^2 = κ` | PROVED |
 | 98 | `link_L2` | Link L2 — after Corollary 5.2 (s5_twonorms.tex:88-90): for `n ≡ 8 (mod 24)` with `16 ∣ n` there is no case-B block and the | PROVED |
-| 99 | `link_L3` | Link L3 — Table 4 (s5_twonorms.tex:93-109): blocks (case: orbit length), `\|NF(n)\|` and the bound of Corollary 5.2 for | PROVED |
+| 99 | `link_L3` | Link L3 — Table 4 (s5_twonorms.tex:93-109): blocks (case: orbit length), `#NF(n)` and the bound of Corollary 5.2 for | PROVED |
 | 100 | `intro_planar_2_8` | Coverage — P10s_main.tex:72-75: for `n = 2` (`p = 7`) and `n = 8` (`p = 73`) the subgroup `H` of | PROVED |
 | 101 | `prop_6_1` | SUPERSEDED by prop_6_1_X12 / prop_6_1_from_diffset (no such hypotheses: Xia's Lemma 3.5 `hX35`, Lemma 4.1 `hX41`, Thm 3.4(b) `hX34b` are proved in Lean as xia_lemma_3_5, xia_lemma_4_1, xia_thm_3_4b; only Xia's Prop 1.2 `hX12` stays). Row 20 — Proposition 6.1 (s6_primes.tex:17-42), PROVED GIVEN Xia's results (goal A4: projective planes, `r`-adic | PROVED GIVEN hX12, hX41, hX35, hX34b |
 | 102 | `eq_top_all_V` | Row 11e — equation (eq:top-all-V) (s3_pow2.tex:168-173), `n = 2^e`, `e ≥ 4`: for `ν` with `ν^{q-1} = -1` and every `x ∈ V`, | PROVED |
@@ -192,13 +192,13 @@ From `CLAIM_MAP.tsv`. Status = the best REQUIRED alternative; an alternative is 
 | I1 | Introduction: sum form of (L2), deleting the norm equation | PROVED | intro_sum_L2, intro_zero | intro_sum_L2, intro_zero | — |
 | I2 | Introduction (P10s_main.tex:74): planar difference sets n = 2 (H = {1,2,4} in F_7), n = 8 | PROVED | intro_planar_2_8, intro_planar_H7 | intro_planar_2_8, intro_planar_H7 | — |
 | I3 | Introduction: the conic is not a product | PROVED | intro_conic_not_product | intro_conic_not_product | — |
-| F1 | Figure 1 caption (P10s_main.tex:133-139; "A solution of Xia's system would be a crossing" = sec_2_2_xia_eq + thm_B_xia_iff) | PROVED | fig1_caption, sec_2_2_xia_eq, thm_B_xia_iff | fig1_caption, sec_2_2_xia_eq, thm_B_xia_iff | — |
+| F1 | Figure 2 caption (v1.90 Fig. 1, P10s_main.tex:133-139; "A solution of Xia's system would be a crossing" = sec_2_2_xia_eq + thm_B_xia_iff) | PROVED | fig1_caption, sec_2_2_xia_eq, thm_B_xia_iff | fig1_caption, sec_2_2_xia_eq, thm_B_xia_iff | — |
 | L1 | Link L1 (after Cor 3.5) | PROVED | link_L1 | link_L1 | — |
 | L2 | Link L2 (after Cor 5.2) | PROVED | link_L2 | link_L2 | — |
 | L3 | Link L3 (Table 4) | PROVED | link_L3 | link_L3 | — |
 | S2m | s2_xia.tex:48-49: n = 8 mod 24 gives m = 4 mod 12, m/2 even, m = 1 mod 3 | PROVED | nit_s2_m | nit_s2_m | — |
 | S4L | s4_normfree.tex:11-12: the top layer has m elements; Xi_a has 2^(a-1) | PROVED | nit_s4_layers | nit_s4_layers | — |
-| 17v | Remark 4.4 (added v1.90): n = 80 smallest with p prime (p = 6481); \|D\| = (3^4-1)^5 | PROVED | rem_4_4_v190 | rem_4_4_v190 | — |
+| 17v | Remark 4.4 (added v1.90): n = 80 is the smallest n > 8 with n = 8 (mod 24) and p prime (p = 6481); \|D\| = (3^4-1)^5 | PROVED | rem_4_4_v190 | rem_4_4_v190 | — |
 | L3v | Table 4 caption (added v1.90): of the five values only n = 8, 80 make p prime | PROVED | link_L3_v190 | link_L3_v190 | — |
 | B2 | Theorem B, n = 2^e sentence (P10s_main.tex:185): V = {x : x^{3^{n/4}} = -x}, point = yhat(xi_0), T(x) = xi_0^{n/4} x^{3^{n/8}} | PROVED | thm_B_pow2_V | thm_B_pow2_V | — |
 | BI1 | After Thm B (P10s_main.tex:202-203): top-layer part of y_0 (y_1) alone determines the V_+ (V_-) component | PROVED | thm_B_components | thm_B_components | — |
@@ -207,11 +207,11 @@ From `CLAIM_MAP.tsv`. Status = the best REQUIRED alternative; an alternative is 
 | S2s | s2_xia.tex:17: the sigma of Xia's proof is determined by n | PROVED | sigma_of_n | sigma_of_n | — |
 | T4s | Table 4 caption (s5_twonorms.tex:95-96): for n = 80 the sigma of n is 10, not 2 | PROVED | table4_sigma80 | table4_sigma80 | sigma_of_n |
 | L3c | Table 4 caption (s5_twonorms.tex:95): "a counterexample needs n >= 2*10^11" - CITED (Thas-Zagier), not formalized | NOT FORMALIZED | — | — | — |
-| P2a | s2_xia.tex:46, second part: for a plane of order n = 2^e the sigma of n is 2 (Lemma 2.2; n in Xia's range and p prime from P2b); restated at s3_pow2.tex:5 | PROVED | lem_2_2_sigma, lem_2_2_pow2 | lem_2_2_sigma, lem_2_2_pow2 | — |
+| P2a | s2_xia.tex:46, second part: arithmetic implication — given n = 2^e in Xia's range and p prime (from P2b), the sigma of n is 2 (Lemma 2.2); restated at s3_pow2.tex:5 | PROVED | lem_2_2_sigma, lem_2_2_pow2 | lem_2_2_sigma, lem_2_2_pow2 | — |
 | P2b | s2_xia.tex:46, first part: a plane of order n = 2^e has n in Xia's range (Thm 2.1; restates claim 1) - CITED, not formalized | NOT FORMALIZED | — | — | — |
 | I5 | P10s_main.tex:174: the sigma of n is 2 when n = 2^e >= 8 with p prime (Lemma 2.2: lem_2_2_pow2 gives n = 8 mod 24, then lem_2_2_sigma), 10 for n = 80 | PROVED | lem_2_2_sigma, lem_2_2_pow2, table4_sigma80 | lem_2_2_sigma, lem_2_2_pow2, table4_sigma80 | sigma_of_n, intro_e_pow3, pow2_range |
 | I6 | P10s_main.tex:174 (and s2_xia.tex:37): n/sigma is the order of 3 in F_p^x/H | PROVED | intro_sigma_order | intro_sigma_order | sigma_of_n |
-| F2 | Figure 2 caption (s4_normfree.tex:72): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again) | PROVED | fig2_layers, rem_4_4_N1, rem_4_4 | fig2_layers, rem_4_4_N1, rem_4_4 | — |
+| F2 | Figure 3 caption (v1.90 Fig. 2, s4_normfree.tex:72): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again) | PROVED | fig2_layers, rem_4_4_N1, rem_4_4 | fig2_layers, rem_4_4_N1, rem_4_4 | — |
 | S2c | s2_xia.tex:17-18: by Thm 2.1 and its proof, no solution for n and the sigma of n excludes planes of order n - CITED, not formalized | NOT FORMALIZED | — | — | — |
 
 ## NOT stated in Lean (registry in Statements)

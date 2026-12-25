@@ -1,13 +1,17 @@
 /- Xia/Proofs/BIff.lean — proofs of the rows thm_B_components, thm_B_xia_iff of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Defs.BlockSpace
-import Xia.Proofs.FourierSteps
-import Xia.Proofs.Sec22
-import Xia.Proofs.Sec5
-import Xia.Proofs.Prop24
-import Xia.Proofs.VcV
-import Xia.Proofs.VdV
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Defs.BlockSpace
+public import Xia.Proofs.FourierSteps
+public import Xia.Proofs.Sec22
+public import Xia.Proofs.Sec5
+public import Xia.Proofs.Prop24
+public import Xia.Proofs.VcV
+public import Xia.Proofs.VdV
+
+@[expose] public section
 
 namespace Xia.Proofs
 

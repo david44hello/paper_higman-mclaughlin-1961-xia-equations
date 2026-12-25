@@ -1,6 +1,10 @@
 /- Xia/Defs/Fig2.lean — definitions (fig2Layer).
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Fourier
+module
+
+public import Xia.Defs.Fourier
+
+@[expose] public section
 
 namespace Xia
 

@@ -1,0 +1,40 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Xia.Paper.thm_A",
+    "Xia.Paper.thm_4_1_pairs",
+    "Xia.Paper.cor_4_2",
+    "Xia.Paper.thm_B_part",
+    "Xia.Paper.thm_B_V",
+    "Xia.Paper.thm_B_subst_fibre",
+    "Xia.Paper.thm_B_pow2_V",
+    "Xia.Paper.thm_B_xia_iff",
+    "Xia.Paper.cor_5_2",
+    "Xia.Paper.thm_C",
+    "Xia.Paper.thm_6_4",
+    "Xia.Paper.cor_6_5_sign_uncond",
+    "Xia.Paper.cor_6_5_solvable_uncond",
+    "Xia.Paper.prop_6_6",
+    "Xia.Paper.lem_2_2_fourth_power",
+    "Xia.Paper.lem_2_2_sigma",
+    "Xia.Paper.thm_3_1_bij",
+    "Xia.Paper.thm_3_1_card",
+    "Xia.Paper.cor_3_2",
+    "Xia.Paper.thm_3_4_a",
+    "Xia.Paper.thm_3_4_b",
+    "Xia.Paper.thm_3_4_c",
+    "Xia.Paper.thm_3_4_d",
+    "Xia.Paper.cor_3_5_i",
+    "Xia.Paper.cor_3_5_ii",
+    "Xia.Paper.prop_6_1_from_diffset",
+    "Xia.Paper.thm_6_2",
+    "Xia.Paper.cor_6_3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

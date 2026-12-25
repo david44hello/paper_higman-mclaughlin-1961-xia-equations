@@ -1,12 +1,16 @@
 /- Xia/Proofs/NormLayers.lean — proofs of the rows intro_norm_layers of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Defs.BlockSpace
-import Xia.Defs.Decoupling
-import Xia.Proofs.Prop24
-import Xia.Proofs.FourierSteps
-import Xia.Proofs.Sec5
-import Xia.Proofs.Thm34bc
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Defs.BlockSpace
+public import Xia.Defs.Decoupling
+public import Xia.Proofs.Prop24
+public import Xia.Proofs.FourierSteps
+public import Xia.Proofs.Sec5
+public import Xia.Proofs.Thm34bc
+
+@[expose] public section
 
 namespace Xia.Proofs
 

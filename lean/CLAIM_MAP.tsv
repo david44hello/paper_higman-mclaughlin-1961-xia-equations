@@ -38,13 +38,13 @@ C	Theorem C (one L_i per pair {O, O^{-1}}: the common length)	thm_C,thm_6_4_pair
 I1	Introduction: sum form of (L2), deleting the norm equation	intro_sum_L2,intro_zero	
 I2	Introduction (P10s_main.tex:74): planar difference sets n = 2 (H = {1,2,4} in F_7), n = 8	intro_planar_2_8,intro_planar_H7	
 I3	Introduction: the conic is not a product	intro_conic_not_product	
-F1	Figure 1 caption (P10s_main.tex:133-139; "A solution of Xia's system would be a crossing" = sec_2_2_xia_eq + thm_B_xia_iff)	fig1_caption,sec_2_2_xia_eq,thm_B_xia_iff	
+F1	Figure 2 caption (v1.90 Fig. 1, P10s_main.tex:133-139; "A solution of Xia's system would be a crossing" = sec_2_2_xia_eq + thm_B_xia_iff)	fig1_caption,sec_2_2_xia_eq,thm_B_xia_iff	
 L1	Link L1 (after Cor 3.5)	link_L1	
 L2	Link L2 (after Cor 5.2)	link_L2	
 L3	Link L3 (Table 4)	link_L3	
 S2m	s2_xia.tex:48-49: n = 8 mod 24 gives m = 4 mod 12, m/2 even, m = 1 mod 3	nit_s2_m	
 S4L	s4_normfree.tex:11-12: the top layer has m elements; Xi_a has 2^(a-1)	nit_s4_layers	
-17v	Remark 4.4 (added v1.90): n = 80 smallest with p prime (p = 6481); |D| = (3^4-1)^5	rem_4_4_v190	
+17v	Remark 4.4 (added v1.90): n = 80 is the smallest n > 8 with n = 8 (mod 24) and p prime (p = 6481); |D| = (3^4-1)^5	rem_4_4_v190	
 L3v	Table 4 caption (added v1.90): of the five values only n = 8, 80 make p prime	link_L3_v190	
 B2	Theorem B, n = 2^e sentence (P10s_main.tex:185): V = {x : x^{3^{n/4}} = -x}, point = yhat(xi_0), T(x) = xi_0^{n/4} x^{3^{n/8}}	thm_B_pow2_V	
 BI1	After Thm B (P10s_main.tex:202-203): top-layer part of y_0 (y_1) alone determines the V_+ (V_-) component	thm_B_components	
@@ -53,9 +53,9 @@ I4	Introduction (P10s_main.tex:84): e a power of 3; four prime factors; e >= 3^8
 S2s	s2_xia.tex:17: the sigma of Xia's proof is determined by n	sigma_of_n	
 T4s	Table 4 caption (s5_twonorms.tex:95-96): for n = 80 the sigma of n is 10, not 2	table4_sigma80	sigma_of_n
 L3c	Table 4 caption (s5_twonorms.tex:95): "a counterexample needs n >= 2*10^11" - CITED (Thas-Zagier), not formalized		
-P2a	s2_xia.tex:46, second part: for a plane of order n = 2^e the sigma of n is 2 (Lemma 2.2; n in Xia's range and p prime from P2b); restated at s3_pow2.tex:5	lem_2_2_sigma,lem_2_2_pow2	
+P2a	s2_xia.tex:46, second part: arithmetic implication — given n = 2^e in Xia's range and p prime (from P2b), the sigma of n is 2 (Lemma 2.2); restated at s3_pow2.tex:5	lem_2_2_sigma,lem_2_2_pow2	
 P2b	s2_xia.tex:46, first part: a plane of order n = 2^e has n in Xia's range (Thm 2.1; restates claim 1) - CITED, not formalized		
 I5	P10s_main.tex:174: the sigma of n is 2 when n = 2^e >= 8 with p prime (Lemma 2.2: lem_2_2_pow2 gives n = 8 mod 24, then lem_2_2_sigma), 10 for n = 80	lem_2_2_sigma,lem_2_2_pow2,table4_sigma80	sigma_of_n,intro_e_pow3,pow2_range
 I6	P10s_main.tex:174 (and s2_xia.tex:37): n/sigma is the order of 3 in F_p^x/H	intro_sigma_order	sigma_of_n
-F2	Figure 2 caption (s4_normfree.tex:72): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again)	fig2_layers,rem_4_4_N1,rem_4_4	
+F2	Figure 3 caption (v1.90 Fig. 2, s4_normfree.tex:72): layers of mu_80, ten top orbits of length 4 in five inverse pairs, one case-A block and two case-C blocks, squaring maps layers onto the layer below; right column = Table 2 entries (not counted again)	fig2_layers,rem_4_4_N1,rem_4_4	
 S2c	s2_xia.tex:17-18: by Thm 2.1 and its proof, no solution for n and the sigma of n excludes planes of order n - CITED, not formalized		

@@ -1,12 +1,16 @@
 /- Xia/Proofs/Thm41.lean — proofs of the rows thm_4_1_count, cor_4_2, thm_A, prop_4_3_even of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Defs.Layer0
-import Xia.Proofs.Thm31
-import Xia.Proofs.Signs
-import Xia.Proofs.Combinatorics
-import Xia.Proofs.Sec22
-import Xia.Proofs.FourierR
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Defs.Layer0
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Combinatorics
+public import Xia.Proofs.Sec22
+public import Xia.Proofs.FourierR
+
+@[expose] public section
 
 namespace Xia.Proofs
 

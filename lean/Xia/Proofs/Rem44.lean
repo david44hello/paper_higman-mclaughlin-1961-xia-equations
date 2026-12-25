@@ -1,11 +1,15 @@
 /- Xia/Proofs/Rem44.lean — proofs of the rows rem_4_4_N1, rem_4_4_N2, rem_4_4_N3, rem_4_4_N4, rem_4_4_N5, rem_4_4_N6 and 4 more of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
-import Xia.Defs.Layer0
-import Xia.Proofs.Links
-import Xia.Proofs.Thm41Steps57
-import Xia.Proofs.Thm41Steps26
-import Xia.Proofs.Thm41
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Defs.Layer0
+public import Xia.Proofs.Links
+public import Xia.Proofs.Thm41Steps57
+public import Xia.Proofs.Thm41Steps26
+public import Xia.Proofs.Thm41
+
+@[expose] public section
 
 namespace Xia.Proofs
 

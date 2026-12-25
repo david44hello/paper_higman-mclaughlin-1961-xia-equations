@@ -1,6 +1,10 @@
 /- Xia/Proofs/PrimRoot.lean — lemmas used by the proofs.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
+module
+
+public import Xia.Defs.Symmetry
+
+@[expose] public section
 
 namespace Xia.Proofs
 

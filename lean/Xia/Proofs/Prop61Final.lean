@@ -1,9 +1,13 @@
 /- Xia/Proofs/Prop61Final.lean — proofs of the rows prop_6_1_from_diffset of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Proofs.Prop61Uncond
-import Xia.Proofs.Lemma41
-import Xia.Proofs.Thm34b
-import Xia.Proofs.CharExists
+module
+
+public import Xia.Proofs.Prop61Uncond
+public import Xia.Proofs.Lemma41
+public import Xia.Proofs.Thm34b
+public import Xia.Proofs.CharExists
+
+@[expose] public section
 
 namespace Xia.Proofs
 

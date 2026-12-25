@@ -6,50 +6,54 @@ of the paper's TeX sources (P10s_main.tex, s2_xia.tex, ..., s6_primes.tex). Ever
 and each printed claim, as Lean reports it, is in AUDIT.md; modelling choices are in AUDIT_NOTES.md.
 Exponent model of μ_n: see Xia/Defs/Fourier.lean (h k = ŷ(ω^k); -ξ ↔ k + n/2; ξ^{-1} ↔ -k; top layer ↔ odd k).
 -/
-import Xia.Defs.Symmetry
-import Xia.Proofs.VBlocks
-import Xia.Proofs.Lemma41
-import Xia.Proofs.Thm34b
-import Xia.Proofs.Prop61Final
-import Xia.Proofs.VcV
-import Xia.Proofs.VdV
-import Xia.Proofs.Thm64Step67
-import Xia.Proofs.Thm34bc
-import Xia.Proofs.Thm41Steps57
-import Xia.Proofs.Thm41Steps26
-import Xia.Proofs.Thm62
-import Xia.Proofs.FourierR
-import Xia.Proofs.Prop61
-import Xia.Proofs.Prop61Uncond
-import Xia.Proofs.Prop24
-import Xia.Proofs.Decoupling34
-import Xia.Proofs.Coverage
-import Xia.Proofs.Thm31
-import Xia.Proofs.Rem44
-import Xia.Proofs.Thm64
-import Xia.Proofs.FibreCount
-import Xia.Proofs.PrimRoot
-import Xia.Proofs.Sec5
-import Xia.Proofs.Thm41
-import Xia.Proofs.Links
-import Xia.Proofs.FourierSteps
-import Xia.Proofs.Combinatorics
-import Xia.Proofs.Signs
-import Xia.Proofs.Pow2Arith
-import Xia.Defs.Layer0
-import Xia.Defs.DiffSet
-import Xia.Defs.BlockSpace
-import Xia.Proofs.NumberTheory
-import Xia.Proofs.Sec22
-import Xia.Proofs.BSubst
-import Xia.Proofs.BIff
-import Xia.Proofs.EPow3
-import Xia.Proofs.SigmaOfN
-import Xia.Proofs.Sigma80
-import Xia.Proofs.Cor35Fibre
-import Xia.Proofs.R3
-import Xia.Proofs.Fig2
-import Xia.Proofs.NormLayers
+module
+
+public import Xia.Defs.Symmetry
+public import Xia.Proofs.VBlocks
+public import Xia.Proofs.Lemma41
+public import Xia.Proofs.Thm34b
+public import Xia.Proofs.Prop61Final
+public import Xia.Proofs.VcV
+public import Xia.Proofs.VdV
+public import Xia.Proofs.Thm64Step67
+public import Xia.Proofs.Thm34bc
+public import Xia.Proofs.Thm41Steps57
+public import Xia.Proofs.Thm41Steps26
+public import Xia.Proofs.Thm62
+public import Xia.Proofs.FourierR
+public import Xia.Proofs.Prop61
+public import Xia.Proofs.Prop61Uncond
+public import Xia.Proofs.Prop24
+public import Xia.Proofs.Decoupling34
+public import Xia.Proofs.Coverage
+public import Xia.Proofs.Thm31
+public import Xia.Proofs.Rem44
+public import Xia.Proofs.Thm64
+public import Xia.Proofs.FibreCount
+public import Xia.Proofs.PrimRoot
+public import Xia.Proofs.Sec5
+public import Xia.Proofs.Thm41
+public import Xia.Proofs.Links
+public import Xia.Proofs.FourierSteps
+public import Xia.Proofs.Combinatorics
+public import Xia.Proofs.Signs
+public import Xia.Proofs.Pow2Arith
+public import Xia.Defs.Layer0
+public import Xia.Defs.DiffSet
+public import Xia.Defs.BlockSpace
+public import Xia.Proofs.NumberTheory
+public import Xia.Proofs.Sec22
+public import Xia.Proofs.BSubst
+public import Xia.Proofs.BIff
+public import Xia.Proofs.EPow3
+public import Xia.Proofs.SigmaOfN
+public import Xia.Proofs.Sigma80
+public import Xia.Proofs.Cor35Fibre
+public import Xia.Proofs.R3
+public import Xia.Proofs.Fig2
+public import Xia.Proofs.NormLayers
+
+@[expose] public section
 
 namespace Xia.Paper
 
@@ -399,7 +403,7 @@ theorem thm_4_1_step2 (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 
         l1 * l2 ∈ (topData0 n 3 : Set (ZMod n → L)) ∧ l1⁻¹ ∈ (topData0 n 3 : Set (ZMod n → L)) :=
   Xia.Proofs.thm_4_1_step2_proved n a nodd hn ha hodd h3 ω hω
 
-/-- Row 14f — proof of Theorem 4.1, Step 4 (s4_normfree.tex:97-107), layer 0: for a solution, with `f := ŷ|_{μ_{n_odd}}` and
+/-- Row 14f — proof of Theorem 4.1, Step 4 (s4_normfree.tex:97-107), layer 0: for a solution, with `f := ŷ` restricted to `μ_{n_odd}` and
 `P(α) := S ŷ(-α)`: `P(α) = ∏_{ρ ∈ 𝓛_a, ρ^{2^{a-1}} = -α} ŷ(ρ)` (so `P` does not depend on `S`) and (E1) `f(α^2) = P(α)f(α)`
 for every `α ∈ μ_{n_odd}`; `P(1) = 1`, `f(1) = ±1`; on `μ_{n_odd} ∖ {1}`: (E2) `f(α^3) = α^6 f(α)^3`, (E3)
 `f(α)f(α^{-1}) = α^m`, and `P(α^3) = α^6 P(α)^3`, `P(α)P(α^{-1}) = α^m`. -/
@@ -450,7 +454,7 @@ theorem thm_4_1_step6 (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 
     Set.SurjOn (Pmap n a) (topData0 n 3 : Set (ZMod n → L)) (Ggrp n a 3) :=
   Xia.Proofs.thm_4_1_step6_proved n a nodd hn ha hodd h3
 
-/-- Row 14i — proof of Theorem 4.1, Step 7 (s4_normfree.tex:141-146): `|(τ-1)G| · |G^τ| = |G|`, and
+/-- Row 14i — proof of Theorem 4.1, Step 7 (s4_normfree.tex:141-146): `#((τ-1)G) · #(G^τ) = #(G)`, and
 `|K_n| = 4 ∏_i (3^{L_i}-1)` for the group `K_n` of solutions of (h1), (h3), (h4) (algebraically closed `L`, char 3). -/
 theorem thm_4_1_step7 (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 3 ≤ a) (hodd : Odd nodd) (h3 : ¬ 3 ∣ n)
     {L : Type*} [Field L] [CharP L 3] [IsAlgClosed L] :
@@ -463,7 +467,7 @@ theorem thm_4_1_step7 (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 
     Xia.Proofs.thm_4_1_step7_of n a nodd hn ha hodd h3 ω hω (thm_4_1_step2 n a nodd hn ha hodd h3 ω hω)
       (thm_4_1_step6 n a nodd hn ha hodd h3)
 
-/-- Row 14b — Theorem 4.1 (s4_normfree.tex:16-21): `|NF(n)| = 4 ∏_{i ∈ I} (3^{L_i} - 1)`; in particular `NF(n)` is not
+/-- Row 14b — Theorem 4.1 (s4_normfree.tex:16-21): `#NF(n) = 4 ∏_{i ∈ I} (3^{L_i} - 1)`; in particular `NF(n)` is not
 empty, and `|NF(n)| = 4 Q ∏_i (1 - 3^{-L_i})` with `Q = 3^{n/4}`. -/
 theorem thm_4_1_count (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 3 ≤ a) (hodd : Odd nodd)
     (h3 : ¬ 3 ∣ n) :
@@ -817,18 +821,18 @@ theorem cor_6_5 (n a nodd r : ℕ) [NeZero n] [Fact r.Prime] (hn : n = 2 ^ a * n
   ⟨cor_6_5_sign n a nodd r hn ha hodd hp hr χ g hg hχg μ hμ σr hχr hX35r,
     cor_6_5_solvable n a nodd r hn ha hodd hp hr χ g hg hχg μ hμ σr hχr hX35r⟩
 
-/-- Coverage — s3_pow2.tex:87 (review N1): `V` has `Q = 3^{m/2}` elements (`F_3`-dimension `m/2`), `n = 2^e`, `e ≥ 4`. -/
+/-- Coverage — s3_pow2.tex:87: `V` has `Q = 3^{m/2}` elements (`F_3`-dimension `m/2`), `n = 2^e`, `e ≥ 4`. -/
 theorem sec_3_2_V_card (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 4 ≤ e) :
     Nat.card (Vsp n : Set (GaloisField 3 (n / 2))) = QQ n :=
   Xia.Proofs.sec_3_2_V_card_proved n e hne he
 
-/-- Coverage — s2_xia.tex:52-53 (review N3): for `4 ∣ n`, `N(x) = x x̄` and `N(x) ∈ k_0` (`\overline{N(x)} = N(x)`), and
+/-- Coverage — s2_xia.tex:52-53: for `4 ∣ n`, `N(x) = x x̄` and `N(x) ∈ k_0` (`\overline{N(x)} = N(x)`), and
 `x ↦ x̄` is an involution of `F` (`x̿ = x`). -/
 theorem sec_2_2_norm (n : ℕ) (h4 : 4 ∣ n) (x : GaloisField 3 (n / 2)) :
     Nm n x = x * bar n x ∧ bar n (Nm n x) = Nm n x ∧ bar n (bar n x) = x :=
   Xia.Proofs.sec_2_2_norm_proved n h4 x
 
-/-- Coverage — s6_primes.tex:72-74 (review N2): `4(Q_5-1)` divides `5^n - 1 = (Q_5-1)(Q_5+1)(Q_5^2+1)`, and
+/-- Coverage — s6_primes.tex:72-74: `4(Q_5-1)` divides `5^n - 1 = (Q_5-1)(Q_5+1)(Q_5^2+1)`, and
 `x ↦ x^{Q_5-1}` maps `μ_{4(Q_5-1)}` (in `F_{5^n}`) onto `μ_4`, which contains `-ι_5`. -/
 theorem thm_6_2_sets (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ e) (heo : Odd e) (ξ0 : GaloisField 5 n)
     (hξ0 : IsPrimitiveRoot ξ0 n) :
@@ -838,17 +842,17 @@ theorem thm_6_2_sets (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 3 ≤ e) (he
       (-ξ0 ^ (n / 4)) ^ 4 = 1 :=
   Xia.Proofs.thm_6_2_sets_proved n e hne he heo ξ0 hξ0
 
-/-- Coverage — P10s_main.tex:178, s5_twonorms.tex:22 (review S3(b)): in cases A and B the length `L` of `O` is even. -/
+/-- Coverage — P10s_main.tex:178, s5_twonorms.tex:22: in cases A and B the length `L` of `O` is even. -/
 theorem caseAB_even (n a nodd : ℕ) [NeZero n] (hn : n = 2 ^ a * nodd) (ha : 3 ≤ a) (hodd : Odd nodd) (h3 : ¬ 3 ∣ n) :
     ∀ O ∈ topOrbits n 3, IsCaseA O ∨ IsCaseB O → Even O.card :=
   Xia.Proofs.caseAB_even_proved n a nodd hn ha hodd h3
 
-/-- Coverage — s5_twonorms.tex:4 (review S3(c)): a fibre is not a linear space (it does not contain `0`). -/
+/-- Coverage — s5_twonorms.tex:4: a fibre is not a linear space (it does not contain `0`). -/
 theorem fibre_not_linear (n : ℕ) [NeZero n] {L : Type*} [Field L] [Algebra (GaloisField 3 (n / 2)) L] (ω : L)
     (y : ZMod n → GaloisField 3 (n / 2)) : (0 : ZMod n → GaloisField 3 (n / 2)) ∉ fibre ω y :=
   Xia.Proofs.fibre_not_linear_proved n ω y
 
-/-- Coverage — P10s_main.tex:205-206 (review S2(a)): for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V`
+/-- Coverage — P10s_main.tex:205-206: for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V`
 (Thm 3.4(c)), not a product of a subset of `V_+` and a subset of `V_-`. -/
 theorem intro_conic_not_product (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 5 ≤ e) (heo : Odd e)
     (ξ0 : GaloisField 3 (n / 2)) (hξ0 : IsPrimitiveRoot ξ0 n) (ν : GaloisField 3 (n / 2)) (hν : ν ^ (qq n - 1) = -1) :
@@ -973,7 +977,7 @@ theorem link_L1 :
 
 /-! ## WAVE 3 — the remaining named steps, Section 5 in y-form, numeric links -/
 
-/-- Row 17b — Remark 4.4 (s4_normfree.tex:169-172), `n = 80`, `a = 4`, `n_odd = 5`: `|G| = 10`, `G^τ = {±1}` (2 elements),
+/-- Row 17b — Remark 4.4 (s4_normfree.tex:169-172), `n = 80`, `a = 4`, `n_odd = 5`: `#G = 10`, `G^τ = {±1}` (2 elements),
 `(τ-1)G = {g : g^5 = 1}` (5 elements) (algebraically closed `L` of characteristic 3). -/
 theorem rem_4_4_G {L : Type*} [Field L] [CharP L 3] [IsAlgClosed L] :
     Nat.card (Ggrp 80 4 3 : Set (ZMod 80 → L)) = 10 ∧
@@ -1102,7 +1106,7 @@ theorem link_L2 :
     ((blocksB 8).card = 1 ∧ (∀ B ∈ blocksB 8, blockLen B = 2) ∧ 16 * fibreProd 8 = 64 ∧ Nat.card (NFSet 8 2) = 32) :=
   Xia.Proofs.link_L2_of Xia.Paper.thm_3_1_card Xia.Paper.thm_4_1_count Xia.Paper.cor_5_2
 
-/-- Link L3 — Table 4 (s5_twonorms.tex:93-109): blocks (case: orbit length), `|NF(n)|` and the bound of Corollary 5.2 for
+/-- Link L3 — Table 4 (s5_twonorms.tex:93-109): blocks (case: orbit length), `#NF(n)` and the bound of Corollary 5.2 for
 `n = 8, 32, 56, 80, 104`. (Status follows Theorem 4.1, Theorem 5.1 and Corollary 5.2.) -/
 theorem link_L3 :
     ((blocksA 8).card = 0 ∧ (blocksB 8).val.map blockLen = {2} ∧ (blocksC 8).card = 0 ∧

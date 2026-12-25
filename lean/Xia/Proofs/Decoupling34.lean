@@ -1,6 +1,10 @@
 /- Xia/Proofs/Decoupling34.lean — proofs of the rows thm_3_4_a, thm_3_4_d, intro_conic_not_product of Xia/Paper/Statements.lean.
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Xia.Defs.Symmetry
+module
+
+public import Xia.Defs.Symmetry
+
+@[expose] public section
 
 namespace Xia.Proofs
 
@@ -790,7 +794,7 @@ theorem thm_3_4_d_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 4 ≤ e)
 
 /-! ## 9. The conic is not a product (P10s_main.tex:205-206) -/
 
-/-- Coverage — P10s_main.tex:205-206 (review S2(a)): for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V`
+/-- Coverage — P10s_main.tex:205-206: for `n = 2^e`, `e ≥ 5` odd, the points of a fibre form a conic in `V`
 (Thm 3.4(c)), not a product of a subset of `V_+` and a subset of `V_-`. -/
 theorem intro_conic_not_product_proved (n e : ℕ) [NeZero n] (hne : n = 2 ^ e) (he : 5 ≤ e) (_heo : Odd e)
     (ξ0 : GaloisField 3 (n / 2)) (hξ0 : IsPrimitiveRoot ξ0 n) (ν : GaloisField 3 (n / 2)) (hν : ν ^ (qq n - 1) = -1) :

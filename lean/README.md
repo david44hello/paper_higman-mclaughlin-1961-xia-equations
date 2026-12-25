@@ -1,10 +1,21 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-25-000032](https://palomar-registry.org/entry?id=PALOMAR-2026-12-25-000032&version=1).**
+
+All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 25, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_higman-mclaughlin-1961-xia-equations/
+<!-- LIVE-LINKS-END -->
+
 # Xia's equations for the Higman–McLaughlin (1961) conjecture: exact solution counts when the norm equation is replaced by its sum
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_higman-mclaughlin-1961-xia-equations/
-<!-- LIVE-LINKS-START -->
-Preprint: https://doi.org/10.5281/zenodo.25551817 (all versions: https://doi.org/10.5281/zenodo.23874481)
-Permanent record: https://mathpreprints.org/JOYBA.CYBAC
-<!-- LIVE-LINKS-END -->
 
 Theorem numbers as in version 5 of the paper.
 
